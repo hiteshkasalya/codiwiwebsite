@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/site-url";
+
+const DEFAULT_OG_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Codiwi — Vibe coding, together.",
+};
+
+export function buildPageMetadata(params: {
+  title: string;
+  description: string;
+  path: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  type?: "website" | "article";
+  publishedTime?: string;
+  keywords?: string[];
+}): Metadata {
+  const url = canonicalUrl(params.path);
+  const ogTitle = params.ogTitle ?? `${params.title} — Codiwi`;
+  const ogDescription = params.ogDescription ?? params.description;
+
+  return {
+    title: params.title,
+    description: params.description,
+    ...(params.keywords ? { keywords: params.keywords } : {}),
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      type: params.type ?? "website",
+      locale: "en_US",
+      siteName: "Codiwi",
+      url,
+      title: ogTitle,
+      description: ogDescription,
+      images: [DEFAULT_OG_IMAGE],
+      ...(params.type === "article" && params.publishedTime
+        ? { publishedTime: params.publishedTime }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description: ogDescription,
+      images: ["/twitter-image"],
+    },
+  };
+}

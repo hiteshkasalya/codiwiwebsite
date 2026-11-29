@@ -22,8 +22,8 @@ const TOOLS: ToolSpec[] = [
     category: "ai-ide",
     categoryLabel: "AI IDE",
     logo: "/logos/cursor.svg",
-    note: "Composer, Tab edits, and multi-file saves sync immediately.",
-    integration: "Native watcher & workspace diffs",
+    note: "Compatible saved edits from Cursor sync across teammates' local folders.",
+    integration: "Local folder sync",
   },
   {
     id: "codex",
@@ -31,8 +31,8 @@ const TOOLS: ToolSpec[] = [
     category: "agent",
     categoryLabel: "AI Agent",
     logo: "/logos/codex.svg",
-    note: "CLI & desktop agent patches stream into teammates' local trees.",
-    integration: "Direct disk watcher + CLI bridge",
+    note: "Saved CLI and desktop workspace changes flow to authorized local trees.",
+    integration: "Local folder sync",
   },
   {
     id: "antigravity",
@@ -40,8 +40,8 @@ const TOOLS: ToolSpec[] = [
     category: "ai-ide",
     categoryLabel: "Agentic IDE",
     logo: "/logos/antigravity.svg",
-    note: "Multi-agent edits sync cleanly without interrupting agent turns.",
-    integration: "Parallel workspace listener",
+    note: "Saved workspace edits synchronize cleanly across connected teammates.",
+    integration: "Local folder sync",
   },
   {
     id: "claude",
@@ -49,8 +49,8 @@ const TOOLS: ToolSpec[] = [
     category: "agent",
     categoryLabel: "CLI Agent",
     logo: "/logos/claude.svg",
-    note: "Terminal agent refactors propagate locally as files update.",
-    integration: "Zero-config filesystem hook",
+    note: "Terminal edits saved on disk synchronize to authorized peers.",
+    integration: "Local folder sync",
   },
   {
     id: "windsurf",
@@ -58,8 +58,8 @@ const TOOLS: ToolSpec[] = [
     category: "ai-ide",
     categoryLabel: "AI IDE",
     logo: "/logos/windsurf.svg",
-    note: "Cascade edits and local previews stay aligned with the team.",
-    integration: "Native IDE folder sync",
+    note: "Saved workspace edits stay aligned across your connected team.",
+    integration: "Local folder sync",
   },
   {
     id: "vscode",
@@ -67,8 +67,8 @@ const TOOLS: ToolSpec[] = [
     category: "classic",
     categoryLabel: "Editor",
     logo: "/logos/vscode.svg",
-    note: "Lightweight extension & daemon sync for every OS flavor.",
-    integration: "Extension + background daemon",
+    note: "Saved edits in your local project folder synchronize cleanly across OSes.",
+    integration: "Local folder sync",
   },
   {
     id: "copilot",
@@ -76,8 +76,8 @@ const TOOLS: ToolSpec[] = [
     category: "agent",
     categoryLabel: "AI Agent",
     logo: "/logos/copilot.svg",
-    note: "Copilot Edits and agent commits merge directly on save.",
-    integration: "Editor buffer & file watcher",
+    note: "Edits saved inside your local repository folder sync to teammates.",
+    integration: "Local folder sync",
   },
   {
     id: "cline",
@@ -85,8 +85,8 @@ const TOOLS: ToolSpec[] = [
     category: "agent",
     categoryLabel: "CLI / Ext",
     logo: "/logos/cline.svg",
-    note: "Autonomous file writes reach teammates safely with conflict guard.",
-    integration: "Incremental delta stream",
+    note: "Compatible file writes reach teammates safely with conflict checks.",
+    integration: "Local folder sync",
   },
   {
     id: "lovable",
@@ -94,8 +94,8 @@ const TOOLS: ToolSpec[] = [
     category: "builder",
     categoryLabel: "App Builder",
     logo: "/logos/lovable.svg",
-    note: "Sync exported/connected GitHub UI code straight to local backend devs.",
-    integration: "Repo-linked local workspace",
+    note: "Sync connected GitHub project folders straight to local teammates.",
+    integration: "GitHub-linked folder sync",
   },
   {
     id: "v0",
@@ -103,8 +103,8 @@ const TOOLS: ToolSpec[] = [
     category: "builder",
     categoryLabel: "UI Builder",
     logo: "/logos/v0.svg",
-    note: "Drop generated components locally and share immediately with API engineers.",
-    integration: "Instant file tree sync",
+    note: "Add generated components locally and share saved changes with teammates.",
+    integration: "Local folder sync",
   },
   {
     id: "replit",
@@ -112,7 +112,7 @@ const TOOLS: ToolSpec[] = [
     category: "builder",
     categoryLabel: "Cloud IDE",
     logo: "/logos/replit.svg",
-    note: "Keep exported Replit prototypes synchronized across local workflows.",
+    note: "Keep cloned Replit project folders synchronized across local workflows.",
     integration: "Repo & folder sync",
   },
   {
@@ -121,8 +121,8 @@ const TOOLS: ToolSpec[] = [
     category: "classic",
     categoryLabel: "Editor",
     logo: "/logos/zed.svg",
-    note: "Ultra-fast Rust editor stays synced without adding extension bloat.",
-    integration: "Sub-20ms FS watcher",
+    note: "Fast native editor saves propagate directly from your workspace folder.",
+    integration: "Local folder sync",
   },
   {
     id: "jetbrains",
@@ -131,7 +131,7 @@ const TOOLS: ToolSpec[] = [
     categoryLabel: "IDE Suite",
     logo: "/logos/jetbrains.svg",
     note: "WebStorm, PyCharm, IntelliJ & GoLand stay aligned with AI editors.",
-    integration: "Local project watcher",
+    integration: "Local folder sync",
   },
   {
     id: "neovim",
@@ -139,8 +139,8 @@ const TOOLS: ToolSpec[] = [
     category: "classic",
     categoryLabel: "Terminal",
     logo: "/logos/neovim.svg",
-    note: "Terminal buffers pick up teammates' updates cleanly on disk write.",
-    integration: "Daemon-level file sync",
+    note: "Terminal buffers pick up teammates' compatible saved updates on disk.",
+    integration: "Local folder sync",
   },
 ];
 
@@ -178,18 +178,18 @@ export function CompatibilitySection() {
         {/* Editorial Header */}
         <div className="max-w-2xl mb-10">
           <p className="text-[13px] font-medium text-zinc-400 tracking-[-0.01em] mb-2">
-            Universal compatibility
+            Workspace compatibility
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.03em] text-zinc-950 leading-[1.12]">
-            Works with every vibe coding app{" "}
+            Works with your vibe coding apps{" "}
             <span className="text-zinc-400 font-normal">
-              and local editor.
+              and local editors.
             </span>
           </h2>
           <p className="mt-3.5 text-base sm:text-[17px] text-zinc-500 leading-relaxed">
-            No editor lock-in. Codiwi syncs at your local workspace folder, so
-            every AI coding environment, terminal agent, and IDE works together
-            automatically.
+            No editor lock-in. Codiwi syncs compatible saved changes across
+            authorized local project folders—not direct AI-agent hooks—so team
+            members can build in their preferred environment.
           </p>
         </div>
       </div>
@@ -252,7 +252,7 @@ export function CompatibilitySection() {
             })}
           </div>
           <span className="text-[12px] text-zinc-400">
-            Plus any editor or CLI tool writing locally (Aider, Roo Code, Bolt, Trae, Emacs…)
+            Supports local editors and CLI tools writing to your project directory
           </span>
         </div>
 
@@ -303,7 +303,7 @@ export function CompatibilitySection() {
                 </span>
               </div>
               <span className="text-[10.5px] font-medium text-zinc-400">
-                Universal
+                Local FS
               </span>
             </div>
             <span className="text-[13.5px] font-medium text-zinc-600">

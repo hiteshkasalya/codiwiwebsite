@@ -33,6 +33,8 @@ export async function GET(request: NextRequest) {
   githubAuthUrl.searchParams.set("state", state);
 
   const response = NextResponse.redirect(githubAuthUrl.toString(), { status: 302 });
+  response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+  response.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
   response.cookies.set("codesync_oauth_state", state, {
     httpOnly: true,
     sameSite: "lax",

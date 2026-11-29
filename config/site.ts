@@ -41,17 +41,17 @@ export interface DownloadArtifact {
 
 export const siteConfig = {
   brand: {
-    name: "CodeSync",
-    tagline: "Real-Time Automatic Code Synchronization",
+    name: "Codiwi",
+    tagline: "Vibe coding, together.",
     shortDescription:
-      "Peer-to-peer, end-to-end encrypted workspace synchronization built for developers who switch machines without breaking flow.",
+      "Codiwi connects developers using different AI coding environments—like Cursor, Codex, Antigravity, and VS Code—and keeps their authorized local project synchronized.",
     protocolScheme: "codesync",
-    version: "1.4.2",
+    version: "0.9.4",
     releaseDate: "November 2026",
-    githubUrl: "https://github.com/codesync-dev/codesync",
+    githubUrl: "https://github.com/hiteshkasalya/codiwiwebsite",
     docsUrl: "/docs",
     releaseNotesUrl: "/docs#changelog",
-    supportEmail: "support@codesync.dev",
+    supportEmail: "hello@codiwi.app",
     status: {
       label: "All Systems Operational",
       operational: true,
@@ -59,15 +59,16 @@ export const siteConfig = {
   },
 
   metadata: {
-    title: "CodeSync — Real-Time Automatic Code Synchronization",
+    title: "Codiwi — Vibe coding, together.",
     description:
-      "Sync local workspaces instantaneously across Windows and macOS with peer-to-peer transport, end-to-end encryption, and zero merge conflicts.",
+      "Build with Cursor, Codex, Antigravity or your preferred coding environment. Codiwi connects your team and keeps compatible changes synchronized across your shared project.",
     keywords: [
-      "CodeSync",
-      "real-time code sync",
-      "peer-to-peer developer tool",
-      "encrypted workspace sync",
-      "GitHub desktop auth",
+      "AI coding collaboration platform",
+      "real-time code synchronization",
+      "collaborative AI coding",
+      "AI development collaboration",
+      "developer code synchronization",
+      "Codiwi",
     ],
   },
 

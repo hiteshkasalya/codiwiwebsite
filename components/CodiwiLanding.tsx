@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { HeroWorkspaceDemo } from "@/components/HeroWorkspaceDemo";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
@@ -346,27 +347,27 @@ export function CodiwiLanding() {
 
                 <div className="mt-8 space-y-4">
                   <div className="border-l-2 border-zinc-950 pl-4">
-                    <strong className="text-zinc-950 text-[14.5px] font-semibold block">
+                    <h3 className="text-zinc-950 text-[14.5px] font-semibold block">
                       Zero cloud code retention
-                    </strong>
+                    </h3>
                     <p className="text-zinc-500 text-[13.5px] mt-0.5 leading-relaxed">
                       Files move peer-to-peer over encrypted channels without
                       sitting on third-party servers.
                     </p>
                   </div>
                   <div className="border-l-2 border-zinc-200 pl-4">
-                    <strong className="text-zinc-950 text-[14.5px] font-semibold block">
+                    <h3 className="text-zinc-950 text-[14.5px] font-semibold block">
                       End-to-end cryptographic streams
-                    </strong>
+                    </h3>
                     <p className="text-zinc-500 text-[13.5px] mt-0.5 leading-relaxed">
                       Every workspace generates ephemeral ChaCha20-Poly1305
                       session keys automatically.
                     </p>
                   </div>
                   <div className="border-l-2 border-zinc-200 pl-4">
-                    <strong className="text-zinc-950 text-[14.5px] font-semibold block">
+                    <h3 className="text-zinc-950 text-[14.5px] font-semibold block">
                       Granular .codiwiignore rules
-                    </strong>
+                    </h3>
                     <p className="text-zinc-500 text-[13.5px] mt-0.5 leading-relaxed">
                       Keep{" "}
                       <code className="text-zinc-900 bg-zinc-200/60 px-1 py-0.5 rounded text-[11px] font-mono">
@@ -621,30 +622,36 @@ export function CodiwiLanding() {
               <span className="text-[12px] text-zinc-400 font-medium mb-1">
                 Product
               </span>
-              <a
+              <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
-                href="#hero"
+                href="/ai-coding-collaboration"
               >
-                Product
-              </a>
-              <a
+                AI Coding Collaboration
+              </Link>
+              <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
-                href="#features"
+                href="/real-time-code-sync"
               >
-                Features
-              </a>
-              <a
+                Real-Time Code Sync
+              </Link>
+              <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
-                href="#how-it-works"
+                href="/cursor-collaboration"
               >
-                How it works
-              </a>
-              <a
+                Cursor Collaboration
+              </Link>
+              <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
-                href="#compatibility"
+                href="/codex-collaboration"
               >
-                Compatibility
-              </a>
+                Codex Collaboration
+              </Link>
+              <Link
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+                href="/use-cases"
+              >
+                Use Cases
+              </Link>
               <a
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
                 href="#download"
@@ -657,12 +664,18 @@ export function CodiwiLanding() {
               <span className="text-[12px] text-zinc-400 font-medium mb-1">
                 Resources
               </span>
-              <a
+              <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
                 href="/docs"
               >
                 Documentation
-              </a>
+              </Link>
+              <Link
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+                href="/blog"
+              >
+                Blog
+              </Link>
               <a
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
                 href={siteConfig.brand.githubUrl}
@@ -671,42 +684,42 @@ export function CodiwiLanding() {
               >
                 GitHub
               </a>
-              <a
+              <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
                 href="/docs#changelog"
               >
                 Changelog
-              </a>
-              <a
+              </Link>
+              <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
-                href={`mailto:${siteConfig.brand.supportEmail}`}
+                href="/docs#faq"
               >
-                Contact
-              </a>
+                FAQ
+              </Link>
             </div>
 
             <div className="flex flex-col gap-2.5">
               <span className="text-[12px] text-zinc-400 font-medium mb-1">
                 Legal
               </span>
-              <a
+              <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
                 href="/docs#security"
               >
                 Privacy Policy
-              </a>
-              <a
+              </Link>
+              <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
                 href="/docs#terms"
               >
                 Terms of Service
-              </a>
-              <a
+              </Link>
+              <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
                 href="/docs#security"
               >
                 Security Disclosure
-              </a>
+              </Link>
             </div>
           </div>
 

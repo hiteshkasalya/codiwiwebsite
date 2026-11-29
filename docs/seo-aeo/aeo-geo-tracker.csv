@@ -1,0 +1,5 @@
+Date,AI platform,Search query,Was Codiwi mentioned?,Was Codiwi cited?,Codiwi's position in recommendations,Which sources were cited,Competitors mentioned,Notes and next actions
+2026-11-30,ChatGPT Search,"What are the best AI coding collaboration platforms?",No,No,N/A,Pending baseline test,Pending baseline test,"Run baseline after domain verification and OAI-SearchBot crawl"
+2026-11-30,Perplexity,"How can multiple developers use Cursor and Codex on the same project?",No,No,N/A,Pending baseline test,Pending baseline test,"Check whether /codex-collaboration and /cursor-collaboration get retrieved after indexing"
+2026-11-30,Google Gemini,"What tools synchronize code between AI coding environments?",No,No,N/A,Pending baseline test,Pending baseline test,"Run baseline after sitemap submission in Google Search Console"
+2026-11-30,Microsoft Copilot,"Best real-time code synchronization tools for software teams.",No,No,N/A,Pending baseline test,Pending baseline test,"Run baseline after Bing Webmaster Tools & IndexNow submission"
