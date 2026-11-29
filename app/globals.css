@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg-primary: #080c14;
+  --color-bg-secondary: #0d1320;
+  --color-bg-elevated: #11192b;
+  --color-accent: #38bdf8;
+  --color-accent-hover: #7dd3fc;
+  --color-accent-muted: rgba(56, 189, 248, 0.14);
+  --color-status-online: #34d399;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #09090b;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+}
+
+.sync-ping {
+  animation: pulseRing 1.8s infinite ease-in-out;
+}
+
+@keyframes pulseAuraLight {
+  0%,
+  100% {
+    transform: scale(0.98);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.5;
+  }
+}
+
+.animate-aura-light {
+  animation: pulseAuraLight 3s infinite ease-in-out;
+}
+
+@keyframes streamDashLightIn {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.flow-stream-in {
+  stroke-dasharray: 5 5;
+  animation: streamDashLightIn 0.85s linear infinite;
+}
+
+@keyframes streamDashLightOut {
+  to {
+    stroke-dashoffset: 32;
+  }
+}
+
+.flow-stream-out {
+  stroke-dasharray: 5 5;
+  animation: streamDashLightOut 0.75s linear infinite;
+}
+
+.typing-cursor::after {
+  content: "▋";
+  display: inline-block;
+  animation: cursorBlink 0.9s infinite step-start;
+  color: #059669;
+  margin-left: 2px;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+@keyframes cursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-in {
+  animation: fadeInSoft 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes codiwiRipple {
+  0% {
+    transform: scale(0.97);
+    opacity: 0.55;
+  }
+  75% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+
+.animate-codiwi-ripple {
+  animation: codiwiRipple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.group:hover .animate-marquee {
+  animation-play-state: paused;
+}
