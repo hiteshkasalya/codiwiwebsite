@@ -24,20 +24,21 @@ const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim();
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: {
-    default: "Codiwi — AI Coding Collaboration & Real-Time Code Synchronization",
+    default: "Codiwi — Vibe Coding, Together | AI Code Collaboration",
     template: "%s | Codiwi",
   },
   description:
-    "Build with Cursor, Codex, Antigravity or your preferred coding environment. Codiwi connects your team and keeps compatible changes synchronized across your shared project.",
+    "Build with Cursor, Codex, Antigravity or VS Code. Codiwi connects your team and keeps compatible changes synchronized across your shared local project.",
   applicationName: "Codiwi",
   keywords: [
+    "Codiwi",
     "AI coding collaboration platform",
     "real-time code synchronization",
     "collaborative AI coding",
     "AI development collaboration",
     "developer code synchronization",
+    "collaborate using Cursor and Codex",
     "vibe coding with a team",
-    "Codiwi",
   ],
   authors: [{ name: "Codiwi", url: siteOrigin }],
   creator: "Codiwi",
@@ -106,6 +107,12 @@ export default function RootLayout({
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
           rel="stylesheet"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="Codiwi LLM Reference"
+          href="/llms.txt"
         />
       </head>
       <body className="bg-surface-canvas font-sans text-text-primary antialiased selection:bg-zinc-900 selection:text-white">

@@ -2,16 +2,20 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { HeroWorkspaceDemo } from "@/components/HeroWorkspaceDemo";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
 import { FeaturesSection } from "@/components/FeaturesSection";
 import { CompatibilitySection } from "@/components/CompatibilitySection";
 import { CodiwiMark } from "@/components/CodiwiMark";
+import { FaqAccordion } from "@/components/SubpageUI";
+import { HOME_FAQS } from "@/lib/home-faqs";
 
 export function CodiwiLanding() {
   const [brewCopied, setBrewCopied] = useState(false);
   const [downloadNote, setDownloadNote] = useState<string | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleCopyBrew = () => {
     navigator.clipboard?.writeText("brew install codiwi/tap/codiwi");
@@ -27,9 +31,9 @@ export function CodiwiLanding() {
   return (
     <>
       {/* TOP NAVIGATION */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-border-hairline/80 transition-all">
-        <div className="h-16 max-w-[1200px] mx-auto px-5 sm:px-8 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-md border-b border-border-hairline/80 transition-all">
+        <div className="h-16 max-w-[1200px] mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 shrink-0">
             <a
               className="flex items-center gap-2.5 group active:scale-95 transition-transform"
               href="#hero"
@@ -43,7 +47,7 @@ export function CodiwiLanding() {
             </a>
           </div>
 
-          <nav className="hidden md:flex items-center gap-7">
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
             <a
               className="text-[13px] font-medium text-text-primary hover:text-zinc-600 transition-colors"
               href="#hero"
@@ -62,27 +66,33 @@ export function CodiwiLanding() {
             >
               Features
             </a>
-            <a
+            <Link
               className="text-[13px] font-medium text-text-secondary hover:text-text-primary transition-colors"
-              href="#compatibility"
+              href="/ai-coding-collaboration"
             >
-              Compatibility
-            </a>
-            <a
+              Collaboration
+            </Link>
+            <Link
               className="text-[13px] font-medium text-text-secondary hover:text-text-primary transition-colors"
-              href="#security"
+              href="/real-time-code-sync"
             >
-              Security
-            </a>
-            <a
+              Sync
+            </Link>
+            <Link
               className="text-[13px] font-medium text-text-secondary hover:text-text-primary transition-colors"
-              href="#download"
+              href="/docs"
             >
-              Download
-            </a>
+              Docs
+            </Link>
+            <Link
+              className="text-[13px] font-medium text-text-secondary hover:text-text-primary transition-colors"
+              href="/blog"
+            >
+              Blog
+            </Link>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 shrink-0">
             <a
               className="text-[13px] font-medium text-text-secondary hover:text-text-primary transition-colors hidden sm:block px-2 active:scale-95"
               href={siteConfig.nav.signInHref}
@@ -91,7 +101,7 @@ export function CodiwiLanding() {
               Sign in
             </a>
             <a
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-900 text-white font-medium text-[13px] hover:bg-black transition-all shadow-sm hover:shadow active:scale-95"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-900 text-white font-medium text-[13px] hover:bg-black transition-all shadow-sm hover:shadow active:scale-95"
               href="#download"
             >
               <span>Download</span>
@@ -99,8 +109,65 @@ export function CodiwiLanding() {
                 arrow_forward
               </span>
             </a>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:text-zinc-950"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-4 h-4" />
+              ) : (
+                <Menu className="w-4 h-4" />
+              )}
+            </button>
           </div>
         </div>
+
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-zinc-200/80 bg-white px-5 py-4 shadow-lg">
+            <nav aria-label="Mobile" className="grid grid-cols-2 gap-1.5 mb-3">
+              {[
+                { label: "How it works", href: "#how-it-works" },
+                { label: "Features", href: "#features" },
+                { label: "Collaboration", href: "/ai-coding-collaboration" },
+                { label: "Real-Time Sync", href: "/real-time-code-sync" },
+                { label: "Cursor Workflow", href: "/cursor-collaboration" },
+                { label: "Codex Workflow", href: "/codex-collaboration" },
+                { label: "Use Cases", href: "/use-cases" },
+                { label: "Documentation", href: "/docs" },
+                { label: "Blog", href: "/blog" },
+                { label: "FAQ", href: "#faq" },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3 py-2 rounded-lg text-[13px] font-medium text-zinc-700 hover:bg-zinc-100"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="pt-3 border-t border-zinc-100 flex items-center gap-2.5">
+              <a
+                href={siteConfig.nav.signInHref}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex-1 text-center py-2 rounded-lg border border-zinc-200 text-[13px] font-medium text-zinc-800"
+              >
+                Sign in with GitHub
+              </a>
+              <a
+                href="#download"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex-1 text-center py-2 rounded-full bg-zinc-950 text-white text-[13px] font-medium"
+              >
+                Download
+              </a>
+            </div>
+          </div>
+        )}
       </header>
 
       <main className="w-full pt-16 bg-surface-canvas min-h-screen">
@@ -597,6 +664,104 @@ export function CodiwiLanding() {
             </div>
           </div>
         </section>
+
+        {/* WORKFLOW HUBS & FAQ SECTION (AEO + ARCHITECTURE CLARITY) */}
+        <section
+          className="w-full py-20 md:py-28 bg-surface-subtle border-t border-border-hairline scroll-mt-16"
+          id="faq"
+        >
+          <div className="max-w-[1120px] mx-auto px-5 sm:px-8 space-y-14">
+            {/* Guides & Workflows Bento Directory */}
+            <div>
+              <div className="max-w-2xl mb-8">
+                <p className="text-[13px] font-medium text-zinc-400 tracking-[-0.01em] mb-2">
+                  Explore documentation &amp; workflows
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-zinc-950 leading-[1.12]">
+                  Built to fit alongside{" "}
+                  <span className="text-zinc-400 font-normal">
+                    your team&apos;s tools.
+                  </span>
+                </h2>
+              </div>
+
+              <div className="rounded-xl border border-zinc-200/90 bg-zinc-200/75 gap-px grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 overflow-hidden">
+                {[
+                  {
+                    tag: "Platform overview",
+                    title: "AI Coding Collaboration",
+                    desc: "How teams pair Cursor, OpenAI Codex, Antigravity, and VS Code on one shared project.",
+                    href: "/ai-coding-collaboration",
+                  },
+                  {
+                    tag: "Core sync engine",
+                    title: "Real-Time Code Sync",
+                    desc: "Filesystem watching, .codiwiignore isolation, conflict detection, and Git coexistence.",
+                    href: "/real-time-code-sync",
+                  },
+                  {
+                    tag: "Editor workflow",
+                    title: "Cursor Collaboration",
+                    desc: "Keep multiple Cursor sessions synchronized with mixed-tool teammates in real time.",
+                    href: "/cursor-collaboration",
+                  },
+                  {
+                    tag: "CLI & agent workflow",
+                    title: "OpenAI Codex Collaboration",
+                    desc: "Propagate local files written by Codex tasks cleanly to teammates' editor folders.",
+                    href: "/codex-collaboration",
+                  },
+                  {
+                    tag: "Team scenarios",
+                    title: "Team Use Cases",
+                    desc: "See how college capstones, hackathon teams, and startups collaborate in parallel.",
+                    href: "/use-cases",
+                  },
+                  {
+                    tag: "Technical reference",
+                    title: "Documentation & Auth Gateway",
+                    desc: "Setup steps, GitHub OAuth protocol, security boundaries, and troubleshooting.",
+                    href: "/docs",
+                  },
+                ].map((hub) => (
+                  <Link
+                    key={hub.href}
+                    href={hub.href}
+                    className="group bg-white hover:bg-[#FBFBFA] p-6 flex flex-col justify-between gap-4 transition-colors"
+                  >
+                    <div>
+                      <span className="text-[11px] font-mono text-zinc-400 block mb-2">
+                        {hub.tag}
+                      </span>
+                      <h3 className="text-[16px] font-semibold text-zinc-950 tracking-[-0.015em] group-hover:underline underline-offset-4">
+                        {hub.title}
+                      </h3>
+                      <p className="mt-1.5 text-[13.5px] text-zinc-500 leading-relaxed">
+                        {hub.desc}
+                      </p>
+                    </div>
+                    <span className="text-[12.5px] font-medium text-zinc-950">
+                      Explore guide →
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Answer-First Frequently Asked Questions */}
+            <div>
+              <div className="max-w-2xl mb-8">
+                <p className="text-[13px] font-medium text-zinc-400 tracking-[-0.01em] mb-2">
+                  Questions &amp; boundaries
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-zinc-950 leading-[1.12]">
+                  Frequently asked questions
+                </h2>
+              </div>
+              <FaqAccordion items={HOME_FAQS} openFirstCount={2} />
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* MINIMAL WHITE FOOTER */}
@@ -696,6 +861,12 @@ export function CodiwiLanding() {
               >
                 FAQ
               </Link>
+              <a
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+                href="/llms.txt"
+              >
+                llms.txt
+              </a>
             </div>
 
             <div className="flex flex-col gap-2.5">

@@ -1,37 +1,127 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SubpageLayout } from "@/components/SubpageLayout";
+import { DocsSidebarClient, type DocNavItem } from "@/components/DocsInteractive";
+import { CopyableCodeBlock } from "@/components/InteractiveControls";
 import { JsonLd } from "@/components/JsonLd";
+import { SubpageLayout } from "@/components/SubpageLayout";
+import {
+  CtaBanner,
+  FaqAccordion,
+  SectionHeading,
+  SubpageHero,
+} from "@/components/SubpageUI";
 import { siteConfig } from "@/config/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { buildArticleSchema, buildFaqSchema, FaqEntry } from "@/lib/schema";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Documentation",
-  ogTitle: "Codiwi Documentation",
+  title: "Documentation — Setup, OAuth & Local Sync",
+  ogTitle: "Codiwi Documentation — Local Sync & GitHub Auth Gateway",
   description:
-    "Official Codiwi documentation covering local folder connection, GitHub OAuth gateway setup, team invites, real-time synchronization, conflict detection, security, and FAQ.",
+    "Official Codiwi docs covering local folder sync, GitHub OAuth gateway setup, team invites, conflict detection, .codiwiignore rules, and FAQ.",
   path: "/docs",
   ogDescription:
     "Architecture, GitHub Cloud Auth Gateway protocol, real-time local folder sync workflow, .codiwiignore rules, and troubleshooting.",
+  keywords: [
+    "Codiwi documentation",
+    "Codiwi GitHub OAuth",
+    ".codiwiignore",
+    "Codiwi troubleshooting",
+    "local code sync docs",
+  ],
 });
 
-const DOC_SECTIONS = [
-  { id: "what-is-codiwi", label: "What is Codiwi?" },
-  { id: "getting-started", label: "Getting started" },
-  { id: "installing-desktop-app", label: "Desktop installation" },
-  { id: "connecting-github", label: "Connecting GitHub" },
-  { id: "selecting-local-folder", label: "Local project folder" },
-  { id: "creating-a-project", label: "Creating a project" },
-  { id: "inviting-teammates", label: "Inviting teammates" },
-  { id: "real-time-sync", label: "Real-time synchronization" },
-  { id: "conflict-detection", label: "Conflict detection" },
-  { id: "dependency-sync", label: "Dependency readiness" },
-  { id: "security", label: "Security & privacy" },
-  { id: "troubleshooting", label: "Troubleshooting" },
-  { id: "faq", label: "FAQ" },
-  { id: "changelog", label: "Changelog" },
-  { id: "terms", label: "Terms of use" },
+const DOC_SECTIONS: DocNavItem[] = [
+  {
+    id: "what-is-codiwi",
+    label: "What is Codiwi?",
+    group: "Overview",
+    keywords: "overview product layer cursor codex antigravity vscode",
+  },
+  {
+    id: "getting-started",
+    label: "Getting started",
+    group: "Overview",
+    keywords: "quickstart install setup folder login",
+  },
+  {
+    id: "installing-desktop-app",
+    label: "Desktop installation",
+    group: "Setup & Auth",
+    keywords: "macos windows beta desktop client download",
+  },
+  {
+    id: "connecting-github",
+    label: "Connecting GitHub",
+    group: "Setup & Auth",
+    keywords: "oauth callback token gateway deep link github login",
+  },
+  {
+    id: "selecting-local-folder",
+    label: "Local project folder",
+    group: "Setup & Auth",
+    keywords: "directory root path local folder repository",
+  },
+  {
+    id: "creating-a-project",
+    label: "Creating a project",
+    group: "Setup & Auth",
+    keywords: "project workspace channel git branch",
+  },
+  {
+    id: "inviting-teammates",
+    label: "Inviting teammates",
+    group: "Setup & Auth",
+    keywords: "invite token peer collaborators authorized team",
+  },
+  {
+    id: "real-time-sync",
+    label: "Real-time synchronization",
+    group: "Sync Engine",
+    keywords: "watch save relay automatic sync delta compatible",
+  },
+  {
+    id: "conflict-detection",
+    label: "Conflict detection",
+    group: "Sync Engine",
+    keywords: "overlapping merge protection local stash overwrite",
+  },
+  {
+    id: "dependency-sync",
+    label: "Dependency readiness",
+    group: "Sync Engine",
+    keywords: "package.json lockfile node_modules version drift",
+  },
+  {
+    id: "security",
+    label: "Security & privacy",
+    group: "Security & Reference",
+    keywords: "codiwiignore env secret cloud retention stateless",
+  },
+  {
+    id: "troubleshooting",
+    label: "Troubleshooting",
+    group: "Security & Reference",
+    keywords: "errors oauth debug protocol skip files",
+  },
+  {
+    id: "faq",
+    label: "FAQ",
+    group: "Security & Reference",
+    keywords: "questions answers boundaries",
+  },
+  {
+    id: "changelog",
+    label: "Changelog",
+    group: "Security & Reference",
+    keywords: "release notes version history",
+  },
+  {
+    id: "terms",
+    label: "Terms of use",
+    group: "Security & Reference",
+    keywords: "terms trademarks usage disclaimer",
+  },
 ];
 
 const DOC_FAQS: FaqEntry[] = [
@@ -62,6 +152,25 @@ const DOC_FAQS: FaqEntry[] = [
   },
 ];
 
+const OAUTH_FLOW_SNIPPET = `# 1. Start OAuth flow (sets CSRF state cookie & redirects to GitHub)
+GET /api/auth/github  (scopes: ${siteConfig.authGateway.scopes})
+
+# 2. Server-side token exchange & desktop deep-link handoff
+GET /api/auth/callback?code=...&state=...
+-> Redirects browser back to desktop app:
+   ${siteConfig.brand.protocolScheme}://auth?token=ENCODED_SESSION_TOKEN`;
+
+const CODIWI_IGNORE_SNIPPET = `# Environment & secret files quarantined strictly on local hardware
+.env
+.env.*
+*.pem
+credentials.json
+
+# Heavy generated dependency and build artifacts
+node_modules/
+.next/
+dist/`;
+
 export default function DocsPage() {
   return (
     <SubpageLayout
@@ -78,105 +187,163 @@ export default function DocsPage() {
               "Technical overview, GitHub OAuth gateway reference, local synchronization workflow, .codiwiignore privacy controls, and FAQ for Codiwi.",
             path: "/docs",
             datePublished: "2026-11-30",
+            articleSection: "Documentation",
+            keywords: [
+              "Codiwi documentation",
+              "local project sync",
+              "GitHub OAuth gateway",
+              ".codiwiignore",
+            ],
           }),
           buildFaqSchema(DOC_FAQS),
         ]}
       />
 
+      <SubpageHero
+        eyebrow={`Documentation · v${siteConfig.brand.version}`}
+        title="Codiwi Documentation."
+        titleMuted="Architecture, Auth & Sync."
+        description="Complete technical guide to Codiwi's local-first synchronization workflow, implemented stateless GitHub OAuth gateway, privacy controls, and conflict protection."
+        primaryCta={{
+          label: "How Local Sync Works",
+          href: "/real-time-code-sync",
+        }}
+        secondaryCta={{
+          label: "Explore Team Workflows",
+          href: "/ai-coding-collaboration",
+        }}
+        quickCard={{
+          badge: "Implemented Spec",
+          title: "Cloud Auth Gateway & Local Architecture",
+          summary:
+            "Every auth endpoint validates CSRF state server-side and returns tokens via desktop deep link while sending noindex headers.",
+          points: [
+            { label: "Auth Init", value: "GET /api/auth/github" },
+            { label: "Callback", value: "GET /api/auth/callback" },
+            { label: "Handoff", value: `${siteConfig.brand.protocolScheme}://auth` },
+            { label: "Crawler Policy", value: "X-Robots-Tag: noindex" },
+          ],
+        }}
+      />
+
       <div className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-10 pb-16">
-        <header className="max-w-3xl pb-10 border-b border-zinc-200/80">
-          <p className="text-[13px] font-medium text-zinc-400 mb-2">
-            Documentation · v{siteConfig.brand.version}
-          </p>
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-zinc-950 leading-[1.1]">
-            Codiwi Documentation
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-zinc-600 leading-relaxed">
-            Technical guide to Codiwi&apos;s local-first synchronization workflow,
-            implemented GitHub OAuth gateway, privacy controls, and conflict
-            protection.
-          </p>
-        </header>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          {/* Interactive Sticky Sidebar + Search Filter */}
+          <DocsSidebarClient sections={DOC_SECTIONS} />
 
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Sidebar Table of Contents */}
-          <aside className="lg:col-span-3">
-            <nav
-              aria-label="Documentation sections"
-              className="lg:sticky lg:top-24 rounded-xl border border-zinc-200/80 bg-surface-subtle p-4"
-            >
-              <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400 mb-3">
-                On this page
-              </p>
-              <ul className="space-y-1.5 text-[13px]">
-                {DOC_SECTIONS.map((section) => (
-                  <li key={section.id}>
-                    <a
-                      href={`#${section.id}`}
-                      className="block py-0.5 text-zinc-600 hover:text-zinc-950 transition-colors"
-                    >
-                      {section.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </aside>
-
-          {/* Main Documentation Content */}
+          {/* Main Documentation Content (100% SSR HTML) */}
           <div className="lg:col-span-9 space-y-12 text-[15px] text-zinc-600 leading-relaxed">
+            {/* Quick-Jump Bento Cards */}
+            <div className="rounded-xl border border-zinc-200/90 bg-zinc-200/75 gap-px grid grid-cols-1 sm:grid-cols-3 overflow-hidden">
+              {[
+                {
+                  eyebrow: "01 · Concept",
+                  title: "Local Folder Sync",
+                  desc: "Connects authorized project trees without changing editors.",
+                  href: "#what-is-codiwi",
+                },
+                {
+                  eyebrow: "02 · Auth Route",
+                  title: "GitHub OAuth Gateway",
+                  desc: "Server-side code exchange + deep-link handoff.",
+                  href: "#connecting-github",
+                },
+                {
+                  eyebrow: "03 · Privacy",
+                  title: ".codiwiignore Controls",
+                  desc: "Keep .env secrets and build caches strictly local.",
+                  href: "#security",
+                },
+              ].map((card) => (
+                <a
+                  key={card.href}
+                  href={card.href}
+                  className="bg-white hover:bg-[#FBFBFA] p-5 transition-colors block"
+                >
+                  <span className="font-mono text-[11px] text-zinc-400 block mb-1.5">
+                    {card.eyebrow}
+                  </span>
+                  <span className="text-[15px] font-semibold text-zinc-950 block">
+                    {card.title}
+                  </span>
+                  <span className="mt-1 text-[13px] text-zinc-500 block">
+                    {card.desc}
+                  </span>
+                </a>
+              ))}
+            </div>
+
             <section id="what-is-codiwi" className="scroll-mt-24">
-              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-3">
-                What is Codiwi?
-              </h2>
-              <p>
-                Codiwi is a collaboration and code synchronization layer built
-                for software engineering teams using AI coding environments such
-                as Cursor, OpenAI Codex, Google Antigravity, and Visual Studio
-                Code.
-              </p>
-              <p className="mt-3">
-                When developers build different parts of an application on
-                separate machines, local working directories quickly drift apart
-                between Git commits. Codiwi connects authorized local project
-                folders so compatible saved code updates reach teammates
-                automatically without requiring every person to use the same
-                editor. Codiwi is not an AI model, not a standalone editor, and
-                does not replace GitHub.
-              </p>
+              <SectionHeading
+                eyebrow="Overview"
+                title="What is Codiwi?"
+                description="Collaboration and local workspace synchronization built around mixed AI coding workflows."
+              />
+              <div className="rounded-2xl border border-zinc-200/90 bg-surface-subtle p-6 space-y-3">
+                <p>
+                  Codiwi is a collaboration and code synchronization layer built
+                  for software engineering teams using AI coding environments such
+                  as <strong className="text-zinc-950">Cursor</strong>,{" "}
+                  <strong className="text-zinc-950">OpenAI Codex</strong>,{" "}
+                  <strong className="text-zinc-950">Google Antigravity</strong>,
+                  and <strong className="text-zinc-950">Visual Studio Code</strong>.
+                </p>
+                <p>
+                  When developers build different parts of an application on
+                  separate machines, local working directories quickly drift apart
+                  between Git commits. Codiwi connects authorized local project
+                  folders so compatible saved code updates reach teammates
+                  automatically without requiring every person to use the same
+                  editor. Codiwi is not an AI model, not a standalone editor, and
+                  does not replace GitHub.
+                </p>
+              </div>
             </section>
 
             <section
               id="getting-started"
               className="scroll-mt-24 pt-8 border-t border-zinc-200/70"
             >
-              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-3">
+              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-5">
                 Getting started
               </h2>
-              <ol className="list-decimal pl-5 space-y-2">
-                <li>
-                  Install the Codiwi desktop client for macOS or Windows when
-                  release packages are available for your platform.
-                </li>
-                <li>
-                  Authenticate using GitHub OAuth via{" "}
-                  <Link
-                    href="/api/auth/github"
-                    className="font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded text-zinc-900 hover:underline"
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  {
+                    step: "01",
+                    title: "Desktop Client",
+                    body: "Install the Codiwi desktop client for macOS or Windows once release packages are published for your platform.",
+                  },
+                  {
+                    step: "02",
+                    title: "GitHub OAuth Sign-In",
+                    body: "Authenticate developer identity via GET /api/auth/github without leaving long-lived secrets in the browser.",
+                  },
+                  {
+                    step: "03",
+                    title: "Link Local Folder",
+                    body: "Select your local project root directory and invite authorized teammates to the workspace channel.",
+                  },
+                  {
+                    step: "04",
+                    title: "Build in Any Editor",
+                    body: "Keep writing in Cursor, Codex, Antigravity, or VS Code while compatible saved edits stay aligned.",
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.step}
+                    className="rounded-xl border border-zinc-200/90 bg-white p-5"
                   >
-                    /api/auth/github
-                  </Link>
-                  .
-                </li>
-                <li>
-                  Select your local project folder and create or join an
-                  authorized Codiwi team workspace.
-                </li>
-                <li>
-                  Continue coding in Cursor, Codex, Antigravity, or VS Code as
-                  Codiwi keeps compatible saved updates aligned across peers.
-                </li>
-              </ol>
+                    <span className="font-mono text-[11px] text-zinc-400">
+                      STEP {item.step}
+                    </span>
+                    <h3 className="text-[15.5px] font-semibold text-zinc-950 mt-1 mb-1.5">
+                      {item.title}
+                    </h3>
+                    <p className="text-[13.5px] text-zinc-600">{item.body}</p>
+                  </div>
+                ))}
+              </div>
             </section>
 
             <section
@@ -203,38 +370,83 @@ export default function DocsPage() {
 
             <section
               id="connecting-github"
-              className="scroll-mt-24 pt-8 border-t border-zinc-200/70"
+              className="scroll-mt-24 pt-8 border-t border-zinc-200/70 space-y-5"
             >
-              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-3">
-                Connecting GitHub (Implemented Auth Gateway)
-              </h2>
-              <p>
-                This web application implements a stateless GitHub OAuth 2.0
-                gateway that verifies your developer identity and hands the
-                authenticated token cleanly back to the native desktop client:
-              </p>
-              <div className="mt-4 rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 font-mono text-xs text-zinc-800 space-y-2 overflow-x-auto">
-                <div className="text-zinc-400">
-                  # 1. Start OAuth flow (sets CSRF state cookie &amp; redirects to GitHub)
-                </div>
-                <div>
-                  GET /api/auth/github (scopes: {siteConfig.authGateway.scopes})
-                </div>
-                <div className="text-zinc-400 pt-2">
-                  # 2. Server-side token exchange &amp; desktop deep-link handoff
-                </div>
-                <div>GET /api/auth/callback?code=...&amp;state=...</div>
-                <div className="text-zinc-950 font-semibold">
-                  -&gt; {siteConfig.brand.protocolScheme}://auth?token=ENCODED_TOKEN
-                </div>
+              <div>
+                <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-3">
+                  Connecting GitHub (Implemented Auth Gateway)
+                </h2>
+                <p>
+                  This web application implements a stateless GitHub OAuth 2.0
+                  gateway that verifies your developer identity and hands the
+                  authenticated session cleanly back to the native desktop client
+                  using CSRF cookie validation.
+                </p>
               </div>
-              <p className="mt-3 text-sm text-zinc-500">
+
+              {/* 3-Step Visual Auth Pipeline */}
+              <div className="rounded-xl border border-zinc-200/90 bg-zinc-50/70 p-4 sm:p-5 grid grid-cols-1 md:grid-cols-3 gap-3">
+                {[
+                  {
+                    step: "1. Initiate",
+                    route: "GET /api/auth/github",
+                    detail: "Sets CSRF state cookie + noindex header, redirects to GitHub.",
+                  },
+                  {
+                    step: "2. Exchange",
+                    route: "GET /api/auth/callback",
+                    detail: "Validates CSRF state & exchanges code server-side.",
+                  },
+                  {
+                    step: "3. Handoff",
+                    route: `${siteConfig.brand.protocolScheme}://auth`,
+                    detail: "Returns short-lived token to desktop app.",
+                  },
+                ].map((stage) => (
+                  <div
+                    key={stage.step}
+                    className="rounded-lg border border-zinc-200 bg-white p-3.5"
+                  >
+                    <div className="text-[11px] font-mono text-zinc-400">
+                      {stage.step}
+                    </div>
+                    <div className="font-mono text-[12px] font-semibold text-zinc-950 mt-0.5 truncate">
+                      {stage.route}
+                    </div>
+                    <p className="text-[12.5px] text-zinc-500 mt-1">
+                      {stage.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <CopyableCodeBlock
+                filename="github-oauth-gateway.http"
+                label="Auth Protocol"
+                code={OAUTH_FLOW_SNIPPET}
+                variant="dark"
+              />
+
+              <p className="text-sm text-zinc-500">
                 Required environment variables for self-hosting or Vercel
-                deployment: <code className="font-mono text-zinc-800">GITHUB_CLIENT_ID</code>,{" "}
-                <code className="font-mono text-zinc-800">GITHUB_CLIENT_SECRET</code>, and{" "}
-                <code className="font-mono text-zinc-800">NEXT_PUBLIC_SITE_URL</code>. Auth
-                responses send <code className="font-mono text-zinc-800">noindex, nofollow</code>{" "}
-                and <code className="font-mono text-zinc-800">Cache-Control: no-store</code>.
+                deployment:{" "}
+                <code className="font-mono text-zinc-900">GITHUB_CLIENT_ID</code>,{" "}
+                <code className="font-mono text-zinc-900">
+                  GITHUB_CLIENT_SECRET
+                </code>
+                , and{" "}
+                <code className="font-mono text-zinc-900">
+                  NEXT_PUBLIC_SITE_URL
+                </code>
+                . Auth responses send{" "}
+                <code className="font-mono text-zinc-900">
+                  X-Robots-Tag: noindex, nofollow, noarchive
+                </code>{" "}
+                and{" "}
+                <code className="font-mono text-zinc-900">
+                  Cache-Control: no-store
+                </code>
+                .
               </p>
             </section>
 
@@ -275,9 +487,9 @@ export default function DocsPage() {
                 Inviting teammates
               </h2>
               <p>
-                Project owners invite authorized collaborators via workspace invite
-                links or tokens. Only authorized teammates explicitly added to the
-                project participate in workspace synchronization.
+                Project owners invite authorized collaborators via workspace
+                invite links or tokens. Only authorized teammates explicitly added
+                to the project participate in workspace synchronization.
               </p>
             </section>
 
@@ -299,7 +511,7 @@ export default function DocsPage() {
                 >
                   Real-Time Code Synchronization
                 </Link>{" "}
-                for architecture details.
+                to explore the interactive lifecycle simulator.
               </p>
             </section>
 
@@ -332,8 +544,8 @@ export default function DocsPage() {
                   package.json
                 </code>{" "}
                 or lockfiles) keeps team dependencies visible early so developers
-                can align package versions and avoid &ldquo;works on my machine&rdquo;
-                issues across laptops while keeping heavy{" "}
+                can align package versions and avoid &ldquo;works on my
+                machine&rdquo; issues across laptops while keeping heavy{" "}
                 <code className="font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded text-zinc-900">
                   node_modules/
                 </code>{" "}
@@ -343,61 +555,77 @@ export default function DocsPage() {
 
             <section
               id="security"
-              className="scroll-mt-24 pt-8 border-t border-zinc-200/70"
+              className="scroll-mt-24 pt-8 border-t border-zinc-200/70 space-y-5"
             >
-              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-3">
-                Security and privacy
-              </h2>
-              <ul className="list-disc pl-5 space-y-2">
-                <li>
-                  <strong className="text-zinc-900">Zero cloud source retention:</strong>{" "}
-                  Codiwi is designed around local-first synchronization rather
-                  than storing your source repositories in a third-party cloud
-                  database.
-                </li>
-                <li>
-                  <strong className="text-zinc-900">Stateless auth gateway:</strong>{" "}
-                  The web gateway keeps <code className="font-mono text-xs">GITHUB_CLIENT_SECRET</code>{" "}
-                  strictly server-side during OAuth token exchange and never
-                  persists GitHub access tokens to disk or databases.
-                </li>
-                <li>
-                  <strong className="text-zinc-900">Granular ignore patterns:</strong>{" "}
-                  Use <code className="font-mono text-xs">.codiwiignore</code> to
-                  quarantine <code className="font-mono text-xs">.env*</code>,{" "}
-                  <code className="font-mono text-xs">*.pem</code>, credentials,
-                  and build caches strictly on your local hardware.
-                </li>
-              </ul>
+              <div>
+                <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-3">
+                  Security and privacy
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {[
+                    {
+                      title: "Zero cloud source retention",
+                      body: "Designed around local-first synchronization rather than persisting your repositories in a third-party database.",
+                    },
+                    {
+                      title: "Stateless auth gateway",
+                      body: "Keeps GITHUB_CLIENT_SECRET strictly server-side during OAuth exchange and never stores tokens to disk.",
+                    },
+                    {
+                      title: "Granular .codiwiignore",
+                      body: "Quarantines .env*, *.pem certificates, credentials, and build directories locally.",
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.title}
+                      className="rounded-xl border border-zinc-200/90 bg-white p-5"
+                    >
+                      <h3 className="text-[14.5px] font-semibold text-zinc-950 mb-1.5">
+                        {item.title}
+                      </h3>
+                      <p className="text-[13px] text-zinc-600">{item.body}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <CopyableCodeBlock
+                filename=".codiwiignore"
+                label="Recommended baseline"
+                code={CODIWI_IGNORE_SNIPPET}
+              />
             </section>
 
             <section
               id="troubleshooting"
               className="scroll-mt-24 pt-8 border-t border-zinc-200/70"
             >
-              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-3">
+              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-4">
                 Troubleshooting
               </h2>
-              <ul className="list-disc pl-5 space-y-2">
-                <li>
-                  <strong className="text-zinc-900">GitHub OAuth configuration error:</strong>{" "}
-                  Verify <code className="font-mono text-xs">GITHUB_CLIENT_ID</code>,{" "}
-                  <code className="font-mono text-xs">GITHUB_CLIENT_SECRET</code>,
-                  and <code className="font-mono text-xs">NEXT_PUBLIC_SITE_URL</code>{" "}
-                  match your GitHub OAuth App callback URL{" "}
-                  <code className="font-mono text-xs">/api/auth/callback</code>.
-                </li>
-                <li>
-                  <strong className="text-zinc-900">Desktop deep-link prompt blocked:</strong>{" "}
-                  Allow external protocol prompts in your browser or use the
-                  fallback button rendered on the authentication handoff screen.
-                </li>
-                <li>
-                  <strong className="text-zinc-900">Files skipped during sync:</strong>{" "}
-                  Check <code className="font-mono text-xs">.codiwiignore</code>{" "}
-                  rules to ensure excluded patterns are not filtering source paths.
-                </li>
-              </ul>
+              <div className="rounded-xl border border-zinc-200/90 bg-white divide-y divide-zinc-200/80 overflow-hidden">
+                {[
+                  {
+                    title: "GitHub OAuth configuration error",
+                    fix: "Verify GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, and NEXT_PUBLIC_SITE_URL match your GitHub OAuth App callback URL (/api/auth/callback).",
+                  },
+                  {
+                    title: "Desktop deep-link prompt blocked",
+                    fix: "Allow external protocol prompts in your browser or click the fallback launch button rendered on the authentication handoff screen.",
+                  },
+                  {
+                    title: "Files skipped during sync",
+                    fix: "Inspect your local .codiwiignore rules to ensure source directories are not inadvertently filtered.",
+                  },
+                ].map((item) => (
+                  <div key={item.title} className="p-5">
+                    <h3 className="text-[15px] font-semibold text-zinc-950">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-[13.5px] text-zinc-600">{item.fix}</p>
+                  </div>
+                ))}
+              </div>
             </section>
 
             <section
@@ -407,19 +635,7 @@ export default function DocsPage() {
               <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-4">
                 Frequently asked questions
               </h2>
-              <div className="space-y-4">
-                {DOC_FAQS.map((item) => (
-                  <div
-                    key={item.question}
-                    className="rounded-xl border border-zinc-200 bg-white p-5"
-                  >
-                    <h3 className="text-base font-semibold text-zinc-950">
-                      {item.question}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-zinc-600">{item.answer}</p>
-                  </div>
-                ))}
-              </div>
+              <FaqAccordion items={DOC_FAQS} openFirstCount={2} />
             </section>
 
             <section
@@ -429,20 +645,26 @@ export default function DocsPage() {
               <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-2">
                 Changelog
               </h2>
-              <p className="text-xs font-mono text-zinc-400 mb-3">
-                v{siteConfig.brand.version} · {siteConfig.brand.releaseDate}
-              </p>
-              <ul className="list-disc pl-5 space-y-1.5 text-sm">
-                <li>
-                  Launched Codiwi marketing site, multi-workflow documentation, and
-                  public AEO guides for Cursor, Codex, and local code sync.
-                </li>
-                <li>
-                  Hardened stateless GitHub OAuth gateway with CSRF state cookie
-                  validation and <code className="font-mono text-xs">X-Robots-Tag: noindex</code>{" "}
-                  protections.
-                </li>
-              </ul>
+              <div className="rounded-xl border border-zinc-200/90 bg-white p-5">
+                <p className="text-xs font-mono text-zinc-400 mb-3">
+                  v{siteConfig.brand.version} · {siteConfig.brand.releaseDate}
+                </p>
+                <ul className="list-disc pl-5 space-y-1.5 text-sm">
+                  <li>
+                    Launched Codiwi marketing site, multi-workflow interactive
+                    documentation, and AEO guides for Cursor, Codex, and local
+                    code sync.
+                  </li>
+                  <li>
+                    Hardened stateless GitHub OAuth gateway with CSRF state
+                    cookie validation and{" "}
+                    <code className="font-mono text-xs">
+                      X-Robots-Tag: noindex
+                    </code>{" "}
+                    headers.
+                  </li>
+                </ul>
+              </div>
             </section>
 
             <section
@@ -461,6 +683,20 @@ export default function DocsPage() {
                 workflows.
               </p>
             </section>
+
+            <CtaBanner
+              eyebrow="Next step"
+              title="See how your team connects across tools."
+              description="Explore the real-time code synchronization lifecycle or read how Cursor and OpenAI Codex teammates stay aligned."
+              primaryCta={{
+                label: "Explore Collaboration",
+                href: "/ai-coding-collaboration",
+              }}
+              secondaryCta={{
+                label: "Read Engineering Blog",
+                href: "/blog",
+              }}
+            />
           </div>
         </div>
       </div>

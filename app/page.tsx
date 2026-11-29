@@ -1,21 +1,30 @@
 import type { Metadata } from "next";
 import { CodiwiLanding } from "@/components/CodiwiLanding";
 import { JsonLd } from "@/components/JsonLd";
+import { HOME_FAQS } from "@/lib/home-faqs";
+import { buildPageMetadata } from "@/lib/metadata";
 import {
+  buildFaqSchema,
   buildOrganizationSchema,
   buildSoftwareApplicationSchema,
   buildWebSiteSchema,
 } from "@/lib/schema";
-import { canonicalUrl } from "@/lib/site-url";
 
-export const metadata: Metadata = {
-  title: "Codiwi — Vibe coding, together.",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Codiwi — Vibe Coding, Together | AI Coding Collaboration",
+  absoluteTitle: true,
+  ogTitle: "Codiwi — Vibe coding, together.",
   description:
-    "Build with Cursor, Codex, Antigravity or your preferred coding environment. Codiwi connects your team and keeps compatible changes synchronized across your shared project.",
-  alternates: {
-    canonical: canonicalUrl("/"),
-  },
-};
+    "Build with Cursor, Codex, Antigravity or VS Code. Codiwi connects your team and keeps compatible changes synchronized across your shared local project.",
+  path: "/",
+  keywords: [
+    "Codiwi",
+    "vibe coding together",
+    "AI coding collaboration platform",
+    "real-time code synchronization",
+    "collaborate using Cursor and Codex",
+  ],
+});
 
 export default function HomePage() {
   return (
@@ -25,6 +34,7 @@ export default function HomePage() {
           buildOrganizationSchema(),
           buildWebSiteSchema(),
           buildSoftwareApplicationSchema(),
+          buildFaqSchema(HOME_FAQS),
         ]}
       />
       <CodiwiLanding />

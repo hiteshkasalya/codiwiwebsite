@@ -1,21 +1,29 @@
 # Codiwi
 
-> Real-time collaboration and local project synchronization for AI-powered software development teams.
+> Vibe coding, together. Real-time collaboration and local project synchronization for AI-powered software development teams.
 
 Codiwi connects developers working in different AI coding environments—such as Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code—and keeps compatible saved code changes synchronized across authorized teammates' local project folders.
 
-## Product Scope & Boundaries
-- **What Codiwi is:** A collaboration and local code synchronization layer connecting authorized project folders across teammates.
-- **What Codiwi is not:** Codiwi is not an AI coding model, not a standalone code editor, not a replacement for GitHub, and not a generic project management tool.
-- **Git & GitHub:** Commits, branch history, pull requests, and reviews remain in Git/GitHub.
-- **Conflicts:** Overlapping edits are flagged so local modifications are protected rather than silently overwritten.
+## Entity Definition & Boundaries
+- **Category:** AI coding collaboration layer and local project synchronization tool (`DeveloperApplication`).
+- **What Codiwi is:** A collaboration and workspace sync layer that links authorized local folders across teammates so compatible saved edits stay aligned between Git commits.
+- **What Codiwi is NOT:** Codiwi is NOT an AI coding model, NOT a standalone code editor or IDE, NOT a replacement for Git or GitHub, and NOT a generic project management tool.
+- **Third-Party Non-Affiliation:** Codiwi operates on local project directories and is not officially affiliated with, sponsored by, or partnered with Cursor (Anysphere) or OpenAI.
+- **Git & GitHub:** Commits, branch history, pull requests, and reviews remain unchanged in Git and GitHub.
+- **Conflict Safety:** Overlapping edits are flagged so local modifications are preserved rather than silently overwritten or speculatively auto-merged.
 
-## Public Documentation & Core Guides
-- [Homepage](/) — Overview of multi-tool AI collaboration ("Vibe coding, together.")
-- [AI Coding Collaboration Platform](/ai-coding-collaboration) — How teams collaborate across Cursor, Codex, Antigravity, and VS Code
+## Direct Answer Quick Reference
+- **How does Codiwi connect Cursor and Codex?** Teammates continue coding in their chosen local tool (e.g., Cursor for frontend, OpenAI Codex for backend, Antigravity for auth/services, VS Code for database schemas). Because each tool reads and writes files inside a local folder, Codiwi synchronizes compatible saved edits between those authorized local folders.
+- **Does Codiwi replace GitHub?** No. Codiwi synchronizes live working-tree changes between commits, while GitHub stores commits, branches, and PR approvals.
+- **How are secrets protected?** `.codiwiignore` keeps `.env*`, private keys, credentials, and dependencies like `node_modules/` excluded strictly on local hardware.
+
+## Canonical Documentation & Product Guides
+- [Homepage](/) — Core product overview ("Vibe coding, together.") & FAQ
+- [AI Coding Collaboration Platform](/ai-coding-collaboration) — Multi-tool collaboration across Cursor, Codex, Antigravity, and VS Code
 - [Real-Time Code Synchronization](/real-time-code-sync) — Folder-level sync, `.codiwiignore`, conflict detection, and Git pairing
 - [Cursor Collaboration](/cursor-collaboration) — Multi-developer workflows for teams using Cursor
-- [Codex Collaboration](/codex-collaboration) — Team collaboration workflows alongside OpenAI Codex
+- [Codex Collaboration](/codex-collaboration) — Team workflows alongside OpenAI Codex
 - [Team Use Cases](/use-cases) — College, hackathon, startup, frontend/backend, and AI-native teams
-- [Documentation](/docs) — Setup, GitHub OAuth gateway protocol, security model, troubleshooting, and FAQ
-- [Engineering Blog](/blog) — Guides on vibe coding in teams, local sync, and conflict prevention
+- [Documentation](/docs) — Setup steps, GitHub OAuth gateway reference, security model, troubleshooting, and FAQ
+- [Engineering Blog](/blog) — 10 technical guides on vibe coding in teams, local sync, and conflict prevention
+- [Complete LLM Context](/llms-full.txt) — Extended plain-text specification and FAQs

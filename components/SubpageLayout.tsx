@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CodiwiMark } from "@/components/CodiwiMark";
 import { JsonLd } from "@/components/JsonLd";
+import { SubpageHeaderClient } from "@/components/SubpageHeaderClient";
 import { siteConfig } from "@/config/site";
 import { BreadcrumbItem, buildBreadcrumbSchema } from "@/lib/schema";
 
@@ -14,104 +15,41 @@ export function SubpageLayout({ breadcrumbs, children }: SubpageLayoutProps) {
     <div className="min-h-screen flex flex-col bg-surface-canvas text-text-primary">
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
 
-      {/* Header matching homepage design system */}
-      <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-border-hairline/80">
-        <div className="h-16 max-w-[1120px] mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 group active:scale-95 transition-transform shrink-0"
-          >
-            <div className="w-7 h-7 rounded-lg bg-zinc-950 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
-              <CodiwiMark className="w-4 h-2.5" />
-            </div>
-            <span className="font-semibold text-[17px] tracking-tight text-text-primary">
-              Codiwi
-            </span>
-          </Link>
-
-          <nav
-            aria-label="Primary"
-            className="hidden md:flex items-center gap-6 text-[13px] font-medium text-text-secondary"
-          >
-            <Link
-              href="/ai-coding-collaboration"
-              className="hover:text-text-primary transition-colors"
-            >
-              Collaboration
-            </Link>
-            <Link
-              href="/real-time-code-sync"
-              className="hover:text-text-primary transition-colors"
-            >
-              Real-Time Sync
-            </Link>
-            <Link
-              href="/use-cases"
-              className="hover:text-text-primary transition-colors"
-            >
-              Use Cases
-            </Link>
-            <Link
-              href="/docs"
-              className="hover:text-text-primary transition-colors"
-            >
-              Docs
-            </Link>
-            <Link
-              href="/blog"
-              className="hover:text-text-primary transition-colors"
-            >
-              Blog
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-3 shrink-0">
-            <a
-              href={siteConfig.nav.signInHref}
-              className="text-[13px] font-medium text-text-secondary hover:text-text-primary transition-colors hidden sm:block px-2"
-              title="Sign in with GitHub"
-            >
-              Sign in
-            </a>
-            <Link
-              href="/#download"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-900 text-white font-medium text-[13px] hover:bg-black transition-all shadow-sm"
-            >
-              <span>Download</span>
-              <span className="material-symbols-outlined text-[15px]">
-                arrow_forward
-              </span>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SubpageHeaderClient />
 
       <main className="flex-1">
-        {/* Visible Breadcrumb Trail */}
-        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-8">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-[12px] text-zinc-500"
-          >
-            {breadcrumbs.map((crumb, idx) => {
-              const isLast = idx === breadcrumbs.length - 1;
-              return (
-                <span key={crumb.path} className="inline-flex items-center gap-1.5">
-                  {idx > 0 && <span className="text-zinc-300">/</span>}
-                  {isLast ? (
-                    <span className="font-medium text-zinc-900">{crumb.name}</span>
-                  ) : (
-                    <Link
-                      href={crumb.path}
-                      className="hover:text-zinc-900 transition-colors"
-                    >
-                      {crumb.name}
-                    </Link>
-                  )}
-                </span>
-              );
-            })}
-          </nav>
+        {/* Visible Breadcrumb Strip */}
+        <div className="border-b border-zinc-100 bg-white">
+          <div className="max-w-[1120px] mx-auto px-5 sm:px-8 py-3">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-1.5 text-[12px] text-zinc-500"
+            >
+              {breadcrumbs.map((crumb, idx) => {
+                const isLast = idx === breadcrumbs.length - 1;
+                return (
+                  <span
+                    key={crumb.path}
+                    className="inline-flex items-center gap-1.5"
+                  >
+                    {idx > 0 && <span className="text-zinc-300">/</span>}
+                    {isLast ? (
+                      <span className="font-medium text-zinc-900">
+                        {crumb.name}
+                      </span>
+                    ) : (
+                      <Link
+                        href={crumb.path}
+                        className="hover:text-zinc-900 transition-colors"
+                      >
+                        {crumb.name}
+                      </Link>
+                    )}
+                  </span>
+                );
+              })}
+            </nav>
+          </div>
         </div>
 
         {children}
@@ -131,8 +69,8 @@ export function SubpageLayout({ breadcrumbs, children }: SubpageLayoutProps) {
                 </span>
               </Link>
               <p className="text-sm text-zinc-500 leading-relaxed">
-                Real-time collaboration and local project synchronization for
-                teams using AI coding environments.
+                Vibe coding, together. Real-time collaboration and local project
+                synchronization across AI coding environments.
               </p>
             </div>
 
@@ -202,6 +140,12 @@ export function SubpageLayout({ breadcrumbs, children }: SubpageLayoutProps) {
               >
                 Changelog
               </Link>
+              <a
+                href="/llms.txt"
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+              >
+                llms.txt
+              </a>
             </div>
 
             <div className="flex flex-col gap-2.5">

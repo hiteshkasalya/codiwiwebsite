@@ -1,18 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SubpageLayout } from "@/components/SubpageLayout";
 import { JsonLd } from "@/components/JsonLd";
+import { SubpageLayout } from "@/components/SubpageLayout";
+import {
+  CtaBanner,
+  FaqAccordion,
+  SectionHeading,
+  SubpageHero,
+} from "@/components/SubpageUI";
+import { EditorBridgeInteractive } from "@/components/WorkflowVisuals";
 import { buildPageMetadata } from "@/lib/metadata";
 import { buildFaqSchema, FaqEntry } from "@/lib/schema";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "OpenAI Codex Team Collaboration",
-  ogTitle: "Collaborate Using OpenAI Codex Across Your Team — Codiwi",
+  title: "OpenAI Codex Collaboration Across Teams",
+  ogTitle: "Collaborate Using OpenAI Codex Across Your Team | Codiwi",
   description:
-    "How teams synchronize code between OpenAI Codex workflows and teammates using Cursor, Google Antigravity, or Visual Studio Code.",
+    "How teams synchronize code between OpenAI Codex workflows and teammates using Cursor, Google Antigravity, or Visual Studio Code on one local codebase.",
   path: "/codex-collaboration",
   ogDescription:
     "Connect local project folders so backend and CLI edits created with OpenAI Codex stay aligned with teammates using Cursor or VS Code.",
+  keywords: [
+    "OpenAI Codex collaboration",
+    "collaborate using Codex and Cursor",
+    "sync Codex local changes",
+    "Codex team workflow",
+  ],
 });
 
 const FAQS: FaqEntry[] = [
@@ -43,100 +56,107 @@ export default function CodexCollaborationPage() {
     >
       <JsonLd data={buildFaqSchema(FAQS)} />
 
-      <article className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-10 pb-16">
-        <header className="max-w-3xl">
-          <p className="text-[13px] font-medium text-zinc-400 mb-2">
-            Cross-environment Codex workflow
-          </p>
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-zinc-950 leading-[1.1]">
-            Collaborate with OpenAI Codex alongside any editor.
-          </h1>
-          <p className="mt-5 text-base sm:text-lg text-zinc-600 leading-relaxed">
-            When backend or infrastructure engineers use OpenAI Codex while
-            frontend teammates build in Cursor or VS Code, Codiwi bridges their
-            authorized local project folders in real time.
-          </p>
-        </header>
+      <SubpageHero
+        eyebrow="Cross-environment Codex workflow"
+        title="Collaborate with OpenAI Codex"
+        titleMuted="alongside any editor."
+        description="When backend or infrastructure engineers run OpenAI Codex tasks while frontend teammates work in Cursor or VS Code, Codiwi bridges their authorized local project folders automatically."
+        primaryCta={{
+          label: "Inspect Real-Time Sync",
+          href: "/real-time-code-sync",
+        }}
+        secondaryCta={{
+          label: "See Cursor Workflow",
+          href: "/cursor-collaboration",
+        }}
+        quickCard={{
+          badge: "CLI & GUI Alignment",
+          title: "Bridge CLI task outputs to GUI editors",
+          summary:
+            "Keep terminal-first workflows running cleanly while UI teammates import newly saved API endpoints and typed schemas locally.",
+          points: [
+            { label: "Sync model", value: "Local directory level" },
+            { label: "Compatible UI", value: "Cursor, Antigravity, VS Code" },
+            { label: "Affiliation", value: "Independent (not OpenAI)" },
+          ],
+        }}
+      />
 
-        <section className="mt-10 rounded-xl border border-zinc-200 bg-surface-subtle p-6 sm:p-8">
-          <h2 className="text-xl font-semibold text-zinc-950">
-            Connecting CLI &amp; agent outputs with the rest of your team
-          </h2>
-          <p className="mt-3 text-sm text-zinc-600 leading-relaxed">
-            Developers using CLI-first or task-based workflows like OpenAI Codex
-            frequently generate endpoints, services, or schema updates directly
-            inside their local repository folder. Without a shared local
-            synchronization layer, teammates in GUI editors remain out of sync
-            until branches are pushed. Codiwi observes compatible saved files in
-            your connected project tree and delivers updates straight to
-            teammates&apos; local folders.
-          </p>
+      <article className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-14 pb-16 space-y-14">
+        <section>
+          <SectionHeading
+            eyebrow="Interactive split bridge"
+            title="Watch Codex outputs align cleanly"
+            muted="with teammate workspaces."
+            description="Inspect how saved Python, API, or service code generated with Codex becomes immediately testable locally."
+          />
+          <EditorBridgeInteractive initialScenarioId="codex-vscode" />
         </section>
 
-        <section className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-xl border border-zinc-200 bg-white p-6">
+        <section className="rounded-2xl border border-zinc-200/90 bg-zinc-200/75 gap-px grid grid-cols-1 md:grid-cols-2 overflow-hidden">
+          <div className="bg-white p-7 sm:p-8">
+            <span className="font-mono text-[11px] text-zinc-400 block mb-2">
+              MIXED WORKFLOWS
+            </span>
             <h2 className="text-lg font-semibold text-zinc-950 mb-2">
               Mixed-tool collaboration without migration
             </h2>
             <p className="text-sm text-zinc-600 leading-relaxed">
-              Backend developers do not have to abandon Codex workflows, and UI
-              developers do not have to leave Cursor, Antigravity, or VS Code.
-              Everyone keeps their preferred tool while contributing to the same
-              live local codebase.
+              Backend developers keep terminal and CLI Codex workflows intact,
+              and UI developers stay inside Cursor, Antigravity, or VS Code.
+              Everyone contributes cleanly to the same synchronized project.
             </p>
           </div>
-          <div className="rounded-xl border border-zinc-200 bg-white p-6">
+          <div className="bg-surface-subtle p-7 sm:p-8">
+            <span className="font-mono text-[11px] text-zinc-400 block mb-2">
+              VERSION CONTROL
+            </span>
             <h2 className="text-lg font-semibold text-zinc-950 mb-2">
               GitHub stays your permanent history
             </h2>
             <p className="text-sm text-zinc-600 leading-relaxed">
-              Once a feature is ready, review diffs, run tests, and commit
-              normally to GitHub without cluttering history with interim sync
-              commits.
+              Once a slice passes local testing across teammates, stage clean
+              commits, review diffs, and open GitHub pull requests without
+              cluttering history with interim sync commits.
             </p>
           </div>
         </section>
 
-        <p className="mt-8 text-xs text-zinc-400">
-          Note: Codiwi is an independent product and is not affiliated with,
-          endorsed by, or officially partnered with OpenAI.
-        </p>
-
-        <section className="mt-12">
-          <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-5">
-            Frequently asked questions
-          </h2>
-          <div className="space-y-4">
-            {FAQS.map((item) => (
-              <div
-                key={item.question}
-                className="rounded-xl border border-zinc-200 bg-white p-6"
-              >
-                <h3 className="text-base font-semibold text-zinc-950">
-                  {item.question}
-                </h3>
-                <p className="mt-2 text-sm text-zinc-600 leading-relaxed">
-                  {item.answer}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <div className="mt-10 flex flex-wrap gap-3 text-sm">
+        <div className="rounded-xl border border-zinc-200 bg-surface-subtle px-5 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
+          <span>
+            Independence note: Codiwi is an independent developer tool and is
+            not affiliated with, endorsed by, or officially partnered with
+            OpenAI.
+          </span>
           <Link
-            href="/cursor-collaboration"
-            className="px-4 py-2 rounded-lg border border-zinc-200 hover:border-zinc-900 font-medium text-zinc-900"
+            href="/docs"
+            className="font-medium text-zinc-900 underline underline-offset-4 shrink-0"
           >
-            See Cursor Collaboration →
-          </Link>
-          <Link
-            href="/real-time-code-sync"
-            className="px-4 py-2 rounded-lg border border-zinc-200 hover:border-zinc-900 font-medium text-zinc-900"
-          >
-            How Local Sync Works →
+            Setup docs →
           </Link>
         </div>
+
+        <section>
+          <SectionHeading
+            eyebrow="Questions & answers"
+            title="Frequently asked questions"
+          />
+          <FaqAccordion items={FAQS} openFirstCount={2} />
+        </section>
+
+        <CtaBanner
+          eyebrow="Explore mixed teams"
+          title="Connect Cursor frontend and Codex backend in one folder."
+          description="Read our engineering guide on mixed-tool parallel collaboration or check real team use cases."
+          primaryCta={{
+            label: "Cursor Collaboration",
+            href: "/cursor-collaboration",
+          }}
+          secondaryCta={{
+            label: "AI Coding Collaboration",
+            href: "/ai-coding-collaboration",
+          }}
+        />
       </article>
     </SubpageLayout>
   );

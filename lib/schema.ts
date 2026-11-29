@@ -19,7 +19,18 @@ export function buildOrganizationSchema() {
     "@id": `${origin}/#organization`,
     name: "Codiwi",
     url: origin,
-    logo: canonicalUrl("/icon.svg"),
+    description:
+      "Codiwi builds the real-time collaboration and local project synchronization layer for software teams working across different AI coding environments.",
+    logo: {
+      "@type": "ImageObject",
+      url: canonicalUrl("/icon.svg"),
+    },
+    knowsAbout: [
+      "Collaborative Software Development",
+      "Real-Time Code Synchronization",
+      "AI Coding Team Collaboration",
+      "Local-First Workspace Synchronization",
+    ],
     sameAs: [siteConfig.brand.githubUrl],
   };
 }
@@ -32,8 +43,12 @@ export function buildWebSiteSchema() {
     "@id": `${origin}/#website`,
     name: "Codiwi",
     url: origin,
+    inLanguage: "en-US",
     description:
       "Real-time collaboration and local project synchronization for development teams using AI coding environments.",
+    about: {
+      "@id": `${origin}/#software`,
+    },
     publisher: {
       "@id": `${origin}/#organization`,
     },
@@ -49,15 +64,26 @@ export function buildSoftwareApplicationSchema() {
     name: "Codiwi",
     applicationCategory: "DeveloperApplication",
     operatingSystem: "macOS, Windows",
+    softwareVersion: siteConfig.brand.version,
+    isAccessibleForFree: true,
     url: origin,
+    image: canonicalUrl("/opengraph-image"),
+    downloadUrl: canonicalUrl("/#download"),
+    softwareHelp: {
+      "@type": "WebPage",
+      url: canonicalUrl("/docs"),
+      name: "Codiwi Documentation",
+    },
+    disambiguatingDescription:
+      "Collaboration and local project folder synchronization layer for teams using Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code. Codiwi is not an AI coding model, standalone code editor, or GitHub replacement.",
     description:
       "Codiwi connects developers using different AI coding environments—such as Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code—and synchronizes compatible saved code changes across authorized local project folders.",
     featureList: [
       "Local project folder synchronization across authorized teammates",
-      "Support for workflows alongside Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code",
-      "Conflict detection and local stash protection for overlapping edits",
-      "GitHub OAuth gateway and repository-friendly workflow",
-      "Granular .codiwiignore controls to keep secrets local",
+      "Support for team workflows using Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code",
+      "Conflict detection and local edit protection for overlapping modifications",
+      "Stateless GitHub OAuth gateway and non-intrusive Git/GitHub compatibility",
+      "Granular .codiwiignore rules to keep secrets and build artifacts local",
     ],
     publisher: {
       "@id": `${origin}/#organization`,
@@ -100,6 +126,7 @@ export function buildArticleSchema(params: {
   datePublished: string;
   dateModified?: string;
   keywords?: string[];
+  articleSection?: string;
 }) {
   const origin = getCanonicalOrigin();
   const url = canonicalUrl(params.path);
@@ -109,12 +136,15 @@ export function buildArticleSchema(params: {
     headline: params.title,
     description: params.description,
     url,
+    inLanguage: "en-US",
+    image: canonicalUrl("/opengraph-image"),
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": url,
     },
     datePublished: params.datePublished,
     dateModified: params.dateModified ?? params.datePublished,
+    ...(params.articleSection ? { articleSection: params.articleSection } : {}),
     author: {
       "@id": `${origin}/#organization`,
     },
@@ -122,5 +152,35 @@ export function buildArticleSchema(params: {
       "@id": `${origin}/#organization`,
     },
     ...(params.keywords ? { keywords: params.keywords.join(", ") } : {}),
+  };
+}
+
+export function buildCollectionPageSchema(params: {
+  name: string;
+  description: string;
+  path: string;
+  items: { name: string; path: string }[];
+}) {
+  const origin = getCanonicalOrigin();
+  const url = canonicalUrl(params.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: params.name,
+    description: params.description,
+    url,
+    inLanguage: "en-US",
+    isPartOf: {
+      "@id": `${origin}/#website`,
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: params.items.map((item, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: item.name,
+        url: canonicalUrl(item.path),
+      })),
+    },
   };
 }

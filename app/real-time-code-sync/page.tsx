@@ -1,17 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SubpageLayout } from "@/components/SubpageLayout";
+import { CopyableCodeBlock } from "@/components/InteractiveControls";
 import { JsonLd } from "@/components/JsonLd";
+import { SubpageLayout } from "@/components/SubpageLayout";
+import {
+  CtaBanner,
+  FaqAccordion,
+  SectionHeading,
+  SubpageHero,
+} from "@/components/SubpageUI";
+import { SyncEngineSimulator } from "@/components/WorkflowVisuals";
 import { buildPageMetadata } from "@/lib/metadata";
 import { buildFaqSchema, FaqEntry } from "@/lib/schema";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Real-Time Code Synchronization",
+  title: "Real-Time Code Synchronization for Teams",
+  ogTitle: "Real-Time Local Code Synchronization | Codiwi",
   description:
-    "How Codiwi synchronizes compatible saved changes between authorized local project folders, detects conflicts, and works alongside Git.",
+    "How Codiwi synchronizes compatible saved changes between authorized local project folders, detects overlapping conflicts, and pairs cleanly with Git.",
   path: "/real-time-code-sync",
   ogDescription:
     "Learn how Codiwi monitors local project trees, delivers compatible saved changes, and protects overlapping local work.",
+  keywords: [
+    "real-time code synchronization",
+    "developer code synchronization",
+    "sync local project folders",
+    "prevent merge conflicts",
+  ],
 });
 
 const FAQS: FaqEntry[] = [
@@ -30,7 +45,56 @@ const FAQS: FaqEntry[] = [
     answer:
       "No. Codiwi synchronizes working-tree files locally without rewriting your Git commit history, force-pushing branches, or altering GitHub remotes.",
   },
+  {
+    question: "What happens if a teammate loses internet connection while coding?",
+    answer:
+      "Local work never stops because files live directly on disk. Once the teammate reconnects, compatible missed changes catch up while overlapping edits stay protected.",
+  },
 ];
+
+const SYNC_ARCHITECTURE_PILLARS = [
+  {
+    eyebrow: "01 · Local disk",
+    title: "Local project synchronization",
+    body: "Instead of tying collaboration to a browser IDE or single vendor plugin, Codiwi watches your authorized local project folder directly.",
+  },
+  {
+    eyebrow: "02 · Privacy filter",
+    title: "Filesystem monitoring & ignore rules",
+    body: "Respects .codiwiignore rules—keeping .env*, private keys (*.pem), credentials, and build trees like node_modules or .next isolated locally.",
+  },
+  {
+    eyebrow: "03 · Save relay",
+    title: "Compatible saved changes",
+    body: "When teammates work across separate files or compatible regions, saved edits propagate across authorized local directories cleanly.",
+  },
+  {
+    eyebrow: "04 · Zero overwrites",
+    title: "Conflict detection & protection",
+    body: "Codiwi does not apply guesswork overwrites. Overlapping modifications are flagged safely so developers preserve local code.",
+  },
+  {
+    eyebrow: "05 · Continuity",
+    title: "Offline & reconnect behavior",
+    body: "Disconnections never lock up local files. Pending local changes stay safe on hardware until peer sync resumes cleanly.",
+  },
+  {
+    eyebrow: "06 · Version control",
+    title: "Working alongside Git & GitHub",
+    body: "Commit milestones, branches, CI checks, and pull request reviews stay completely intact inside Git and GitHub.",
+  },
+];
+
+const IGNORE_SNIPPET = `# Environment secrets & keys stay strictly on your machine
+.env
+.env.*
+*.pem
+credentials.json
+
+# Heavy dependencies & local build output
+node_modules/
+.next/
+dist/`;
 
 export default function RealTimeCodeSyncPage() {
   return (
@@ -42,108 +106,128 @@ export default function RealTimeCodeSyncPage() {
     >
       <JsonLd data={buildFaqSchema(FAQS)} />
 
-      <article className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-10 pb-16">
-        <header className="max-w-3xl">
-          <p className="text-[13px] font-medium text-zinc-400 mb-2">
-            Real-time code synchronization
-          </p>
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-zinc-950 leading-[1.1]">
-            Automatic local project synchronization between teammates.
-          </h1>
-          <p className="mt-5 text-base sm:text-lg text-zinc-600 leading-relaxed">
-            Share compatible saved changes directly between authorized local
-            project folders without stopping to commit work-in-progress snapshots
-            or run repeated <code className="font-mono text-zinc-900">git pull</code>{" "}
-            commands.
-          </p>
-        </header>
+      <SubpageHero
+        eyebrow="Real-time code synchronization"
+        title="Automatic local project sync"
+        titleMuted="between teammates."
+        description="Share compatible saved changes directly between authorized local project folders without stopping to commit work-in-progress snapshots or run repeated git pull commands."
+        primaryCta={{ label: "Read Docs", href: "/docs#real-time-sync" }}
+        secondaryCta={{
+          label: "AI Collaboration Overview",
+          href: "/ai-coding-collaboration",
+        }}
+        quickCard={{
+          badge: "Sync Guarantees",
+          title: "Safe working-tree alignment",
+          summary:
+            "Compatible saved changes sync cleanly across peers, secrets remain local via .codiwiignore, and Git commits remain intentional.",
+          points: [
+            { label: "Sync trigger", value: "Compatible file saves on disk" },
+            { label: "Secrets filter", value: ".codiwiignore isolation" },
+            { label: "Conflict safety", value: "Preserve local buffer" },
+          ],
+        }}
+      />
 
-        <section className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {[
-            {
-              title: "Local project synchronization",
-              body: "Instead of tying collaboration to a browser IDE or a single editor extension, Codiwi operates directly on your authorized local project folder. Files written by any editor or terminal workflow on your machine become eligible for sync once saved.",
-            },
-            {
-              title: "Filesystem monitoring & ignore rules",
-              body: "Your workspace respects ignore patterns—keeping environment files (.env*), private keys (*.pem), credentials, and build directories like node_modules or .next isolated on your local machine.",
-            },
-            {
-              title: "Compatible saved changes",
-              body: "When teammates work in separate files or compatible sections of the repository, saved changes propagate across authorized local trees automatically so everyone builds against the current codebase.",
-            },
-            {
-              title: "Conflict detection & protection",
-              body: "Codiwi does not guess or silently overwrite overlapping code. When conflicting modifications are detected, local changes are preserved safely so developers can resolve overlap intentionally.",
-            },
-            {
-              title: "Offline & reconnect behavior",
-              body: "Local work never stops if a teammate temporarily disconnects. Unsynced local changes stay safe on disk and reconcile once the peer session reconnects.",
-            },
-            {
-              title: "Working alongside Git & GitHub",
-              body: "Codiwi handles live collaboration between commits. Your team continues committing clean milestones, opening GitHub pull requests, running CI checks, and reviewing code as usual.",
-            },
-          ].map((card) => (
-            <div
-              key={card.title}
-              className="rounded-xl border border-zinc-200 bg-white p-6 sm:p-7"
-            >
-              <h2 className="text-lg font-semibold text-zinc-950 mb-2">
-                {card.title}
-              </h2>
-              <p className="text-sm text-zinc-600 leading-relaxed">{card.body}</p>
-            </div>
-          ))}
+      <article className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-14 pb-16 space-y-16">
+        {/* Interactive Sync Pipeline & .codiwiignore Tester */}
+        <section>
+          <SectionHeading
+            eyebrow="Interactive pipeline"
+            title="Inspect every stage of local sync"
+            muted="and conflict protection."
+            description="Switch between compatible saves, overlapping conflicts, ignore rules, and reconnect handling."
+          />
+          <SyncEngineSimulator />
         </section>
 
-        <section className="mt-12 rounded-xl border border-zinc-200 bg-surface-subtle p-6 sm:p-8">
-          <h2 className="text-xl font-semibold text-zinc-950">
-            How Codiwi differs from manual Git pulls
-          </h2>
-          <p className="mt-3 text-sm text-zinc-600 leading-relaxed">
-            Git is built to record intentional historical snapshots. Using Git as
-            a real-time handoff mechanism forces developers to create noisy
-            &ldquo;wip&rdquo; commits, stash local edits, and pull repeatedly just
-            so a frontend developer can inspect a newly created API route. Codiwi
-            separates live workspace alignment from versioned commit history.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3 text-sm">
-            <Link
-              href="/blog/git-pull-vs-automatic-local-project-synchronization"
-              className="font-medium text-zinc-950 underline underline-offset-4"
-            >
-              Read: Git Pull vs Automatic Local Project Synchronization →
-            </Link>
-            <Link
-              href="/docs#real-time-sync"
-              className="font-medium text-zinc-600 hover:text-zinc-950"
-            >
-              Documentation: Real-time sync →
-            </Link>
-          </div>
-        </section>
-
-        <section className="mt-12">
-          <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-5">
-            Frequently asked questions
-          </h2>
-          <div className="space-y-4">
-            {FAQS.map((item) => (
-              <div
-                key={item.question}
-                className="rounded-xl border border-zinc-200 bg-white p-6"
-              >
-                <h3 className="text-base font-semibold text-zinc-950">
-                  {item.question}
+        {/* Architectural 1px Hairline Bento Grid */}
+        <section>
+          <SectionHeading
+            eyebrow="Architecture pillars"
+            title="Six guarantees built around local files,"
+            muted="never browser lock-in."
+          />
+          <div className="rounded-xl border border-zinc-200/90 bg-zinc-200/75 gap-px grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 overflow-hidden">
+            {SYNC_ARCHITECTURE_PILLARS.map((card) => (
+              <div key={card.title} className="bg-white p-6 sm:p-7">
+                <span className="text-[11.5px] font-mono text-zinc-400 block mb-2.5">
+                  {card.eyebrow}
+                </span>
+                <h3 className="text-[16px] font-semibold text-zinc-950 tracking-[-0.015em] mb-1.5">
+                  {card.title}
                 </h3>
-                <p className="mt-2 text-sm text-zinc-600 leading-relaxed">
-                  {item.answer}
+                <p className="text-[13.5px] text-zinc-500 leading-relaxed">
+                  {card.body}
                 </p>
               </div>
             ))}
           </div>
         </section>
+
+        {/* Git Pull vs Codiwi Comparison & Copyable .codiwiignore */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-7 rounded-2xl border border-zinc-200/90 bg-surface-subtle p-6 sm:p-8">
+            <h2 className="text-xl font-semibold text-zinc-950">
+              How Codiwi complements Git &amp; GitHub
+            </h2>
+            <p className="mt-3 text-sm text-zinc-600 leading-relaxed">
+              Git is built to record intentional historical snapshots. Using Git
+              commits as a live chat handoff forces teammates to push messy
+              &ldquo;wip&rdquo; snapshots, stash half-done files, and run{" "}
+              <code className="font-mono text-zinc-900">git pull</code>{" "}
+              constantly just to inspect an updated endpoint. Codiwi keeps live
+              folders aligned cleanly between commits while GitHub retains your
+              formal review and release workflow.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3 text-sm">
+              <Link
+                href="/blog/git-pull-vs-automatic-local-project-synchronization"
+                className="font-medium text-zinc-950 underline underline-offset-4"
+              >
+                Read: Git Pull vs Automatic Local Synchronization →
+              </Link>
+              <Link
+                href="/docs#real-time-sync"
+                className="font-medium text-zinc-600 hover:text-zinc-950"
+              >
+                Documentation →
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <CopyableCodeBlock
+              filename=".codiwiignore"
+              label="Local privacy rules"
+              code={IGNORE_SNIPPET}
+              variant="dark"
+            />
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section>
+          <SectionHeading
+            eyebrow="Questions & answers"
+            title="Frequently asked questions"
+          />
+          <FaqAccordion items={FAQS} openFirstCount={2} />
+        </section>
+
+        <CtaBanner
+          eyebrow="See tool workflows"
+          title="Pair Cursor, Codex, Antigravity, and VS Code seamlessly."
+          description="Explore editor-specific collaboration guides or see how startup and hackathon teams work in parallel."
+          primaryCta={{
+            label: "Cursor Collaboration",
+            href: "/cursor-collaboration",
+          }}
+          secondaryCta={{
+            label: "Codex Collaboration",
+            href: "/codex-collaboration",
+          }}
+        />
       </article>
     </SubpageLayout>
   );

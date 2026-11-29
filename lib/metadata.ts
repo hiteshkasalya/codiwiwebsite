@@ -10,6 +10,7 @@ const DEFAULT_OG_IMAGE = {
 
 export function buildPageMetadata(params: {
   title: string;
+  absoluteTitle?: boolean;
   description: string;
   path: string;
   ogTitle?: string;
@@ -19,11 +20,13 @@ export function buildPageMetadata(params: {
   keywords?: string[];
 }): Metadata {
   const url = canonicalUrl(params.path);
-  const ogTitle = params.ogTitle ?? `${params.title} — Codiwi`;
+  const ogTitle =
+    params.ogTitle ??
+    (params.absoluteTitle ? params.title : `${params.title} | Codiwi`);
   const ogDescription = params.ogDescription ?? params.description;
 
   return {
-    title: params.title,
+    title: params.absoluteTitle ? { absolute: params.title } : params.title,
     description: params.description,
     ...(params.keywords ? { keywords: params.keywords } : {}),
     alternates: {
