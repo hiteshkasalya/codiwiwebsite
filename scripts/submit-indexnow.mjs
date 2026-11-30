@@ -29,6 +29,7 @@ const PUBLIC_PATHS = [
   "/",
   "/ai-coding-collaboration",
   "/real-time-code-sync",
+  "/how-it-works",
   "/cursor-collaboration",
   "/codex-collaboration",
   "/use-cases",

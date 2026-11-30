@@ -12,7 +12,8 @@ import { getCanonicalOrigin } from "@/lib/site-url";
  *     - GPTBot is also currently allowed on public marketing & documentation pages (never on /api/)
  *       to maximize early category visibility for a new product. Set `disallow: "/"` on GPTBot if
  *       you later choose to opt out of model training while preserving OAI-SearchBot discovery.
- * - Private/auth endpoints (/api/auth/*) and Next.js build internals (/_next/) are disallowed across all agents.
+ * - Private/auth endpoints (/api/auth/*) are disallowed across all agents.
+ * - Next.js static assets (/_next/static/*) remain crawlable so Googlebot and Bingbot can render CSS/JS.
  */
 export default function robots(): MetadataRoute.Robots {
   const origin = getCanonicalOrigin();
@@ -22,32 +23,32 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "Googlebot",
         allow: "/",
-        disallow: ["/api/", "/_next/"],
+        disallow: ["/api/"],
       },
       {
         userAgent: "Bingbot",
         allow: "/",
-        disallow: ["/api/", "/_next/"],
+        disallow: ["/api/"],
       },
       {
         userAgent: "OAI-SearchBot",
         allow: "/",
-        disallow: ["/api/", "/_next/"],
+        disallow: ["/api/"],
       },
       {
         userAgent: "GPTBot",
         allow: "/",
-        disallow: ["/api/", "/_next/"],
+        disallow: ["/api/"],
       },
       {
         userAgent: "PerplexityBot",
         allow: "/",
-        disallow: ["/api/", "/_next/"],
+        disallow: ["/api/"],
       },
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/"],
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${origin}/sitemap.xml`,

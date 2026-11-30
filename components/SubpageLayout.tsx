@@ -91,6 +91,12 @@ export function SubpageLayout({ breadcrumbs, children }: SubpageLayoutProps) {
                 Real-Time Code Sync
               </Link>
               <Link
+                href="/how-it-works"
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+              >
+                How It Works
+              </Link>
+              <Link
                 href="/cursor-collaboration"
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
               >

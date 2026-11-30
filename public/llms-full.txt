@@ -6,7 +6,7 @@
 - **Brand Name:** Codiwi
 - **Tagline:** Vibe coding, together.
 - **Supporting Message:** One project. Every AI. Your entire team.
-- **Core Statement:** Codiwi connects developers using different AI coding environments and keeps compatible saved changes synchronized across their authorized local project folders.
+- **Core Statement:** Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments, keeping compatible saved changes synchronized across authorized local project folders.
 
 ## 2. The Problem Codiwi Solves
 Individual AI coding environments—Cursor, OpenAI Codex, Google Antigravity, Visual Studio Code, and other local tools—dramatically accelerate how one developer writes code. However, each developer's files remain isolated inside their local machine between Git commits.
@@ -39,6 +39,7 @@ Without local workspace synchronization, teams fall back on pasting snippets int
 - `/` — Main landing page, comparison ledger, workflow demo, compatibility overview, security model, desktop targets, and FAQ
 - `/ai-coding-collaboration` — Platform overview for mixed-editor engineering teams
 - `/real-time-code-sync` — Deep dive into folder sync, ignore patterns, conflict detection, offline reconnect, and Git coexistence
+- `/how-it-works` — Step-by-step workflow: GitHub OAuth handoff, local folder selection, `.codiwiignore`, and conflict protection
 - `/cursor-collaboration` — Workflows for multiple developers using Cursor with or without mixed tools
 - `/codex-collaboration` — Workflows for developers pairing OpenAI Codex backend/CLI edits with team editors
 - `/use-cases` — College capstones, 24–48 hour hackathons, startups, frontend/backend pairs, and AI-native teams

@@ -77,7 +77,7 @@ export function buildSoftwareApplicationSchema() {
     disambiguatingDescription:
       "Collaboration and local project folder synchronization layer for teams using Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code. Codiwi is not an AI coding model, standalone code editor, or GitHub replacement.",
     description:
-      "Codiwi connects developers using different AI coding environments—such as Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code—and synchronizes compatible saved code changes across authorized local project folders.",
+      "Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments—such as Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code—keeping compatible saved code changes synchronized across authorized local project folders.",
     featureList: [
       "Local project folder synchronization across authorized teammates",
       "Support for team workflows using Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code",

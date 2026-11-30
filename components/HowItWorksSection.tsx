@@ -278,7 +278,7 @@ export function HowItWorksSection() {
             <div className="rounded-lg bg-zinc-50/70 border border-zinc-200/80 p-3.5 min-h-[152px] flex flex-col justify-between gap-2">
               <div className="flex items-center justify-between pb-2 border-b border-zinc-200/70 gap-2">
                 <span className="font-mono text-[10.5px] text-zinc-500 truncate">
-                  codiwi.app/join/acme
+                  codiwi.com/join/acme
                 </span>
                 <button
                   type="button"

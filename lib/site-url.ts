@@ -1,5 +1,5 @@
 const PLACEHOLDER_URL = "https://yourdomain.com";
-const DEFAULT_FALLBACK_ORIGIN = "https://codiwi.app";
+const DEFAULT_FALLBACK_ORIGIN = "https://codiwi.com";
 
 export function getCanonicalOrigin(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();

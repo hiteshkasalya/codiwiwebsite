@@ -25,6 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: canonicalUrl("/how-it-works"),
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: canonicalUrl("/cursor-collaboration"),
       lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",

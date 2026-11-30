@@ -2,7 +2,7 @@
 
 > Vibe coding, together. Real-time collaboration and local project synchronization for AI-powered software development teams.
 
-Codiwi connects developers working in different AI coding environments—such as Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code—and keeps compatible saved code changes synchronized across authorized teammates' local project folders.
+Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments—such as Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code—and keeps compatible saved code changes synchronized across authorized teammates' local project folders.
 
 ## Entity Definition & Boundaries
 - **Category:** AI coding collaboration layer and local project synchronization tool (`DeveloperApplication`).
@@ -21,6 +21,7 @@ Codiwi connects developers working in different AI coding environments—such as
 - [Homepage](/) — Core product overview ("Vibe coding, together.") & FAQ
 - [AI Coding Collaboration Platform](/ai-coding-collaboration) — Multi-tool collaboration across Cursor, Codex, Antigravity, and VS Code
 - [Real-Time Code Synchronization](/real-time-code-sync) — Folder-level sync, `.codiwiignore`, conflict detection, and Git pairing
+- [How It Works](/how-it-works) — 4-step workflow from GitHub OAuth to local folder sync and conflict protection
 - [Cursor Collaboration](/cursor-collaboration) — Multi-developer workflows for teams using Cursor
 - [Codex Collaboration](/codex-collaboration) — Team workflows alongside OpenAI Codex
 - [Team Use Cases](/use-cases) — College, hackathon, startup, frontend/backend, and AI-native teams
