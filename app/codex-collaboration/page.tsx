@@ -128,12 +128,20 @@ export default function CodexCollaborationPage() {
             not affiliated with, endorsed by, or officially partnered with
             OpenAI.
           </span>
-          <Link
-            href="/docs"
-            className="font-medium text-zinc-900 underline underline-offset-4 shrink-0"
-          >
-            Setup docs →
-          </Link>
+          <div className="flex flex-wrap items-center gap-4 shrink-0">
+            <Link
+              href="/team-vibe-coding"
+              className="font-medium text-zinc-900 underline underline-offset-4"
+            >
+              Team vibe coding →
+            </Link>
+            <Link
+              href="/docs"
+              className="font-medium text-zinc-900 underline underline-offset-4"
+            >
+              Setup docs →
+            </Link>
+          </div>
         </div>
 
         <section>

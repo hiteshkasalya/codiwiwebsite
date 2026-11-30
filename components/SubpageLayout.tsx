@@ -85,6 +85,12 @@ export function SubpageLayout({ breadcrumbs, children }: SubpageLayoutProps) {
                 AI Coding Collaboration
               </Link>
               <Link
+                href="/team-vibe-coding"
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+              >
+                Team Vibe Coding
+              </Link>
+              <Link
                 href="/real-time-code-sync"
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
               >

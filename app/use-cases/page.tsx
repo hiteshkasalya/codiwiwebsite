@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { SubpageLayout } from "@/components/SubpageLayout";
 import {
@@ -188,6 +189,21 @@ export default function UseCasesPage() {
           />
           <FaqAccordion items={USE_CASE_FAQS} openFirstCount={2} />
         </section>
+
+        <div className="flex flex-wrap gap-3 text-sm">
+          <Link
+            href="/team-vibe-coding"
+            className="px-4 py-2 rounded-full border border-zinc-200 hover:border-zinc-900 font-medium text-zinc-900 transition-colors"
+          >
+            4-Developer Team Vibe Coding Guide →
+          </Link>
+          <Link
+            href="/how-it-works"
+            className="px-4 py-2 rounded-full border border-zinc-200 hover:border-zinc-900 font-medium text-zinc-900 transition-colors"
+          >
+            How Codiwi Works →
+          </Link>
+        </div>
 
         <CtaBanner
           eyebrow="Get started"

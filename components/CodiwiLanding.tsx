@@ -795,6 +795,12 @@ export function CodiwiLanding() {
               </Link>
               <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+                href="/team-vibe-coding"
+              >
+                Team Vibe Coding
+              </Link>
+              <Link
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
                 href="/real-time-code-sync"
               >
                 Real-Time Code Sync

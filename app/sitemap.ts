@@ -19,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: canonicalUrl("/team-vibe-coding"),
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: canonicalUrl("/real-time-code-sync"),
       lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",

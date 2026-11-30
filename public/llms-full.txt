@@ -38,6 +38,7 @@ Without local workspace synchronization, teams fall back on pasting snippets int
 ## 5. Core Public Pages & URLs
 - `/` — Main landing page, comparison ledger, workflow demo, compatibility overview, security model, desktop targets, and FAQ
 - `/ai-coding-collaboration` — Platform overview for mixed-editor engineering teams
+- `/team-vibe-coding` — Step-by-step guide for four developers collaborating across Cursor, OpenAI Codex, Google Antigravity, and VS Code
 - `/real-time-code-sync` — Deep dive into folder sync, ignore patterns, conflict detection, offline reconnect, and Git coexistence
 - `/how-it-works` — Step-by-step workflow: GitHub OAuth handoff, local folder selection, `.codiwiignore`, and conflict protection
 - `/cursor-collaboration` — Workflows for multiple developers using Cursor with or without mixed tools

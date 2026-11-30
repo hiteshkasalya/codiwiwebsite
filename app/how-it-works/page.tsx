@@ -199,6 +199,12 @@ export default function HowItWorksPage() {
           </div>
           <div className="mt-6 flex flex-wrap gap-4 text-sm font-medium">
             <Link
+              href="/team-vibe-coding"
+              className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
+            >
+              Team Vibe Coding Guide →
+            </Link>
+            <Link
               href="/ai-coding-collaboration"
               className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
             >

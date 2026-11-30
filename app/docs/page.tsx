@@ -295,7 +295,15 @@ export default function DocsPage() {
                   folders so compatible saved code updates reach teammates
                   automatically without requiring every person to use the same
                   editor. Codiwi is not an AI model, not a standalone editor, and
-                  does not replace GitHub.
+                  does not replace GitHub. For a 4-developer mixed-editor
+                  walkthrough, see the{" "}
+                  <Link
+                    href="/team-vibe-coding"
+                    className="text-zinc-950 font-medium underline underline-offset-4"
+                  >
+                    Team Vibe Coding guide
+                  </Link>
+                  .
                 </p>
               </div>
             </section>

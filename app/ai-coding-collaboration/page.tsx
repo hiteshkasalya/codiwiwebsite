@@ -314,6 +314,12 @@ export default function AiCodingCollaborationPage() {
         {/* Quick Related Links */}
         <div className="flex flex-wrap gap-3 text-sm">
           <Link
+            href="/team-vibe-coding"
+            className="px-4 py-2 rounded-full border border-zinc-200 hover:border-zinc-900 font-medium text-zinc-900 transition-colors"
+          >
+            Team Vibe Coding Guide →
+          </Link>
+          <Link
             href="/cursor-collaboration"
             className="px-4 py-2 rounded-full border border-zinc-200 hover:border-zinc-900 font-medium text-zinc-900 transition-colors"
           >

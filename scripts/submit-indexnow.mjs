@@ -28,6 +28,7 @@ const keyLocation = `${siteUrl}/${apiKey}.txt`;
 const PUBLIC_PATHS = [
   "/",
   "/ai-coding-collaboration",
+  "/team-vibe-coding",
   "/real-time-code-sync",
   "/how-it-works",
   "/cursor-collaboration",
