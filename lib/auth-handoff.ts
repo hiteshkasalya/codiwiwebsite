@@ -15,17 +15,18 @@ export function getSiteOrigin(fallbackOrigin: string): string {
 }
 
 export function resolveCallbackUrl(requestOrigin: string): string {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  // Prefer requestOrigin during local development when NEXT_PUBLIC_SITE_URL is unset or left as placeholder
-  if (
-    !configured ||
-    configured === "https://yourdomain.com" ||
-    requestOrigin.startsWith("http://localhost") ||
-    requestOrigin.startsWith("http://127.0.0.1")
-  ) {
+  const explicitRedirect = process.env.GITHUB_REDIRECT_URI?.trim();
+  if (explicitRedirect) {
+    return explicitRedirect;
+  }
+  if (requestOrigin && requestOrigin.startsWith("http")) {
     return `${requestOrigin.replace(/\/+$/, "")}/api/auth/callback`;
   }
-  return `${configured.replace(/\/+$/, "")}/api/auth/callback`;
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configured && configured !== "https://yourdomain.com") {
+    return `${configured.replace(/\/+$/, "")}/api/auth/callback`;
+  }
+  return "https://www.codiwi.com/api/auth/callback";
 }
 
 function escapeHtml(value: string): string {
@@ -68,16 +69,16 @@ function renderDocumentShell(title: string, bodyContent: string, inlineScript = 
   <title>${escapeHtml(title)}</title>
   <style>
     :root {
-      --bg: #080c14;
-      --surface: #0d1320;
-      --surface-elevated: #11192b;
-      --border: rgba(148, 163, 184, 0.14);
-      --accent: #38bdf8;
-      --accent-hover: #7dd3fc;
-      --status: #34d399;
-      --danger: #f87171;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg: #000000;
+      --surface: #09090b;
+      --surface-elevated: #111113;
+      --border: #27272a;
+      --accent: #ffffff;
+      --accent-hover: #e4e4e7;
+      --status: #ffffff;
+      --danger: #fca5a5;
+      --text: #ffffff;
+      --muted: #a1a1aa;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -88,10 +89,7 @@ function renderDocumentShell(title: string, bodyContent: string, inlineScript = 
       padding: 24px;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 55%),
-        linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-      background-size: auto, 32px 32px, 32px 32px;
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06), transparent 55%);
       color: var(--text);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -214,11 +212,11 @@ function renderDocumentShell(title: string, bodyContent: string, inlineScript = 
       transition: background-color 150ms ease, transform 150ms ease;
     }
     .btn-primary {
-      background: var(--accent);
-      color: #04101a;
+      background: #ffffff;
+      color: #000000;
     }
     .btn-primary:hover {
-      background: var(--accent-hover);
+      background: #e4e4e7;
     }
     .btn-secondary {
       margin-top: 10px;

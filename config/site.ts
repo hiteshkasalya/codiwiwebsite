@@ -45,7 +45,7 @@ export const siteConfig = {
     tagline: "Vibe coding, together.",
     shortDescription:
       "Codiwi connects developers using different AI coding environments—like Cursor, Codex, Antigravity, and VS Code—and keeps their authorized local project synchronized.",
-    protocolScheme: "codesync",
+    protocolScheme: "codiwi",
     version: "0.9.4",
     releaseDate: "November 2026",
     githubUrl: "https://github.com/hiteshkasalya/codiwiwebsite",
@@ -275,20 +275,20 @@ export const siteConfig = {
   authGateway: {
     scopes: "read:user user:email repo",
     handoffTitle: "Authentication Successful",
-    handoffSubtitle: "Redirecting your session back to CodeSync Desktop...",
-    fallbackButtonLabel: "Open CodeSync Desktop",
+    handoffSubtitle: "Redirecting your session back to Codiwi Desktop...",
+    fallbackButtonLabel: "Open Codiwi Desktop",
     troubleshootingTitle: "Desktop app didn't open automatically?",
     troubleshootingSteps: [
-      "Check the top of your browser window for a protocol prompt and click \"Open CodeSync\".",
+      "Check the top of your browser window for a protocol prompt and click \"Open Codiwi\".",
       "Ensure pop-up or external protocol blockers are disabled for this domain.",
-      "Verify that CodeSync Desktop is installed on this machine (Windows .exe or macOS .dmg).",
-      "Click the \"Open CodeSync Desktop\" button above to trigger the handoff manually.",
+      "Verify that Codiwi Desktop is installed on this machine (Windows .exe or macOS .dmg).",
+      "Click the \"Open Codiwi Desktop\" button above to trigger the handoff manually.",
     ],
     errorTitle: "GitHub Authentication Failed",
     errorSubtitle:
       "We could not complete the OAuth handshake with GitHub. No session token was issued.",
     retryLabel: "Try Signing In Again",
-    homeLabel: "Back to CodeSync",
+    homeLabel: "Back to Codiwi",
   },
 
   footer: {
