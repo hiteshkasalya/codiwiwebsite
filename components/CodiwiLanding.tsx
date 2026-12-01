@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Download, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { HeroWorkspaceDemo } from "@/components/HeroWorkspaceDemo";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
@@ -105,9 +105,7 @@ export function CodiwiLanding() {
               href="#download"
             >
               <span>Download</span>
-              <span className="material-symbols-outlined text-[15px]">
-                arrow_forward
-              </span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
             <button
               type="button"
@@ -219,9 +217,10 @@ export function CodiwiLanding() {
                   <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-13.051-1.802"></path>
                 </svg>
                 <span>Download for Windows</span>
-                <span className="material-symbols-outlined text-zinc-400 group-hover:translate-x-0.5 transition-transform text-[16px]">
-                  arrow_downward
-                </span>
+                <ArrowDown
+                  className="w-4 h-4 text-zinc-400 group-hover:translate-y-0.5 transition-transform"
+                  aria-hidden="true"
+                />
               </a>
             </div>
 
@@ -416,7 +415,13 @@ export function CodiwiLanding() {
                 <p className="mt-4 text-base text-zinc-500 leading-relaxed">
                   Source code belongs strictly on your team&apos;s hardware.
                   Codiwi isolates secrets, stores zero code in the cloud, and
-                  streams over encrypted tunnels.
+                  streams over encrypted tunnels.{" "}
+                  <Link
+                    href="/security"
+                    className="text-zinc-950 font-medium underline underline-offset-4 hover:text-zinc-700"
+                  >
+                    Read our security &amp; safety overview →
+                  </Link>
                 </p>
 
                 <div className="mt-8 space-y-4">
@@ -580,9 +585,7 @@ export function CodiwiLanding() {
                       }
                     >
                       <span>Apple Silicon</span>
-                      <span className="material-symbols-outlined text-[15px]">
-                        download
-                      </span>
+                      <Download className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
@@ -594,9 +597,7 @@ export function CodiwiLanding() {
                       }
                     >
                       <span>Intel (.dmg)</span>
-                      <span className="material-symbols-outlined text-[15px]">
-                        download
-                      </span>
+                      <Download className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>
                   <div className="pt-3 border-t border-zinc-100 flex items-center justify-between text-zinc-400 text-[11px]">
@@ -637,9 +638,7 @@ export function CodiwiLanding() {
                       )
                     }
                   >
-                    <span className="material-symbols-outlined text-[16px]">
-                      download
-                    </span>
+                    <Download className="w-4 h-4" aria-hidden="true" />
                     <span>Download .exe (64-bit)</span>
                   </button>
                   <div className="pt-3 border-t border-zinc-100 flex items-center justify-between text-zinc-400 text-[11px]">
@@ -884,6 +883,12 @@ export function CodiwiLanding() {
               <span className="text-[12px] text-zinc-400 font-medium mb-1">
                 Legal
               </span>
+              <Link
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+                href="/security"
+              >
+                Security &amp; Safety
+              </Link>
               <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
                 href="/docs#security"

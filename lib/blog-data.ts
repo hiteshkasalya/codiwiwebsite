@@ -602,6 +602,69 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       { label: "Explore All Use Cases", href: "/use-cases" },
     ],
   },
+  {
+    slug: "is-codiwi-safe-security-privacy-and-local-first-sync",
+    title:
+      "Is Codiwi Safe? Local-First Architecture, .codiwiignore, and Installer Trust",
+    seoTitle: "Is Codiwi Safe? Security, Privacy & Installer Guide",
+    description:
+      "How Codiwi protects your source code and credentials with local-first synchronization, .codiwiignore isolation, stateless GitHub OAuth, and beta installer verification.",
+    category: "Security & Trust",
+    publishedAt: "2026-12-01",
+    readTime: "6 min read",
+    primaryKeyword: "is Codiwi safe",
+    summary:
+      "Codiwi is a local-first code collaboration and synchronization tool that keeps source code on authorized team machines, excludes .env secrets via .codiwiignore, never trains AI models on your code, and authenticates through a stateless GitHub OAuth gateway.",
+    sections: [
+      {
+        heading: "Local-first architecture keeps code under your control",
+        paragraphs: [
+          "When evaluating a developer sync tool, the first question engineers ask is whether it uploads private repositories to third-party storage or uses source code to train AI models. Codiwi is not an AI model and does not train models on your project files.",
+          "Instead, Codiwi links authorized teammates' local project folders so compatible saved edits stay aligned between Git commits while GitHub remains your permanent repository host.",
+        ],
+      },
+      {
+        heading: "How .codiwiignore isolates secrets and local credentials",
+        paragraphs: [
+          "Sensitive configuration files should never leave your laptop. Before connecting a shared folder, teams configure .codiwiignore to keep environment files, certificates, credentials, and dependency trees strictly local.",
+        ],
+        bullets: [
+          ".env and .env.* stay quarantined on each developer's own machine.",
+          "Private keys (*.pem, *.key) and credentials.json are excluded from sync.",
+          "Heavy local folders (node_modules/, .next/, dist/) stay excluded.",
+        ],
+        codeExample: {
+          filename: ".codiwiignore",
+          label: "Local secret exclusions",
+          code: `.env\n.env.*\n*.pem\n*.key\ncredentials.json\nnode_modules/\n.next/\ndist/`,
+        },
+      },
+      {
+        heading: "Why Windows SmartScreen or macOS Gatekeeper may warn on beta builds",
+        paragraphs: [
+          "Early-stage and public-beta desktop developer utilities frequently trigger Windows Defender SmartScreen ('Windows protected your PC') or macOS Gatekeeper verification prompts while download reputation builds or platform signing and notarization finish rolling out across releases.",
+          "Seeing an OS publisher prompt on a brand-new tool does not automatically mean the software is unsafe, but developers should always verify provenance: confirm you downloaded directly from https://codiwi.com and check published checksums and the official GitHub repository before running any installer.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Codiwi sell my code or train AI models on my repository?",
+        answer:
+          "No. Codiwi is not an AI model and does not train foundation models on your source files or sell developer data.",
+      },
+      {
+        question: "How does Codiwi handle GitHub authentication safely?",
+        answer:
+          "Sign-in uses a stateless GitHub OAuth gateway (/api/auth/github -> /api/auth/callback) with CSRF state cookie validation, keeping client secrets on the server and setting no-store / noindex headers.",
+      },
+    ],
+    relatedLinks: [
+      { label: "Security & Safety Overview", href: "/security" },
+      { label: "Documentation Security Section", href: "/docs#security" },
+      { label: "Team Vibe Coding Guide", href: "/team-vibe-coding" },
+    ],
+  },
 ];
 
 export function getBlogArticle(slug: string): BlogArticle | undefined {

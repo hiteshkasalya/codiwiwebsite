@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { CodiwiMark } from "@/components/CodiwiMark";
 import { siteConfig } from "@/config/site";
 
@@ -76,9 +76,7 @@ export function SubpageHeaderClient() {
             className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-900 text-white font-medium text-[13px] hover:bg-black transition-all shadow-sm"
           >
             <span>Download</span>
-            <span className="material-symbols-outlined text-[15px]">
-              arrow_forward
-            </span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
 
           <button

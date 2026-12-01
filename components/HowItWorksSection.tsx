@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { FolderOpen, RefreshCw, UserPlus } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface SyncSample {
@@ -163,13 +164,12 @@ export function HowItWorksSection() {
                 >
                   01
                 </span>
-                <span
-                  className={`material-symbols-outlined text-[19px] transition-colors duration-300 ${
+                <FolderOpen
+                  className={`w-[18px] h-[18px] transition-colors duration-300 ${
                     activeStep === 0 ? "text-zinc-950" : "text-zinc-400"
                   }`}
-                >
-                  folder_open
-                </span>
+                  aria-hidden="true"
+                />
               </div>
 
               <h3 className="text-[16px] font-semibold text-zinc-950 tracking-[-0.015em] mb-1.5">
@@ -256,13 +256,12 @@ export function HowItWorksSection() {
                 >
                   02
                 </span>
-                <span
-                  className={`material-symbols-outlined text-[19px] transition-colors duration-300 ${
+                <UserPlus
+                  className={`w-[18px] h-[18px] transition-colors duration-300 ${
                     activeStep === 1 ? "text-zinc-950" : "text-zinc-400"
                   }`}
-                >
-                  group_add
-                </span>
+                  aria-hidden="true"
+                />
               </div>
 
               <h3 className="text-[16px] font-semibold text-zinc-950 tracking-[-0.015em] mb-1.5">
@@ -360,13 +359,12 @@ export function HowItWorksSection() {
                 >
                   03
                 </span>
-                <span
-                  className={`material-symbols-outlined text-[19px] transition-colors duration-300 ${
+                <RefreshCw
+                  className={`w-[18px] h-[18px] transition-colors duration-300 ${
                     activeStep === 2 ? "text-zinc-950" : "text-zinc-400"
                   }`}
-                >
-                  sync
-                </span>
+                  aria-hidden="true"
+                />
               </div>
 
               <h3 className="text-[16px] font-semibold text-zinc-950 tracking-[-0.015em] mb-1.5">

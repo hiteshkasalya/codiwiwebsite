@@ -35,6 +35,7 @@ const PUBLIC_PATHS = [
   "/codex-collaboration",
   "/use-cases",
   "/docs",
+  "/security",
   "/blog",
   "/blog/what-is-vibe-coding-and-how-can-teams-collaborate",
   "/blog/collaborate-when-developers-use-different-ai-coding-tools",
@@ -46,6 +47,7 @@ const PUBLIC_PATHS = [
   "/blog/git-pull-vs-automatic-local-project-synchronization",
   "/blog/prevent-conflicts-when-multiple-developers-edit-same-project",
   "/blog/future-of-team-collaboration-in-ai-assisted-development",
+  "/blog/is-codiwi-safe-security-privacy-and-local-first-sync",
 ];
 
 const payload = {

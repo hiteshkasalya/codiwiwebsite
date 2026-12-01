@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Folder } from "lucide-react";
 import {
   useCallback,
   useEffect,
@@ -332,7 +333,7 @@ export function HeroWorkspaceDemo() {
         </div>
 
         {/* Code Body */}
-        <div className="px-4 py-3 font-mono text-[10.5px] leading-[18px] text-zinc-700 min-h-[76px] bg-white rounded-b-2xl overflow-hidden">
+        <div className="px-4 py-3 font-mono text-[10.5px] leading-[18px] text-zinc-700 h-[82px] bg-white rounded-b-2xl overflow-hidden">
           {typed.lines.map((lineText, lineIdx) => {
             const isLast = lineIdx === typed.lines.length - 1;
             return (
@@ -444,7 +445,7 @@ export function HeroWorkspaceDemo() {
           </div>
 
           {/* CENTER COLUMN: Editorial Empty State -> Codiwi Popup -> Unified Project */}
-          <div className="lg:col-span-4 flex flex-col items-center justify-center relative min-h-[390px] sm:min-h-[370px] lg:min-h-[350px]">
+          <div className="lg:col-span-4 flex flex-col items-center justify-center relative h-[388px] sm:h-[372px] lg:h-[360px] overflow-hidden">
             {/* Act 1 Clean Typography Directly On White Hero */}
             <div
               aria-hidden={!isAct1NoticeVisible}
@@ -454,12 +455,14 @@ export function HeroWorkspaceDemo() {
                   : "opacity-0 pointer-events-none"
               }`}
             >
-              <p className="text-[13px] font-medium text-zinc-900 tracking-[-0.015em]">
-                Different AI tools. Separate workspaces.
-              </p>
-              <p className="text-[12px] text-zinc-400 mt-1 max-w-[210px] leading-relaxed">
-                Changes stay isolated on each developer’s machine.
-              </p>
+              <div className="rounded-2xl border border-dashed border-zinc-200 bg-white/90 px-5 py-6 max-w-[260px] shadow-[0_6px_24px_-14px_rgba(9,9,11,0.08)]">
+                <p className="text-[13px] font-medium text-zinc-900 tracking-[-0.015em]">
+                  Different AI tools. Separate workspaces.
+                </p>
+                <p className="text-[12px] text-zinc-400 mt-1.5 leading-relaxed">
+                  Changes stay isolated on each developer’s machine.
+                </p>
+              </div>
             </div>
 
             {/* Act 2 & Act 3: Codiwi Emerges & Connects All 4 At One Place */}
@@ -518,9 +521,7 @@ export function HeroWorkspaceDemo() {
               >
                 <div className="px-4 py-2.5 bg-zinc-50/80 border-b border-zinc-100 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="material-symbols-outlined text-[15px] text-zinc-700">
-                      folder
-                    </span>
+                    <Folder className="w-4 h-4 text-zinc-700 shrink-0" aria-hidden="true" />
                     <span className="text-[12.5px] font-semibold tracking-[-0.015em] text-zinc-950 truncate">
                       acme / checkout-app
                     </span>

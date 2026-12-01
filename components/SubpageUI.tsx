@@ -63,23 +63,40 @@ export function SubpageHero({
 
             {(primaryCta || secondaryCta) && (
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                {primaryCta && (
-                  <Link
-                    href={primaryCta.href}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-950 text-white text-[13.5px] font-medium hover:bg-black transition-all shadow-sm active:scale-95"
-                  >
-                    <span>{primaryCta.label}</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                )}
-                {secondaryCta && (
-                  <Link
-                    href={secondaryCta.href}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200 text-[13.5px] font-medium transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] active:scale-95"
-                  >
-                    <span>{secondaryCta.label}</span>
-                  </Link>
-                )}
+                {primaryCta &&
+                  (primaryCta.href.startsWith("/api/") ? (
+                    <a
+                      href={primaryCta.href}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-950 text-white text-[13.5px] font-medium hover:bg-black transition-all shadow-sm active:scale-95"
+                    >
+                      <span>{primaryCta.label}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  ) : (
+                    <Link
+                      href={primaryCta.href}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-950 text-white text-[13.5px] font-medium hover:bg-black transition-all shadow-sm active:scale-95"
+                    >
+                      <span>{primaryCta.label}</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  ))}
+                {secondaryCta &&
+                  (secondaryCta.href.startsWith("/api/") ? (
+                    <a
+                      href={secondaryCta.href}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200 text-[13.5px] font-medium transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] active:scale-95"
+                    >
+                      <span>{secondaryCta.label}</span>
+                    </a>
+                  ) : (
+                    <Link
+                      href={secondaryCta.href}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200 text-[13.5px] font-medium transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] active:scale-95"
+                    >
+                      <span>{secondaryCta.label}</span>
+                    </Link>
+                  ))}
               </div>
             )}
           </div>
@@ -100,14 +117,14 @@ export function SubpageHero({
                   {quickCard.summary}
                 </p>
                 {quickCard.points && quickCard.points.length > 0 && (
-                  <dl className="mt-4 pt-3.5 border-t border-zinc-100 grid grid-cols-1 gap-2 text-[12px]">
+                  <dl className="mt-4 pt-3.5 border-t border-zinc-100 grid grid-cols-1 gap-2.5 text-[12px]">
                     {quickCard.points.map((pt) => (
                       <div
                         key={pt.label}
-                        className="flex items-baseline justify-between gap-3"
+                        className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3"
                       >
                         <dt className="text-zinc-400 shrink-0">{pt.label}</dt>
-                        <dd className="font-mono text-zinc-800 font-medium text-right truncate">
+                        <dd className="font-mono text-zinc-800 font-medium sm:text-right break-words">
                           {pt.value}
                         </dd>
                       </div>
@@ -220,19 +237,38 @@ export function CtaBanner({
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-3 shrink-0">
-        <Link
-          href={primaryCta.href}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-zinc-950 text-[13.5px] font-medium hover:bg-zinc-200 transition-colors active:scale-95"
-        >
-          <span>{primaryCta.label}</span>
-          <span aria-hidden="true">→</span>
-        </Link>
-        <Link
-          href={secondaryCta.href}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-700 text-zinc-200 text-[13.5px] font-medium hover:border-zinc-500 hover:text-white transition-colors"
-        >
-          <span>{secondaryCta.label}</span>
-        </Link>
+        {primaryCta.href.startsWith("/api/") ? (
+          <a
+            href={primaryCta.href}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-zinc-950 text-[13.5px] font-medium hover:bg-zinc-200 transition-colors active:scale-95"
+          >
+            <span>{primaryCta.label}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        ) : (
+          <Link
+            href={primaryCta.href}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-zinc-950 text-[13.5px] font-medium hover:bg-zinc-200 transition-colors active:scale-95"
+          >
+            <span>{primaryCta.label}</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        )}
+        {secondaryCta.href.startsWith("/api/") ? (
+          <a
+            href={secondaryCta.href}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-700 text-zinc-200 text-[13.5px] font-medium hover:border-zinc-500 hover:text-white transition-colors"
+          >
+            <span>{secondaryCta.label}</span>
+          </a>
+        ) : (
+          <Link
+            href={secondaryCta.href}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-700 text-zinc-200 text-[13.5px] font-medium hover:border-zinc-500 hover:text-white transition-colors"
+          >
+            <span>{secondaryCta.label}</span>
+          </Link>
+        )}
       </div>
     </section>
   );

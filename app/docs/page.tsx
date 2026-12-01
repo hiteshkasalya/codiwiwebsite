@@ -569,6 +569,16 @@ export default function DocsPage() {
                 <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-3">
                   Security and privacy
                 </h2>
+                <p className="text-sm text-zinc-500 mb-4">
+                  For installer verification and Windows SmartScreen / macOS Gatekeeper guidance, see{" "}
+                  <Link
+                    href="/security"
+                    className="text-zinc-950 font-medium underline underline-offset-4"
+                  >
+                    Is Codiwi Safe? Security &amp; Safety
+                  </Link>
+                  .
+                </p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {[
                     {

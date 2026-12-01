@@ -43,4 +43,9 @@ export const HOME_FAQS: FaqEntry[] = [
     answer:
       "Codiwi includes a stateless GitHub OAuth 2.0 gateway (/api/auth/github and /api/auth/callback) that verifies identity server-side and returns an authenticated session to the desktop client via deep-link handoff without indexing auth routes.",
   },
+  {
+    question: "Is Codiwi safe to install and use with private codebases?",
+    answer:
+      "Yes. Codiwi is built around a local-first architecture where your source files stay on authorized team machines instead of a cloud repository database, does not train AI models on your code, isolates .env* secrets and keys locally via .codiwiignore, and handles GitHub authentication through a stateless server-side OAuth gateway. See our Security & Safety page (/security) for installer verification and Windows/macOS beta warning guidance.",
+  },
 ];

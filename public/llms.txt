@@ -18,6 +18,7 @@ Codiwi is a real-time code collaboration and synchronization platform for develo
 - **How does Codiwi connect Cursor and Codex?** Teammates continue coding in their chosen local tool (e.g., Cursor for frontend, OpenAI Codex for backend, Antigravity for auth/services, VS Code for database schemas). Because each tool reads and writes files inside a local folder, Codiwi synchronizes compatible saved edits between those authorized local folders.
 - **Does Codiwi replace GitHub?** No. Codiwi synchronizes live working-tree changes between commits, while GitHub stores commits, branches, and PR approvals.
 - **How are secrets protected?** `.codiwiignore` keeps `.env*`, private keys, credentials, and dependencies like `node_modules/` excluded strictly on local hardware.
+- **Is Codiwi safe?** Yes. Codiwi is a local-first tool: source files stay on authorized teammates' local disks rather than in a cloud code database, Codiwi does not train AI models on user code, GitHub OAuth uses a stateless server-side code exchange (`/api/auth/github`), and beta OS prompts (Windows SmartScreen / macOS Gatekeeper) should be verified by downloading solely from `https://codiwi.com` and checking published checksums. See `/security`.
 
 ## Canonical Documentation & Product Guides
 - [Homepage](/) — Core product overview ("Vibe coding, together.") & FAQ
@@ -29,5 +30,6 @@ Codiwi is a real-time code collaboration and synchronization platform for develo
 - [Codex Collaboration](/codex-collaboration) — Team workflows alongside OpenAI Codex
 - [Team Use Cases](/use-cases) — College, hackathon, startup, frontend/backend, and AI-native teams
 - [Documentation](/docs) — Setup steps, GitHub OAuth gateway reference, security model, troubleshooting, and FAQ
-- [Engineering Blog](/blog) — 10 technical guides on vibe coding in teams, local sync, and conflict prevention
+- [Security & Safety](/security) — Local-first data boundaries, `.codiwiignore`, OAuth scopes, and beta installer verification
+- [Engineering Blog](/blog) — 11 technical guides on vibe coding in teams, local sync, conflict prevention, and security
 - [Complete LLM Context](/llms-full.txt) — Extended plain-text specification and FAQs

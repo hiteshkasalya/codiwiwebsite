@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Plus } from "lucide-react";
 import { useState } from "react";
 
 type ToolCategory = "all" | "ai-ide" | "agent" | "builder" | "classic";
@@ -267,7 +268,7 @@ export function CompatibilitySection() {
                 onClick={() => setSelectedId(tool.id)}
                 className={`text-left p-4 sm:p-5 transition-all cursor-pointer flex flex-col justify-between gap-4 ${
                   isSelected
-                    ? "bg-[#FBFBFA] shadow-[inset_0_2px_0_#09090B]"
+                    ? "bg-[#FBFBFA] ring-1 ring-inset ring-zinc-950/20"
                     : "bg-white hover:bg-[#FBFBFA]"
                 }`}
               >
@@ -287,20 +288,27 @@ export function CompatibilitySection() {
                     {tool.categoryLabel}
                   </span>
                 </div>
-                <span className="text-[13.5px] font-semibold tracking-[-0.01em] text-zinc-950">
-                  {tool.name}
-                </span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[13.5px] font-semibold tracking-[-0.01em] text-zinc-950">
+                    {tool.name}
+                  </span>
+                  {isSelected && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-zinc-950 shrink-0" />
+                  )}
+                </div>
               </button>
             );
           })}
 
           {/* Catch-all Card */}
-          <div className="p-4 sm:p-5 bg-[#FBFBFA] flex flex-col justify-between gap-4">
+          <div
+            className={`p-4 sm:p-5 bg-[#FBFBFA] flex flex-col justify-between gap-4 ${
+              visibleTools.length % 2 === 0 ? "col-span-2 sm:col-span-1" : ""
+            }`}
+          >
             <div className="flex items-center justify-between gap-2">
               <div className="w-8 h-8 rounded-lg bg-white border border-dashed border-zinc-300 flex items-center justify-center text-zinc-500">
-                <span className="material-symbols-outlined text-[16px]">
-                  add
-                </span>
+                <Plus className="w-4 h-4" aria-hidden="true" />
               </div>
               <span className="text-[10.5px] font-medium text-zinc-400">
                 Local FS

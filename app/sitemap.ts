@@ -61,6 +61,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
+      url: canonicalUrl("/security"),
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: canonicalUrl("/blog"),
       lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",

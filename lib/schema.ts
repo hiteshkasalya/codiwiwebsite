@@ -18,7 +18,10 @@ export function buildOrganizationSchema() {
     "@type": "Organization",
     "@id": `${origin}/#organization`,
     name: "Codiwi",
+    legalName: "Codiwi",
+    foundingDate: "2026",
     url: origin,
+    publishingPrinciples: canonicalUrl("/security"),
     description:
       "Codiwi builds the real-time collaboration and local project synchronization layer for software teams working across different AI coding environments.",
     logo: {
@@ -30,6 +33,7 @@ export function buildOrganizationSchema() {
       "Real-Time Code Synchronization",
       "AI Coding Team Collaboration",
       "Local-First Workspace Synchronization",
+      "Software Development Security",
     ],
     sameAs: [siteConfig.brand.githubUrl],
   };
@@ -69,6 +73,10 @@ export function buildSoftwareApplicationSchema() {
     url: origin,
     image: canonicalUrl("/opengraph-image"),
     downloadUrl: canonicalUrl("/#download"),
+    releaseNotes: canonicalUrl("/docs#changelog"),
+    publishingPrinciples: canonicalUrl("/security"),
+    permissions:
+      "GitHub OAuth identity verification (read:user, user:email, repo) and authorized local project folder synchronization with .codiwiignore exclusions",
     softwareHelp: {
       "@type": "WebPage",
       url: canonicalUrl("/docs"),

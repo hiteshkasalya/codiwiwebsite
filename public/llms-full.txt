@@ -45,4 +45,5 @@ Without local workspace synchronization, teams of 3 or 4 developers fall back on
 - `/codex-collaboration` — Workflows for developers pairing OpenAI Codex backend/CLI edits with team editors
 - `/use-cases` — College capstones, 24–48 hour hackathons, startups, frontend/backend pairs, and AI-native teams
 - `/docs` — Full documentation, GitHub OAuth reference, security details, troubleshooting, FAQ, changelog, and terms
+- `/security` — Security & safety verification ("Is Codiwi Safe?"): local-first code isolation, `.codiwiignore`, OAuth scopes, and Windows SmartScreen / macOS Gatekeeper beta guidance
 - `/blog` — Engineering articles and practical collaboration patterns
