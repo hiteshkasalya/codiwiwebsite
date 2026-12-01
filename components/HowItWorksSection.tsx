@@ -395,7 +395,7 @@ export function HowItWorksSection() {
                     {sample.file}
                   </span>
                 </div>
-                <span className="text-[11px] text-zinc-400 shrink-0">
+                <span className="text-[11px] text-zinc-400 shrink-0 max-w-[140px] sm:max-w-none truncate">
                   {sample.person} · {sample.tool}
                 </span>
               </div>

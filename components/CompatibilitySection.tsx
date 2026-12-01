@@ -335,7 +335,7 @@ export function CompatibilitySection() {
                   · {selectedTool.integration}
                 </span>
               </div>
-              <p className="text-[12.5px] text-zinc-600 truncate">
+              <p className="text-[12.5px] text-zinc-600 sm:truncate">
                 {selectedTool.note}
               </p>
             </div>

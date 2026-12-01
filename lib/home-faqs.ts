@@ -12,6 +12,18 @@ export const HOME_FAQS: FaqEntry[] = [
       "Every AI coding editor or CLI tool reads and writes standard files inside your local project directory. Codiwi connects authorized team folders at the filesystem level so compatible saved updates propagate across teammates regardless of which coding environment each person uses.",
   },
   {
+    question:
+      "We are 3 or 4 developers vibe coding one project—how do we keep everyone synced in one place?",
+    answer:
+      "Each teammate signs in with GitHub, links their own local project folder to the same Codiwi workspace, and keeps coding in their preferred tool (such as Cursor, OpenAI Codex, Google Antigravity, or VS Code) under their own AI subscription. Codiwi synchronizes compatible saved changes across all 3 or 4 machines in real time so everyone builds against the same live codebase.",
+  },
+  {
+    question:
+      "How is Codiwi easier than manual git push and git pull during active vibe coding?",
+    answer:
+      "GitHub is built for permanent commits, branches, and pull requests—not minute-by-minute live file sharing. Without Codiwi, 3 or 4 teammates have to repeatedly stop coding, create temporary WIP commits, push, and run git pull just to test each other's latest AI edits. Codiwi keeps compatible saved edits synchronized between commits automatically while flagging overlapping edits safely, so you only push clean milestone commits to GitHub.",
+  },
+  {
     question: "What is Codiwi not?",
     answer:
       "Codiwi is not an AI coding model, not another code editor or IDE, not a replacement for GitHub, and not a generic project management tool. It focuses strictly on synchronizing compatible local project changes between teammates.",

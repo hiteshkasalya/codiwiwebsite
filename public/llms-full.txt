@@ -17,7 +17,7 @@ In team development:
 - An authentication/service engineer uses **Google Antigravity** for service modules.
 - A database engineer uses **Visual Studio Code** for schema definitions and migrations.
 
-Without local workspace synchronization, teams fall back on pasting snippets into chat, creating noisy work-in-progress commits, running repeated `git pull` commands, or risking merge conflicts.
+Without local workspace synchronization, teams of 3 or 4 developers fall back on pasting snippets into chat, creating noisy work-in-progress commits, running repeated `git push` and `git pull` handoffs every few minutes, or risking merge conflicts. Codiwi eliminates manual push/pull interruptions during active vibe coding by keeping compatible saved edits synchronized between commits, while preserving GitHub for clean milestone commits and pull requests.
 
 ## 3. Strictly Verified Product Boundaries
 1. **Not an AI model:** Codiwi does not generate or rewrite source code via an LLM.

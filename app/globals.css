@@ -31,6 +31,10 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  main {
+    overflow-x: clip;
+  }
+
   main > :first-child {
     margin-top: 0 !important;
   }

@@ -444,13 +444,14 @@ export function HeroWorkspaceDemo() {
           </div>
 
           {/* CENTER COLUMN: Editorial Empty State -> Codiwi Popup -> Unified Project */}
-          <div className="lg:col-span-4 flex flex-col items-center justify-center relative min-h-[340px]">
+          <div className="lg:col-span-4 flex flex-col items-center justify-center relative min-h-[390px] sm:min-h-[370px] lg:min-h-[350px]">
             {/* Act 1 Clean Typography Directly On White Hero */}
             <div
-              className={`lg:absolute inset-0 flex flex-col items-center justify-center text-center px-4 transition-opacity duration-200 ${
+              aria-hidden={!isAct1NoticeVisible}
+              className={`absolute inset-0 flex flex-col items-center justify-center text-center px-4 transition-opacity duration-300 ${
                 isAct1NoticeVisible
-                  ? "opacity-100"
-                  : "opacity-0 pointer-events-none hidden lg:flex"
+                  ? "opacity-100 pointer-events-auto"
+                  : "opacity-0 pointer-events-none"
               }`}
             >
               <p className="text-[13px] font-medium text-zinc-900 tracking-[-0.015em]">
@@ -463,20 +464,21 @@ export function HeroWorkspaceDemo() {
 
             {/* Act 2 & Act 3: Codiwi Emerges & Connects All 4 At One Place */}
             <div
-              className={`w-full flex flex-col items-center transition-opacity duration-300 ${
+              aria-hidden={!isCodiwiVisible}
+              className={`relative z-10 w-full flex flex-col items-center transition-opacity duration-300 ${
                 isCodiwiVisible
                   ? "opacity-100 pointer-events-auto"
-                  : "opacity-0 pointer-events-none hidden lg:flex"
+                  : "opacity-0 pointer-events-none"
               }`}
             >
               {/* Unscaled socket anchor wrapper around Codiwi popup */}
-              <div ref={hubRef} className="relative z-20">
+              <div ref={hubRef} className="relative z-20 max-w-full">
                 {isCodiwiVisible && (
                   <span className="absolute -inset-2 rounded-2xl border border-zinc-900/15 animate-codiwi-ripple pointer-events-none" />
                 )}
 
                 <div
-                  className={`relative flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white border border-zinc-200 shadow-[0_14px_40px_-10px_rgba(9,9,11,0.14)] transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                  className={`relative flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 rounded-2xl bg-white border border-zinc-200 shadow-[0_14px_40px_-10px_rgba(9,9,11,0.14)] transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
                     isCodiwiVisible
                       ? "scale-100 opacity-100 translate-y-0"
                       : "scale-90 opacity-0 translate-y-2"
@@ -491,7 +493,7 @@ export function HeroWorkspaceDemo() {
                   <div className="w-8 h-8 rounded-xl bg-zinc-950 text-white flex items-center justify-center shrink-0">
                     <CodiwiMark className="w-5 h-3" />
                   </div>
-                  <p className="text-[12.5px] font-semibold tracking-[-0.015em] text-zinc-950 leading-tight whitespace-nowrap pr-1">
+                  <p className="text-[12px] sm:text-[12.5px] font-semibold tracking-[-0.015em] text-zinc-950 leading-tight sm:whitespace-nowrap pr-1">
                     Codiwi connects everyone at one place
                   </p>
                 </div>

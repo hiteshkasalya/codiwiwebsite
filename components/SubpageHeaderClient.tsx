@@ -101,6 +101,17 @@ export function SubpageHeaderClient() {
       {mobileOpen && (
         <div className="lg:hidden border-t border-zinc-200/80 bg-white px-5 py-4 shadow-lg">
           <nav aria-label="Mobile" className="grid grid-cols-2 gap-1.5 mb-3">
+            <Link
+              href="/team-vibe-coding"
+              onClick={() => setMobileOpen(false)}
+              className={`px-3 py-2 rounded-lg text-[13px] font-medium transition-colors ${
+                isTabActive("/team-vibe-coding")
+                  ? "bg-zinc-950 text-white"
+                  : "text-zinc-700 hover:bg-zinc-100"
+              }`}
+            >
+              Team Vibe Coding
+            </Link>
             {SUBPAGE_TABS.map((tab) => {
               const active = isTabActive(tab.href);
               return (

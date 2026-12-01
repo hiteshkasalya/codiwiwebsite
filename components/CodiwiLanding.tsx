@@ -131,6 +131,7 @@ export function CodiwiLanding() {
               {[
                 { label: "How it works", href: "#how-it-works" },
                 { label: "Features", href: "#features" },
+                { label: "Team Vibe Coding", href: "/team-vibe-coding" },
                 { label: "Collaboration", href: "/ai-coding-collaboration" },
                 { label: "Real-Time Sync", href: "/real-time-code-sync" },
                 { label: "Cursor Workflow", href: "/cursor-collaboration" },
@@ -257,7 +258,13 @@ export function CodiwiLanding() {
               </h2>
               <p className="mt-3.5 text-base sm:text-[17px] text-zinc-500 leading-relaxed">
                 Your team can use any AI coding tool they prefer. Codiwi keeps
-                everyone&apos;s local project in sync automatically.
+                everyone&apos;s local project in sync automatically.{" "}
+                <Link
+                  href="/team-vibe-coding"
+                  className="text-zinc-950 font-medium underline underline-offset-4 hover:text-zinc-700"
+                >
+                  Read the 4-developer team vibe coding guide →
+                </Link>
               </p>
             </div>
 
@@ -646,21 +653,19 @@ export function CodiwiLanding() {
             </div>
 
             {/* CLI Homebrew */}
-            <div className="mt-10 text-center">
-              <p className="text-[13px] text-zinc-500">
-                Prefer the command line? Install via Homebrew:
-                <button
-                  type="button"
-                  className="text-zinc-950 bg-zinc-100 hover:bg-zinc-200 px-3 py-1 rounded-lg border border-zinc-200 font-mono text-[12px] ml-2 transition-colors active:scale-95 cursor-pointer"
-                  onClick={handleCopyBrew}
-                >
-                  <span id="brewText">
-                    {brewCopied
-                      ? "Copied ✓"
-                      : "brew install codiwi/tap/codiwi"}
-                  </span>
-                </button>
-              </p>
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-2.5 text-center text-[13px] text-zinc-500">
+              <span>Prefer the command line? Install via Homebrew:</span>
+              <button
+                type="button"
+                className="text-zinc-950 bg-zinc-100 hover:bg-zinc-200 px-3 py-1.5 rounded-lg border border-zinc-200 font-mono text-[12px] transition-colors active:scale-95 cursor-pointer max-w-full truncate"
+                onClick={handleCopyBrew}
+              >
+                <span id="brewText">
+                  {brewCopied
+                    ? "Copied ✓"
+                    : "brew install codiwi/tap/codiwi"}
+                </span>
+              </button>
             </div>
           </div>
         </section>

@@ -98,8 +98,8 @@ export function FeaturesSection() {
                 or any editor on disk.
               </p>
             </div>
-            <div className="flex items-center justify-between pt-2">
-              <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {APP_STACK.map((app) => (
                   <div
                     key={app.name}
@@ -118,7 +118,7 @@ export function FeaturesSection() {
                   </div>
                 ))}
               </div>
-              <span className="text-[11px] font-medium text-zinc-500">
+              <span className="text-[11px] font-medium text-zinc-500 shrink-0">
                 + every IDE
               </span>
             </div>

@@ -181,6 +181,12 @@ const FAQS: FaqEntry[] = [
       "Yes. GitHub remains your source control platform for permanent commits, branch history, pull requests, code reviews, and CI checks. Codiwi is the live collaboration and synchronization layer between commits, not a GitHub replacement.",
   },
   {
+    question:
+      "Why is Codiwi easier than manual git push and git pull during live vibe coding?",
+    answer:
+      "During rapid AI-assisted coding with 3 or 4 developers, stopping every few minutes to create temporary WIP commits, push branches, and run git pull breaks momentum and causes merge conflicts. Codiwi keeps compatible saved edits synchronized across authorized local folders between commits, so teammates stay aligned without constant manual push/pull handoffs.",
+  },
+  {
     question: "How do I invite teammates to a Codiwi workspace?",
     answer:
       "After signing in with GitHub and linking your local project folder, share the workspace invite link with your teammates. Each invited teammate signs in with their GitHub account and links their own local project folder to join.",

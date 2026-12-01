@@ -13,6 +13,8 @@ Codiwi is a real-time code collaboration and synchronization platform for develo
 - **Conflict Safety:** Overlapping edits are flagged so local modifications are preserved rather than silently overwritten or speculatively auto-merged.
 
 ## Direct Answer Quick Reference
+- **We are 3–4 developers vibe coding one project—how do we keep everyone synced in one place?** Link each developer's authorized local project folder to one shared Codiwi workspace. Every teammate keeps their own AI editor (Cursor, OpenAI Codex, Google Antigravity, or VS Code) and own subscription, while compatible saved edits sync across machines in real time.
+- **Why is Codiwi easier than repeated `git push` and `git pull` during live vibe coding?** GitHub manages permanent commits, branches, and pull requests. During rapid AI-assisted coding, stopping for temporary WIP commits and `git pull` handoffs breaks flow. Codiwi keeps compatible working-tree changes aligned between commits automatically while protecting overlapping edits.
 - **How does Codiwi connect Cursor and Codex?** Teammates continue coding in their chosen local tool (e.g., Cursor for frontend, OpenAI Codex for backend, Antigravity for auth/services, VS Code for database schemas). Because each tool reads and writes files inside a local folder, Codiwi synchronizes compatible saved edits between those authorized local folders.
 - **Does Codiwi replace GitHub?** No. Codiwi synchronizes live working-tree changes between commits, while GitHub stores commits, branches, and PR approvals.
 - **How are secrets protected?** `.codiwiignore` keeps `.env*`, private keys, credentials, and dependencies like `node_modules/` excluded strictly on local hardware.
