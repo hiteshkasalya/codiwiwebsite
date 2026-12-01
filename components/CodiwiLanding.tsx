@@ -10,6 +10,7 @@ import { FeaturesSection } from "@/components/FeaturesSection";
 import { CompatibilitySection } from "@/components/CompatibilitySection";
 import { CodiwiMark } from "@/components/CodiwiMark";
 import { FaqAccordion } from "@/components/SubpageUI";
+import { trackCodiwiEvent } from "@/lib/analytics";
 import { HOME_FAQS } from "@/lib/home-faqs";
 
 export function CodiwiLanding() {
@@ -19,11 +20,19 @@ export function CodiwiLanding() {
 
   const handleCopyBrew = () => {
     navigator.clipboard?.writeText("brew install codiwi/tap/codiwi");
+    trackCodiwiEvent("download_click", {
+      platform: "homebrew_cli",
+      location: "download_section",
+    });
     setBrewCopied(true);
     setTimeout(() => setBrewCopied(false), 2000);
   };
 
-  const handleDownloadNotice = (label: string) => {
+  const handleDownloadNotice = (label: string, platform: string) => {
+    trackCodiwiEvent("download_click", {
+      platform,
+      location: "download_section",
+    });
     setDownloadNote(label);
     setTimeout(() => setDownloadNote(null), 3000);
   };
@@ -96,6 +105,9 @@ export function CodiwiLanding() {
             <a
               className="text-[13px] font-medium text-text-secondary hover:text-text-primary transition-colors hidden sm:block px-2 active:scale-95"
               href={siteConfig.nav.signInHref}
+              onClick={() =>
+                trackCodiwiEvent("github_signin_click", { location: "navbar" })
+              }
               title="Sign in with GitHub"
             >
               Sign in
@@ -103,6 +115,12 @@ export function CodiwiLanding() {
             <a
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-900 text-white font-medium text-[13px] hover:bg-black transition-all shadow-sm hover:shadow active:scale-95"
               href="#download"
+              onClick={() =>
+                trackCodiwiEvent("download_click", {
+                  platform: "scroll_to_download",
+                  location: "navbar",
+                })
+              }
             >
               <span>Download</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -198,6 +216,12 @@ export function CodiwiLanding() {
               <a
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3 rounded-full bg-zinc-900 hover:bg-black text-white text-[14px] font-medium transition-all shadow-sm hover:shadow group active:scale-95"
                 href="#download"
+                onClick={() =>
+                  trackCodiwiEvent("download_click", {
+                    platform: "macos_hero_cta",
+                    location: "hero",
+                  })
+                }
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                   <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.44c.66-.82 1.11-1.96.99-3.1-.96.04-2.13.64-2.82 1.45-.61.71-1.14 1.86-1 2.98 1.07.08 2.17-.51 2.83-1.33z"></path>
@@ -209,6 +233,12 @@ export function CodiwiLanding() {
               <a
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3 rounded-full bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200 text-[14px] font-medium transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] group active:scale-95"
                 href="#download"
+                onClick={() =>
+                  trackCodiwiEvent("download_click", {
+                    platform: "windows_hero_cta",
+                    location: "hero",
+                  })
+                }
               >
                 <svg
                   className="w-4 h-4 fill-current text-zinc-700"
@@ -595,7 +625,8 @@ export function CodiwiLanding() {
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-zinc-950 text-white font-medium text-[13px] hover:bg-zinc-800 transition-all active:scale-95 cursor-pointer"
                       onClick={() =>
                         handleDownloadNotice(
-                          "Preparing Codiwi for Apple Silicon (v0.9.4)..."
+                          "Preparing Codiwi for Apple Silicon (v0.9.4)...",
+                          "macos_apple_silicon"
                         )
                       }
                     >
@@ -607,7 +638,8 @@ export function CodiwiLanding() {
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-900 font-medium text-[13px] transition-all active:scale-95 cursor-pointer"
                       onClick={() =>
                         handleDownloadNotice(
-                          "Preparing Codiwi for Intel (.dmg)..."
+                          "Preparing Codiwi for Intel (.dmg)...",
+                          "macos_intel"
                         )
                       }
                     >
@@ -649,7 +681,8 @@ export function CodiwiLanding() {
                     className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-[13px] font-medium transition-all mb-4 active:scale-95 cursor-pointer"
                     onClick={() =>
                       handleDownloadNotice(
-                        "Preparing Codiwi for Windows (v0.9.4 .exe)..."
+                        "Preparing Codiwi for Windows (v0.9.4 .exe)...",
+                        "windows_x64"
                       )
                     }
                   >

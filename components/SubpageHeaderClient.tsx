@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { CodiwiMark } from "@/components/CodiwiMark";
 import { siteConfig } from "@/config/site";
+import { trackCodiwiEvent } from "@/lib/analytics";
 
 const SUBPAGE_TABS = [
   { label: "Collaboration", href: "/ai-coding-collaboration" },
@@ -66,6 +67,11 @@ export function SubpageHeaderClient() {
         <div className="flex items-center gap-2.5 shrink-0">
           <a
             href={siteConfig.nav.signInHref}
+            onClick={() =>
+              trackCodiwiEvent("github_signin_click", {
+                location: "subpage_navbar",
+              })
+            }
             className="text-[13px] font-medium text-text-secondary hover:text-text-primary transition-colors hidden sm:block px-2"
             title="Sign in with GitHub"
           >
@@ -73,6 +79,12 @@ export function SubpageHeaderClient() {
           </a>
           <Link
             href="/#download"
+            onClick={() =>
+              trackCodiwiEvent("download_click", {
+                platform: "scroll_to_download",
+                location: "subpage_navbar",
+              })
+            }
             className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-900 text-white font-medium text-[13px] hover:bg-black transition-all shadow-sm"
           >
             <span>Download</span>

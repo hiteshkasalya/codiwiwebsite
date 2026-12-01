@@ -17,6 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const siteOrigin = getCanonicalOrigin();
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-W84T2ZQB";
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
 const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim();
@@ -104,6 +105,18 @@ export default function RootLayout({
       className={`light ${geistSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        {/^GTM-[A-Z0-9]+$/i.test(gtmId) && (
+          <>
+            <Script
+              id="google-tag-manager"
+              src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+              strategy="beforeInteractive"
+            />
+            <Script id="google-tag-init" strategy="beforeInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`}
+            </Script>
+          </>
+        )}
         <link
           rel="alternate"
           type="text/plain"
@@ -119,17 +132,19 @@ export default function RootLayout({
       </head>
       <body className="bg-surface-canvas font-sans text-text-primary antialiased selection:bg-zinc-900 selection:text-white">
         {children}
-        {gaMeasurementId && /^G-[A-Z0-9]+$/i.test(gaMeasurementId) && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="google-analytics" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaMeasurementId}',{anonymize_ip:true});`}
-            </Script>
-          </>
-        )}
+        {!/^GTM-[A-Z0-9]+$/i.test(gtmId) &&
+          gaMeasurementId &&
+          /^G-[A-Z0-9]+$/i.test(gaMeasurementId) && (
+            <>
+              <Script
+                src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+                strategy="afterInteractive"
+              />
+              <Script id="google-analytics" strategy="afterInteractive">
+                {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaMeasurementId}',{anonymize_ip:true});`}
+              </Script>
+            </>
+          )}
       </body>
     </html>
   );
