@@ -91,7 +91,7 @@ export function HowItWorksSection() {
 
   return (
     <section
-      className="w-full py-20 md:py-28 bg-white border-b border-border-hairline scroll-mt-16"
+      className="w-full py-14 md:py-28 bg-white border-b border-border-hairline scroll-mt-16"
       id="how-it-works"
     >
       <div className="max-w-[1120px] mx-auto px-5 sm:px-8">

@@ -364,9 +364,182 @@ export function HeroWorkspaceDemo() {
   const leftPeers = PEERS.filter((p) => p.side === "left");
   const rightPeers = PEERS.filter((p) => p.side === "right");
 
+  const renderUnifiedProjectCard = () => (
+    <div className="w-full rounded-2xl bg-white border border-zinc-200/90 shadow-[0_16px_44px_-16px_rgba(9,9,11,0.1)] overflow-hidden">
+      <div className="px-4 py-2.5 bg-zinc-50/80 border-b border-zinc-100 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <Folder className="w-4 h-4 text-zinc-700 shrink-0" aria-hidden="true" />
+          <span className="text-[12.5px] font-semibold tracking-[-0.015em] text-zinc-950 truncate">
+            acme / checkout-app
+          </span>
+        </div>
+        <span className="text-[11px] font-medium text-zinc-500 shrink-0">
+          Real-time project
+        </span>
+      </div>
+
+      <div className="p-2.5 space-y-1.5 bg-white">
+        {PEERS.map((peer) => {
+          const hasMerged = isUnifiedVisible && tick >= peer.appearTick;
+          const isActiveRow =
+            hasMerged &&
+            (tick < peer.appearTick + 14 || livePulseId === peer.id);
+
+          return (
+            <div
+              key={peer.id}
+              className={`rounded-xl px-3 py-2 border transition-all duration-300 ${
+                !hasMerged
+                  ? "opacity-45 border-dashed border-zinc-200 bg-zinc-50/40"
+                  : isActiveRow
+                  ? "opacity-100 border-zinc-900/35 bg-zinc-50"
+                  : "opacity-100 border-zinc-200/70 bg-white"
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2 mb-0.5">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <Image
+                    src={peer.logoSrc}
+                    alt={peer.toolName}
+                    width={13}
+                    height={13}
+                    unoptimized
+                    className="w-3.5 h-3.5 object-contain shrink-0"
+                  />
+                  <span className="text-[11.5px] font-semibold text-zinc-900 tracking-[-0.01em] truncate">
+                    {peer.fileName}
+                  </span>
+                </div>
+                <span className="text-[10.5px] text-zinc-500 shrink-0">
+                  {peer.person} · {peer.toolName}
+                </span>
+              </div>
+              <div className="font-mono text-[10px] text-zinc-600 truncate pl-5 flex items-center gap-1">
+                {hasMerged ? (
+                  <>
+                    <span className="text-zinc-900 truncate">
+                      + {peer.unifiedLine}
+                    </span>
+                    {isActiveRow && (
+                      <span className="inline-block w-[2px] h-3 bg-zinc-950 shrink-0 animate-pulse" />
+                    )}
+                  </>
+                ) : (
+                  <span className="font-sans text-zinc-400">
+                    Waiting for sync...
+                  </span>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   return (
     <div className="w-full max-w-[1140px] mx-auto pt-2 sm:pt-4">
-      <div ref={stageRef} className="relative py-2 lg:py-4">
+      {/* MOBILE-DEDICATED COMPACT WORKSPACE DIAGRAM (< lg) */}
+      <div className="lg:hidden space-y-2.5">
+        {/* 2x2 Compact Peer Grid */}
+        <div className="grid grid-cols-2 gap-2.5 text-left">
+          {PEERS.map((peer, idx) => {
+            const typed = getTypedLines(peer, idx);
+            const connectedAtTick = PHASE_1_END + Math.round(peer.syncDelayMs / 25);
+            const isPeerConnected = tick >= connectedAtTick && !isDisengaging;
+            const previewLine = typed.lines[typed.lines.length - 1] || peer.lines[0];
+
+            return (
+              <div
+                key={peer.id}
+                className={`rounded-xl bg-white border p-3 transition-colors duration-300 ${
+                  isPeerConnected
+                    ? "border-zinc-900/25 shadow-[0_4px_16px_-8px_rgba(9,9,11,0.1)]"
+                    : "border-zinc-200/90"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-1.5 mb-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="w-7 h-7 rounded-lg bg-zinc-50 border border-zinc-200/70 flex items-center justify-center p-1 shrink-0">
+                      <Image
+                        src={peer.logoSrc}
+                        alt={peer.toolName}
+                        width={16}
+                        height={16}
+                        unoptimized
+                        className="w-4 h-4 object-contain"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[12px] font-semibold text-zinc-950 truncate leading-tight">
+                        {peer.person}
+                      </div>
+                      <div className="text-[10.5px] text-zinc-500 truncate leading-tight">
+                        {peer.toolName}
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    className={`w-2 h-2 rounded-full shrink-0 transition-colors ${
+                      isPeerConnected ? "bg-zinc-950" : "bg-zinc-300"
+                    }`}
+                    aria-label={isPeerConnected ? "Connected" : "Local"}
+                  />
+                </div>
+
+                <div className="text-[10.5px] font-mono text-zinc-600 truncate mb-1.5">
+                  {peer.fileName}
+                </div>
+                <div className="rounded-md bg-zinc-50 border border-zinc-200/70 px-2 py-1.5 font-mono text-[9.5px] text-zinc-800 truncate">
+                  {previewLine.trim()}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Clean 2-to-1 Connector SVG into Codiwi Hub */}
+        <div className="flex flex-col items-center">
+          <svg
+            viewBox="0 0 240 24"
+            className="w-48 h-6 text-zinc-300"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M 48 0 V 10 Q 48 14 52 14 H 116 Q 120 14 120 18 V 24"
+              stroke={isCodiwiVisible ? "#09090B" : "#D4D4D8"}
+              strokeWidth="1.5"
+              className="transition-colors duration-300"
+            />
+            <path
+              d="M 192 0 V 10 Q 192 14 188 14 H 124 Q 120 14 120 18 V 24"
+              stroke={isCodiwiVisible ? "#09090B" : "#D4D4D8"}
+              strokeWidth="1.5"
+              className="transition-colors duration-300"
+            />
+          </svg>
+
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white border border-zinc-200 shadow-[0_10px_28px_-10px_rgba(9,9,11,0.12)]">
+            <div className="w-7 h-7 rounded-lg bg-zinc-950 text-white flex items-center justify-center shrink-0">
+              <CodiwiMark className="w-4 h-2.5" />
+            </div>
+            <p className="text-[12px] font-semibold tracking-[-0.01em] text-zinc-950">
+              {isCodiwiVisible
+                ? "Codiwi connects everyone at one place"
+                : "4 tools ready to connect locally"}
+            </p>
+          </div>
+
+          <div className="w-px h-3 bg-zinc-950/75" />
+        </div>
+
+        {/* Always-visible Unified Project Card on Mobile */}
+        {renderUnifiedProjectCard()}
+      </div>
+
+      {/* DESKTOP 3-COLUMN STAGE (lg+) — UNCHANGED */}
+      <div ref={stageRef} className="hidden lg:block relative py-4">
         {/* Crisp Black Animated SVG Bézier Wires Overlay (Desktop) */}
         {wires.length === 4 && stageSize.width > 0 && (
           <svg
@@ -513,80 +686,13 @@ export function HeroWorkspaceDemo() {
 
               {/* Unified Project Card (White startup aesthetic) */}
               <div
-                className={`w-full rounded-2xl bg-white border border-zinc-200/90 shadow-[0_16px_44px_-16px_rgba(9,9,11,0.1)] overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`w-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isUnifiedVisible
                     ? "opacity-100 translate-y-0 scale-100"
                     : "opacity-0 translate-y-3 scale-95"
                 }`}
               >
-                <div className="px-4 py-2.5 bg-zinc-50/80 border-b border-zinc-100 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <Folder className="w-4 h-4 text-zinc-700 shrink-0" aria-hidden="true" />
-                    <span className="text-[12.5px] font-semibold tracking-[-0.015em] text-zinc-950 truncate">
-                      acme / checkout-app
-                    </span>
-                  </div>
-                  <span className="text-[11px] font-medium text-zinc-500 shrink-0">
-                    Real-time project
-                  </span>
-                </div>
-
-                <div className="p-2.5 space-y-1.5 bg-white">
-                  {PEERS.map((peer) => {
-                    const hasMerged = isUnifiedVisible && tick >= peer.appearTick;
-                    const isActiveRow =
-                      hasMerged &&
-                      (tick < peer.appearTick + 14 || livePulseId === peer.id);
-
-                    return (
-                      <div
-                        key={peer.id}
-                        className={`rounded-xl px-3 py-2 border transition-all duration-300 ${
-                          !hasMerged
-                            ? "opacity-25 border-dashed border-zinc-200 bg-zinc-50/40"
-                            : isActiveRow
-                            ? "opacity-100 border-zinc-900/35 bg-zinc-50"
-                            : "opacity-100 border-zinc-200/70 bg-white"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2 mb-0.5">
-                          <div className="flex items-center gap-1.5 min-w-0">
-                            <Image
-                              src={peer.logoSrc}
-                              alt={peer.toolName}
-                              width={13}
-                              height={13}
-                              unoptimized
-                              className="w-3.5 h-3.5 object-contain shrink-0"
-                            />
-                            <span className="text-[11.5px] font-semibold text-zinc-900 tracking-[-0.01em] truncate">
-                              {peer.fileName}
-                            </span>
-                          </div>
-                          <span className="text-[10.5px] text-zinc-500 shrink-0">
-                            {peer.person} · {peer.toolName}
-                          </span>
-                        </div>
-                        <div className="font-mono text-[10px] text-zinc-600 truncate pl-5 flex items-center gap-1">
-                          {hasMerged ? (
-                            <>
-                              <span className="text-zinc-900 truncate">
-                                + {peer.unifiedLine}
-                              </span>
-                              {isActiveRow && (
-                                <span className="inline-block w-[2px] h-3 bg-zinc-950 shrink-0 animate-pulse" />
-                              )}
-                            </>
-                          ) : (
-                            <span className="font-sans text-zinc-400">
-                              Waiting for sync...
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                {renderUnifiedProjectCard()}
               </div>
             </div>
           </div>

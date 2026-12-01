@@ -57,9 +57,9 @@ export function SubpageLayout({ breadcrumbs, children }: SubpageLayoutProps) {
 
       {/* Shared Footer matching homepage */}
       <footer className="w-full bg-white border-t border-border-hairline mt-16">
-        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-            <div>
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 py-12 sm:py-14">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 mb-10 sm:mb-12">
+            <div className="col-span-2 md:col-span-1">
               <Link href="/" className="flex items-center gap-2.5 mb-3">
                 <div className="w-6 h-6 rounded-md bg-zinc-950 flex items-center justify-center text-white">
                   <CodiwiMark className="w-3.5 h-2.5" />

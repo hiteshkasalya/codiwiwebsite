@@ -172,20 +172,20 @@ export function CodiwiLanding() {
       <main className="w-full pt-16 bg-surface-canvas min-h-screen">
         {/* HERO SECTION */}
         <section
-          className="relative w-full pt-14 pb-20 md:pt-24 md:pb-28 overflow-hidden scroll-mt-16"
+          className="relative w-full pt-8 pb-14 sm:pt-14 sm:pb-20 md:pt-24 md:pb-28 overflow-hidden scroll-mt-16"
           id="hero"
         >
-          <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
             {/* Main Headline */}
-            <div className="text-center max-w-4xl mx-auto mb-8">
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.04em] text-zinc-950 leading-[1.08]">
+            <div className="text-center max-w-4xl mx-auto mb-6 sm:mb-8">
+              <h1 className="text-[32px] sm:text-6xl lg:text-7xl font-semibold tracking-[-0.04em] text-zinc-950 leading-[1.08]">
                 Vibe coding, together.
                 <br />
                 <span className="text-zinc-400 font-normal">
                   One project. Every AI. Your entire team.
                 </span>
               </h1>
-              <p className="mt-6 text-lg sm:text-xl text-zinc-600 max-w-2xl mx-auto font-normal leading-relaxed">
+              <p className="mt-4 sm:mt-6 text-[15.5px] sm:text-xl text-zinc-600 max-w-2xl mx-auto font-normal leading-relaxed">
                 Build with Codex, Antigravity, Cursor or your favorite coding
                 environment. Codiwi connects your team and keeps everyone&apos;s
                 local project synchronized in real time.
@@ -193,7 +193,7 @@ export function CodiwiLanding() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-5">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 mb-4 sm:mb-5">
               {/* macOS CTA */}
               <a
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3 rounded-full bg-zinc-900 hover:bg-black text-white text-[14px] font-medium transition-all shadow-sm hover:shadow group active:scale-95"
@@ -224,7 +224,7 @@ export function CodiwiLanding() {
               </a>
             </div>
 
-            <div className="text-center mb-10">
+            <div className="text-center mb-6 sm:mb-10">
               <p className="text-[12px] text-zinc-500 font-normal">
                 Available for macOS (Universal) and Windows 10/11 • Free during
                 public beta •{" "}
@@ -244,7 +244,7 @@ export function CodiwiLanding() {
 
         {/* PROBLEM & SOLUTION (EDITORIAL COMPARISON LEDGER) */}
         <section
-          className="w-full py-20 md:py-28 bg-surface-subtle border-y border-border-hairline scroll-mt-16"
+          className="w-full py-14 md:py-28 bg-surface-subtle border-y border-border-hairline scroll-mt-16"
           id="comparison"
         >
           <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
@@ -397,7 +397,7 @@ export function CodiwiLanding() {
 
         {/* SECURITY SECTION */}
         <section
-          className="w-full py-20 md:py-28 bg-surface-subtle border-b border-border-hairline scroll-mt-16"
+          className="w-full py-14 md:py-28 bg-surface-subtle border-b border-border-hairline scroll-mt-16"
           id="security"
         >
           <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
@@ -524,7 +524,7 @@ export function CodiwiLanding() {
 
         {/* DOWNLOAD SECTION */}
         <section
-          className="w-full py-24 md:py-32 bg-white relative overflow-hidden scroll-mt-16"
+          className="w-full py-16 md:py-32 bg-white relative overflow-hidden scroll-mt-16"
           id="download"
         >
           <div className="max-w-[1120px] mx-auto px-5 sm:px-8 text-center">
@@ -671,7 +671,7 @@ export function CodiwiLanding() {
 
         {/* WORKFLOW HUBS & FAQ SECTION (AEO + ARCHITECTURE CLARITY) */}
         <section
-          className="w-full py-20 md:py-28 bg-surface-subtle border-t border-border-hairline scroll-mt-16"
+          className="w-full py-14 md:py-28 bg-surface-subtle border-t border-border-hairline scroll-mt-16"
           id="faq"
         >
           <div className="max-w-[1120px] mx-auto px-5 sm:px-8 space-y-14">
@@ -770,9 +770,9 @@ export function CodiwiLanding() {
 
       {/* MINIMAL WHITE FOOTER */}
       <footer className="w-full bg-white border-t border-border-hairline">
-        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-            <div className="md:col-span-1">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 py-12 sm:py-14">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 mb-10 sm:mb-12">
+            <div className="col-span-2 md:col-span-1">
               <div className="flex items-center gap-2.5 mb-3">
                 <div className="w-6 h-6 rounded-md bg-zinc-950 flex items-center justify-center text-white">
                   <CodiwiMark className="w-3.5 h-2.5" />
