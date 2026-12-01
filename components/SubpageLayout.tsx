@@ -91,6 +91,18 @@ export function SubpageLayout({ breadcrumbs, children }: SubpageLayoutProps) {
                 Team Vibe Coding
               </Link>
               <Link
+                href="/codiwi-vs-github"
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+              >
+                Codiwi vs GitHub
+              </Link>
+              <Link
+                href="/codiwi-vs-live-share"
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+              >
+                Codiwi vs Live Share
+              </Link>
+              <Link
                 href="/real-time-code-sync"
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
               >

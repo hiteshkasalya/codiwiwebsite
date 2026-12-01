@@ -332,6 +332,24 @@ export default function AiCodingCollaborationPage() {
             Codex Collaboration →
           </Link>
           <Link
+            href="/antigravity-collaboration"
+            className="px-4 py-2 rounded-full border border-zinc-200 hover:border-zinc-900 font-medium text-zinc-900 transition-colors"
+          >
+            Antigravity Collaboration →
+          </Link>
+          <Link
+            href="/claude-code-collaboration"
+            className="px-4 py-2 rounded-full border border-zinc-200 hover:border-zinc-900 font-medium text-zinc-900 transition-colors"
+          >
+            Claude Code Collaboration →
+          </Link>
+          <Link
+            href="/codiwi-vs-github"
+            className="px-4 py-2 rounded-full border border-zinc-200 hover:border-zinc-900 font-medium text-zinc-900 transition-colors"
+          >
+            Codiwi vs GitHub →
+          </Link>
+          <Link
             href="/use-cases"
             className="px-4 py-2 rounded-full border border-zinc-200 hover:border-zinc-900 font-medium text-zinc-900 transition-colors"
           >

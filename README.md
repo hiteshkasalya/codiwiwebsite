@@ -13,22 +13,29 @@ Codiwi connects developers working across **Cursor**, **OpenAI Codex**, **Google
 
 ## Public Website & Documentation Architecture
 
-Built with Next.js App Router (`app/`), featuring static/SSG HTML rendering, JSON-LD structured data, Open Graph social images, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `public/llms.txt`, and `public/llms-full.txt`:
+Built with Next.js App Router (`app/`), featuring static/SSG HTML rendering, JSON-LD structured data, dynamic Open Graph social images (including per-article `/blog/[slug]/opengraph-image`), custom `not-found.tsx`, `/blog/rss.xml` RSS feed, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `public/llms.txt`, and `public/llms-full.txt`:
 
-- `/` — Product overview, interactive workspace visualization, comparison ledger, security model, desktop targets, and FAQ
+- `/` — Product overview, interactive workspace visualization, comparison ledger, security model, desktop targets, and FAQ (`https://codiwi.com`)
+- `/team-vibe-coding` — Step-by-step guide for four developers building one project across Cursor, OpenAI Codex, Google Antigravity, and VS Code
+- `/codiwi-vs-github` — Side-by-side comparison of Codiwi live sync between commits vs manual `git push` / `git pull` WIP loops
+- `/codiwi-vs-live-share` — Side-by-side comparison of cross-editor local folder sync vs host-coupled VS Code Live Share
 - `/ai-coding-collaboration` — Multi-tool collaboration platform overview & interactive topology
 - `/real-time-code-sync` — Sync lifecycle simulator, `.codiwiignore` path rules, conflict protection, and Git coexistence
+- `/how-it-works` — 4-step workflow from GitHub OAuth to local folder sync and conflict protection
 - `/cursor-collaboration` — Workflows for teams collaborating in Cursor alongside mixed editors *(independent; not affiliated with Anysphere)*
 - `/codex-collaboration` — Workflows for teams using OpenAI Codex alongside GUI editors *(independent; not affiliated with OpenAI)*
+- `/antigravity-collaboration` — Workflows for teams using Google Antigravity alongside mixed editors *(independent; not affiliated with Google)*
+- `/claude-code-collaboration` — Workflows for bridging Claude Code CLI edits to GUI editor teammates *(independent; not affiliated with Anthropic)*
 - `/use-cases` — College capstones, 24–48 hour hackathons, startups, frontend/backend pairs, and AI-native teams
+- `/security` — Local-first data boundaries, `.codiwiignore` secret isolation, OAuth scopes, and beta installer verification
 - `/docs` — Documentation, GitHub OAuth gateway protocol, `.codiwiignore`, security boundaries, troubleshooting, and FAQ
-- `/blog` & `/blog/[slug]` — Engineering guides on collaborative vibe coding, local sync, and conflict prevention
+- `/blog` & `/blog/[slug]` — Engineering guides on collaborative vibe coding, local sync, conflict prevention, and security
 
 ## GitHub Cloud Auth Gateway
 
 This web repository also serves Codiwi's stateless GitHub OAuth 2.0 gateway:
 
-- `GET /api/auth/github` — Generates CSRF state cookie (`codesync_oauth_state`), sends `X-Robots-Tag: noindex, nofollow, noarchive`, and redirects to GitHub OAuth.
-- `GET /api/auth/callback` — Exchanges the authorization code server-side using `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`, fetches verified user profile details, and hands off the session via deep link (`codesync://auth`).
+- `GET /api/auth/github` — Generates CSRF state cookie (`codesync_oauth_state`), sends `X-Robots-Tag: noindex, nofollow, noarchive`, and redirects to GitHub OAuth (`read:user user:email repo`).
+- `GET /api/auth/callback` — Exchanges the authorization code server-side using `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`, fetches verified user profile details, and hands off the session via deep link (`codiwi://auth`).
 
 See [DEPLOYMENT.md](./DEPLOYMENT.md) and [.env.example](./.env.example) for Vercel deployment and environment variable configuration (`NEXT_PUBLIC_SITE_URL`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and optional search/analytics verification keys).

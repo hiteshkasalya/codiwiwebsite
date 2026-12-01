@@ -110,6 +110,12 @@ export default function RootLayout({
           title="Codiwi LLM Reference"
           href="/llms.txt"
         />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Codiwi Engineering Blog RSS"
+          href="/blog/rss.xml"
+        />
       </head>
       <body className="bg-surface-canvas font-sans text-text-primary antialiased selection:bg-zinc-900 selection:text-white">
         {children}

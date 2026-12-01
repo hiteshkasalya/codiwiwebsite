@@ -35,6 +35,7 @@ export async function generateMetadata({
     ogTitle: `${metaTitle} | Codiwi`,
     description: article.description,
     path: `/blog/${article.slug}`,
+    ogImagePath: `/blog/${article.slug}/opengraph-image`,
     type: "article",
     publishedTime: article.publishedAt,
     keywords: [article.primaryKeyword, "Codiwi", article.category],

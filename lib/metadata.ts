@@ -15,6 +15,7 @@ export function buildPageMetadata(params: {
   path: string;
   ogTitle?: string;
   ogDescription?: string;
+  ogImagePath?: string;
   type?: "website" | "article";
   publishedTime?: string;
   keywords?: string[];
@@ -24,6 +25,14 @@ export function buildPageMetadata(params: {
     params.ogTitle ??
     (params.absoluteTitle ? params.title : `${params.title} | Codiwi`);
   const ogDescription = params.ogDescription ?? params.description;
+  const ogImage = params.ogImagePath
+    ? {
+        url: params.ogImagePath,
+        width: 1200,
+        height: 630,
+        alt: ogTitle,
+      }
+    : DEFAULT_OG_IMAGE;
 
   return {
     title: params.absoluteTitle ? { absolute: params.title } : params.title,
@@ -39,7 +48,7 @@ export function buildPageMetadata(params: {
       url,
       title: ogTitle,
       description: ogDescription,
-      images: [DEFAULT_OG_IMAGE],
+      images: [ogImage],
       ...(params.type === "article" && params.publishedTime
         ? { publishedTime: params.publishedTime }
         : {}),
@@ -48,7 +57,7 @@ export function buildPageMetadata(params: {
       card: "summary_large_image",
       title: ogTitle,
       description: ogDescription,
-      images: ["/twitter-image"],
+      images: [params.ogImagePath ?? "/twitter-image"],
     },
   };
 }

@@ -263,7 +263,22 @@ export function CodiwiLanding() {
                   className="text-zinc-950 font-medium underline underline-offset-4 hover:text-zinc-700"
                 >
                   Read the 4-developer team vibe coding guide →
+                </Link>{" "}
+                or compare{" "}
+                <Link
+                  href="/codiwi-vs-github"
+                  className="text-zinc-950 font-medium underline underline-offset-4 hover:text-zinc-700"
+                >
+                  Codiwi vs GitHub
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/codiwi-vs-live-share"
+                  className="text-zinc-950 font-medium underline underline-offset-4 hover:text-zinc-700"
+                >
+                  Codiwi vs Live Share
                 </Link>
+                .
               </p>
             </div>
 
@@ -802,6 +817,18 @@ export function CodiwiLanding() {
                 href="/team-vibe-coding"
               >
                 Team Vibe Coding
+              </Link>
+              <Link
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+                href="/codiwi-vs-github"
+              >
+                Codiwi vs GitHub
+              </Link>
+              <Link
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+                href="/codiwi-vs-live-share"
+              >
+                Codiwi vs Live Share
               </Link>
               <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"

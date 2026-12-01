@@ -8,7 +8,7 @@ Codiwi is a real-time code collaboration and synchronization platform for develo
 - **Category:** AI coding collaboration layer and local project synchronization tool (`DeveloperApplication`).
 - **What Codiwi is:** A collaboration and workspace sync layer that links authorized local folders across teammates so compatible saved edits stay aligned between Git commits.
 - **What Codiwi is NOT:** Codiwi is NOT an AI coding model, NOT a standalone code editor or IDE, NOT a replacement for Git or GitHub, and NOT a generic project management tool.
-- **Third-Party Non-Affiliation:** Codiwi operates on local project directories and is not officially affiliated with, sponsored by, or partnered with Cursor (Anysphere) or OpenAI.
+- **Third-Party Non-Affiliation:** Codiwi operates on local project directories and is not officially affiliated with, sponsored by, or partnered with Cursor (Anysphere), OpenAI, Google, Anthropic, or Microsoft.
 - **Git & GitHub:** Commits, branch history, pull requests, and reviews remain unchanged in Git and GitHub.
 - **Conflict Safety:** Overlapping edits are flagged so local modifications are preserved rather than silently overwritten or speculatively auto-merged.
 
@@ -18,16 +18,21 @@ Codiwi is a real-time code collaboration and synchronization platform for develo
 - **How does Codiwi connect Cursor and Codex?** Teammates continue coding in their chosen local tool (e.g., Cursor for frontend, OpenAI Codex for backend, Antigravity for auth/services, VS Code for database schemas). Because each tool reads and writes files inside a local folder, Codiwi synchronizes compatible saved edits between those authorized local folders.
 - **Does Codiwi replace GitHub?** No. Codiwi synchronizes live working-tree changes between commits, while GitHub stores commits, branches, and PR approvals.
 - **How are secrets protected?** `.codiwiignore` keeps `.env*`, private keys, credentials, and dependencies like `node_modules/` excluded strictly on local hardware.
+- **How is Codiwi different from VS Code Live Share?** Live Share runs inside a host VS Code session. Codiwi connects each developer's independent local project folder across Cursor, OpenAI Codex, Google Antigravity, Claude Code, and VS Code, and keeps working offline. See `/codiwi-vs-live-share`.
 - **Is Codiwi safe?** Yes. Codiwi is a local-first tool: source files stay on authorized teammates' local disks rather than in a cloud code database, Codiwi does not train AI models on user code, GitHub OAuth uses a stateless server-side code exchange (`/api/auth/github`), and beta OS prompts (Windows SmartScreen / macOS Gatekeeper) should be verified by downloading solely from `https://codiwi.com` and checking published checksums. See `/security`.
 
 ## Canonical Documentation & Product Guides
 - [Homepage](/) — Core product overview ("Vibe coding, together.") & FAQ
 - [AI Coding Collaboration Platform](/ai-coding-collaboration) — Multi-tool collaboration across Cursor, Codex, Antigravity, and VS Code
 - [Team Vibe Coding](/team-vibe-coding) — How four developers using Cursor, Codex, Antigravity, and VS Code collaborate on one project
+- [Codiwi vs GitHub](/codiwi-vs-github) — Why Codiwi eliminates manual `git push`/`git pull` handoffs between commits while keeping GitHub for PRs
+- [Codiwi vs VS Code Live Share](/codiwi-vs-live-share) — Local cross-editor sync across Cursor, Codex, Antigravity, Claude Code, and VS Code vs host-coupled sessions
 - [Real-Time Code Synchronization](/real-time-code-sync) — Folder-level sync, `.codiwiignore`, conflict detection, and Git pairing
 - [How It Works](/how-it-works) — 4-step workflow from GitHub OAuth to local folder sync and conflict protection
 - [Cursor Collaboration](/cursor-collaboration) — Multi-developer workflows for teams using Cursor
 - [Codex Collaboration](/codex-collaboration) — Team workflows alongside OpenAI Codex
+- [Antigravity Collaboration](/antigravity-collaboration) — Team workflows alongside Google Antigravity
+- [Claude Code Collaboration](/claude-code-collaboration) — Bridging terminal Claude Code edits to GUI editor teammates
 - [Team Use Cases](/use-cases) — College, hackathon, startup, frontend/backend, and AI-native teams
 - [Documentation](/docs) — Setup steps, GitHub OAuth gateway reference, security model, troubleshooting, and FAQ
 - [Security & Safety](/security) — Local-first data boundaries, `.codiwiignore`, OAuth scopes, and beta installer verification

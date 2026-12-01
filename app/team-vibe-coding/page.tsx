@@ -362,6 +362,30 @@ export default function TeamVibeCodingPage() {
 
           <div className="mt-6 flex flex-wrap gap-4 text-sm font-medium">
             <Link
+              href="/codiwi-vs-github"
+              className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
+            >
+              Codiwi vs GitHub →
+            </Link>
+            <Link
+              href="/codiwi-vs-live-share"
+              className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
+            >
+              Codiwi vs Live Share →
+            </Link>
+            <Link
+              href="/antigravity-collaboration"
+              className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
+            >
+              Antigravity Collaboration →
+            </Link>
+            <Link
+              href="/claude-code-collaboration"
+              className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
+            >
+              Claude Code Collaboration →
+            </Link>
+            <Link
               href="/how-it-works"
               className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
             >

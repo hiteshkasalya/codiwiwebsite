@@ -25,6 +25,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: canonicalUrl("/codiwi-vs-github"),
+      lastModified: new Date("2026-12-02T00:00:00Z"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: canonicalUrl("/codiwi-vs-live-share"),
+      lastModified: new Date("2026-12-02T00:00:00Z"),
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
       url: canonicalUrl("/real-time-code-sync"),
       lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",
@@ -45,6 +57,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: canonicalUrl("/codex-collaboration"),
       lastModified: LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
+      url: canonicalUrl("/antigravity-collaboration"),
+      lastModified: new Date("2026-12-02T00:00:00Z"),
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
+      url: canonicalUrl("/claude-code-collaboration"),
+      lastModified: new Date("2026-12-02T00:00:00Z"),
       changeFrequency: "weekly",
       priority: 0.85,
     },
