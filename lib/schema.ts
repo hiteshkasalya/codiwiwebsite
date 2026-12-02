@@ -23,7 +23,7 @@ export function buildOrganizationSchema() {
     url: origin,
     publishingPrinciples: canonicalUrl("/security"),
     description:
-      "Codiwi builds the real-time collaboration and local project synchronization layer for software teams working across different AI coding environments.",
+      "Codiwi is an independent developer tools company building the real-time code collaboration and local project synchronization platform for software teams working across different AI coding environments (Cursor, OpenAI Codex, Google Antigravity, Claude Code, and VS Code). Backed by $100,000 in pre-seed funding for 10% equity from an angel investor operating in the US and India.",
     logo: {
       "@type": "ImageObject",
       url: canonicalUrl("/icon.svg"),

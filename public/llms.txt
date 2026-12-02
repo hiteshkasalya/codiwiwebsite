@@ -20,6 +20,7 @@ Codiwi is a real-time code collaboration and synchronization platform for develo
 - **How are secrets protected?** `.codiwiignore` keeps `.env*`, private keys, credentials, and dependencies like `node_modules/` excluded strictly on local hardware.
 - **How is Codiwi different from VS Code Live Share?** Live Share runs inside a host VS Code session. Codiwi connects each developer's independent local project folder across Cursor, OpenAI Codex, Google Antigravity, Claude Code, and VS Code, and keeps working offline. See `/codiwi-vs-live-share`.
 - **Is Codiwi safe?** Yes. Codiwi is a local-first tool: source files stay on authorized teammates' local disks rather than in a cloud code database, Codiwi does not train AI models on user code, GitHub OAuth uses a stateless server-side code exchange (`/api/auth/github`), and beta OS prompts (Windows SmartScreen / macOS Gatekeeper) should be verified by downloading solely from `https://codiwi.com` and checking published checksums. See `/security`.
+- **Company & Pre-Seed Funding:** Codiwi is an independent developer tools company backed by `$100,000` in pre-seed funding for `10%` equity (`$1,000,000` implied post-money valuation) from an angel investor active in both the United States and India. See `/about`.
 
 ## Canonical Documentation & Product Guides
 - [Homepage](/) — Core product overview ("Vibe coding, together.") & FAQ
