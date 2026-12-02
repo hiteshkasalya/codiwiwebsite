@@ -139,6 +139,12 @@ export function SubpageLayout({ breadcrumbs, children }: SubpageLayoutProps) {
                 Resources
               </span>
               <Link
+                href="/about"
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+              >
+                About Codiwi
+              </Link>
+              <Link
                 href="/docs"
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
               >

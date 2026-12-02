@@ -192,3 +192,29 @@ export function buildCollectionPageSchema(params: {
     },
   };
 }
+
+export function buildAboutPageSchema(params: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  const origin = getCanonicalOrigin();
+  const url = canonicalUrl(params.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: params.name,
+    description: params.description,
+    url,
+    inLanguage: "en-US",
+    isPartOf: {
+      "@id": `${origin}/#website`,
+    },
+    about: {
+      "@id": `${origin}/#organization`,
+    },
+    mainEntity: {
+      "@id": `${origin}/#organization`,
+    },
+  };
+}

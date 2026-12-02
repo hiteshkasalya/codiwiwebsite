@@ -901,6 +901,12 @@ export function CodiwiLanding() {
               </span>
               <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+                href="/about"
+              >
+                About Codiwi
+              </Link>
+              <Link
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
                 href="/docs"
               >
                 Documentation
