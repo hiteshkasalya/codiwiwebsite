@@ -25,6 +25,19 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/downloads/:path*",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: "attachment",
+          },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, must-revalidate",
+          },
+        ],
+      },
+      {
         source: "/:path*",
         headers: [
           {
