@@ -608,7 +608,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Is Codiwi Safe? Local-First Architecture, .codiwiignore, and Installer Trust",
     seoTitle: "Is Codiwi Safe? Security, Privacy & Installer Guide",
     description:
-      "How Codiwi protects your source code and credentials with local-first synchronization, .codiwiignore isolation, stateless GitHub OAuth, and beta installer verification.",
+      "How Codiwi protects your source code and credentials with local-first synchronization, .codiwiignore isolation, stateless GitHub OAuth, and installer verification.",
     category: "Security & Trust",
     publishedAt: "2026-12-01",
     readTime: "6 min read",
@@ -640,9 +640,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         },
       },
       {
-        heading: "Why Windows SmartScreen or macOS Gatekeeper may warn on beta builds",
+        heading: "Why Windows SmartScreen or macOS Gatekeeper may warn on new desktop builds",
         paragraphs: [
-          "Early-stage and public-beta desktop developer utilities frequently trigger Windows Defender SmartScreen ('Windows protected your PC') or macOS Gatekeeper verification prompts while download reputation builds or platform signing and notarization finish rolling out across releases.",
+          "Newly released desktop developer utilities frequently trigger Windows Defender SmartScreen ('Windows protected your PC') or macOS Gatekeeper verification prompts while download reputation builds or platform signing and notarization finish rolling out across releases.",
           "Seeing an OS publisher prompt on a brand-new tool does not automatically mean the software is unsafe, but developers should always verify provenance: confirm you downloaded directly from https://codiwi.com and check published checksums and the official GitHub repository before running any installer.",
         ],
       },

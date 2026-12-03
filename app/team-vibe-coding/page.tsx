@@ -86,7 +86,7 @@ const WORKFLOW_STEPS = [
     title: "Create or sign in to Codiwi",
     detail:
       "Click Sign In to authenticate through Codiwi's implemented GitHub OAuth gateway (GET /api/auth/github -> GET /api/auth/callback). Your GitHub identity is verified server-side and handed off to the desktop client via deep link.",
-    note: "Implemented in web auth gateway; desktop client targets macOS (12+) and Windows (10/11 x64) in beta.",
+    note: "Implemented in web auth gateway; desktop client targets macOS (12+) and Windows (10/11 x64).",
   },
   {
     step: "02",
@@ -217,7 +217,7 @@ export default function TeamVibeCodingPage() {
           href: siteConfig.nav.signInHref,
         }}
         secondaryCta={{
-          label: "Download Desktop Beta",
+          label: "Download Desktop App",
           href: "/#download",
         }}
         quickCard={{
@@ -424,7 +424,7 @@ export default function TeamVibeCodingPage() {
         <CtaBanner
           eyebrow="Start Collaborating"
           title="Connect your team's local project folders with Codiwi."
-          description="Sign in with GitHub to authenticate your developer identity, or review the desktop beta targets and setup documentation."
+          description="Sign in with GitHub to authenticate your developer identity, or review the desktop installers and setup documentation."
           primaryCta={{
             label: "Sign In with GitHub",
             href: siteConfig.nav.signInHref,

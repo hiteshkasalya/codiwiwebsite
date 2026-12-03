@@ -27,7 +27,7 @@ Built with Next.js App Router (`app/`), featuring static/SSG HTML rendering, JSO
 - `/antigravity-collaboration` — Workflows for teams using Google Antigravity alongside mixed editors *(independent; not affiliated with Google)*
 - `/claude-code-collaboration` — Workflows for bridging Claude Code CLI edits to GUI editor teammates *(independent; not affiliated with Anthropic)*
 - `/use-cases` — College capstones, 24–48 hour hackathons, startups, frontend/backend pairs, and AI-native teams
-- `/security` — Local-first data boundaries, `.codiwiignore` secret isolation, OAuth scopes, and beta installer verification
+- `/security` — Local-first data boundaries, `.codiwiignore` secret isolation, OAuth scopes, and installer verification
 - `/about` — Product overview and founder profile (Hitesh Kasalya)
 - `/docs` — Documentation, GitHub OAuth gateway protocol, `.codiwiignore`, security boundaries, troubleshooting, and FAQ
 - `/blog` & `/blog/[slug]` — Engineering guides on collaborative vibe coding, local sync, conflict prevention, and security

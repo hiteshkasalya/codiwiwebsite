@@ -218,7 +218,7 @@ export function SubpageLayout({ breadcrumbs, children }: SubpageLayoutProps) {
               href="/#download"
               className="text-[12px] font-medium text-zinc-900 hover:underline"
             >
-              Download desktop beta →
+              Download desktop app →
             </Link>
           </div>
         </div>

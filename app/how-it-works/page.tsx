@@ -242,8 +242,8 @@ export default function HowItWorksPage() {
         <CtaBanner
           eyebrow="Get Started"
           title="Ready to connect your team's local project folders?"
-          description="Download the desktop beta for macOS or Windows, or review the complete setup and .codiwiignore documentation."
-          primaryCta={{ label: "Download Desktop Beta", href: "/#download" }}
+          description="Download Codiwi for macOS or Windows, or review the complete setup and .codiwiignore documentation."
+          primaryCta={{ label: "Download Desktop App", href: "/#download" }}
           secondaryCta={{ label: "Read Documentation", href: "/docs" }}
         />
       </div>

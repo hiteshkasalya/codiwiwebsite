@@ -250,8 +250,8 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
 
             <div className="text-center mb-6 sm:mb-10">
               <p className="text-[12px] text-zinc-500 font-normal">
-                Available for macOS (Universal) and Windows 10/11 • Free during
-                public beta •{" "}
+                Available for macOS (Universal) and Windows 10/11 • Free to
+                download •{" "}
                 <a
                   className="text-zinc-900 hover:underline underline-offset-4 font-medium transition-colors"
                   href="#how-it-works"
@@ -585,7 +585,7 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
             </div>
 
             <p className="mb-6 text-sm text-zinc-600">
-              {desktopRelease ? `Version ${desktopRelease.version} · Unsigned beta` : "Desktop downloads will be available here at launch."}
+              {desktopRelease ? `Version ${desktopRelease.version} · Unsigned desktop build` : "Desktop installers for macOS and Windows."}
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto text-left">

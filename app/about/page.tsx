@@ -96,7 +96,7 @@ export default function AboutPage() {
             "Local-first synchronization across Cursor, OpenAI Codex, Google Antigravity, Claude Code, and Visual Studio Code.",
           points: [
             { label: "Category", value: "AI coding collaboration & sync" },
-            { label: "Stage", value: "Public Beta" },
+            { label: "Platforms", value: "macOS & Windows" },
             { label: "Founder", value: "Hitesh Kasalya" },
             { label: "Contact", value: FOUNDER_EMAIL },
           ],

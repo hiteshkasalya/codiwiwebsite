@@ -48,7 +48,7 @@ const DOC_SECTIONS: DocNavItem[] = [
     id: "installing-desktop-app",
     label: "Desktop installation",
     group: "Setup & Auth",
-    keywords: "macos windows beta desktop client download",
+    keywords: "macos windows desktop client download",
   },
   {
     id: "connecting-github",
@@ -363,16 +363,15 @@ export default function DocsPage() {
               </h2>
               <p>
                 Codiwi targets macOS (macOS 12 Monterey or later, Apple Silicon
-                and Intel) and Windows 10/11 (64-bit). Public desktop installer
-                packages are currently in beta distribution setup—download buttons
-                on the{" "}
+                and Intel) and Windows 10/11 (64-bit). Desktop installer
+                packages are linked from the{" "}
                 <Link
                   href="/#download"
                   className="text-zinc-950 font-medium underline underline-offset-4"
                 >
                   Download section
-                </Link>{" "}
-                reflect the upcoming beta installer targets.
+                </Link>
+                .
               </p>
             </section>
 

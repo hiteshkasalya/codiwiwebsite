@@ -19,7 +19,7 @@ Codiwi is a real-time code collaboration and synchronization platform for develo
 - **Does Codiwi replace GitHub?** No. Codiwi synchronizes live working-tree changes between commits, while GitHub stores commits, branches, and PR approvals.
 - **How are secrets protected?** `.codiwiignore` keeps `.env*`, private keys, credentials, and dependencies like `node_modules/` excluded strictly on local hardware.
 - **How is Codiwi different from VS Code Live Share?** Live Share runs inside a host VS Code session. Codiwi connects each developer's independent local project folder across Cursor, OpenAI Codex, Google Antigravity, Claude Code, and VS Code, and keeps working offline. See `/codiwi-vs-live-share`.
-- **Is Codiwi safe?** Yes. Codiwi is a local-first tool: source files stay on authorized teammates' local disks rather than in a cloud code database, Codiwi does not train AI models on user code, GitHub OAuth uses a stateless server-side code exchange (`/api/auth/github`), and beta OS prompts (Windows SmartScreen / macOS Gatekeeper) should be verified by downloading solely from `https://codiwi.com` and checking published checksums. See `/security`.
+- **Is Codiwi safe?** Yes. Codiwi is a local-first tool: source files stay on authorized teammates' local disks rather than in a cloud code database, Codiwi does not train AI models on user code, GitHub OAuth uses a stateless server-side code exchange (`/api/auth/github`), and OS publisher prompts (Windows SmartScreen / macOS Gatekeeper) should be verified by downloading solely from `https://codiwi.com` and checking published checksums. See `/security`.
 - **Founder:** Codiwi was founded by Hitesh Kasalya (`hitesh.kasalya@codiwi.com`, `https://www.instagram.com/hiteshkasliya`). See `/about`.
 
 ## Canonical Documentation & Product Guides
@@ -36,7 +36,7 @@ Codiwi is a real-time code collaboration and synchronization platform for develo
 - [Claude Code Collaboration](/claude-code-collaboration) — Bridging terminal Claude Code edits to GUI editor teammates
 - [Team Use Cases](/use-cases) — College, hackathon, startup, frontend/backend, and AI-native teams
 - [Documentation](/docs) — Setup steps, GitHub OAuth gateway reference, security model, troubleshooting, and FAQ
-- [Security & Safety](/security) — Local-first data boundaries, `.codiwiignore`, OAuth scopes, and beta installer verification
+- [Security & Safety](/security) — Local-first data boundaries, `.codiwiignore`, OAuth scopes, and installer verification
 - [About Codiwi](/about) — Product overview and founder Hitesh Kasalya
 - [Engineering Blog](/blog) — 11 technical guides on vibe coding in teams, local sync, conflict prevention, and security
 - [Complete LLM Context](/llms-full.txt) — Extended plain-text specification and FAQs

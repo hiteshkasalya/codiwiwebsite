@@ -46,7 +46,7 @@ export const HOME_FAQS: FaqEntry[] = [
   {
     question: "Is Codiwi safe to install and use with private codebases?",
     answer:
-      "Yes. Codiwi is built around a local-first architecture where your source files stay on authorized team machines instead of a cloud repository database, does not train AI models on your code, isolates .env* secrets and keys locally via .codiwiignore, and handles GitHub authentication through a stateless server-side OAuth gateway. See our Security & Safety page (/security) for installer verification and Windows/macOS beta warning guidance.",
+      "Yes. Codiwi is built around a local-first architecture where your source files stay on authorized team machines instead of a cloud repository database, does not train AI models on your code, isolates .env* secrets and keys locally via .codiwiignore, and handles GitHub authentication through a stateless server-side OAuth gateway. See our Security & Safety page (/security) for installer verification and Windows/macOS warning guidance.",
   },
   {
     question: "Who builds Codiwi?",

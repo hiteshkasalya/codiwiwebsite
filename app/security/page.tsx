@@ -22,10 +22,10 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Is Codiwi Safe? Security, Privacy & Installer Verification",
   ogTitle: "Is Codiwi Safe? Security, Privacy & Trust | Codiwi",
   description:
-    "Learn how Codiwi protects your source code, local secrets, and GitHub account. Understand local-first sync, .codiwiignore isolation, and Windows/macOS beta installer checks.",
+    "Learn how Codiwi protects your source code, local secrets, and GitHub account. Understand local-first sync, .codiwiignore isolation, and Windows/macOS desktop installer checks.",
   path: "/security",
   ogDescription:
-    "Transparent breakdown of Codiwi's local-first sync architecture, stateless GitHub OAuth gateway, .codiwiignore secret isolation, and Windows/macOS beta warning guidance.",
+    "Transparent breakdown of Codiwi's local-first sync architecture, stateless GitHub OAuth gateway, .codiwiignore secret isolation, and Windows/macOS installer warning guidance.",
   keywords: [
     "is Codiwi safe",
     "Codiwi security",
@@ -56,7 +56,7 @@ const SECURITY_FAQS: FaqEntry[] = [
   },
   {
     question:
-      "Why might Windows SmartScreen or macOS Gatekeeper show a warning on a beta installer?",
+      "Why might Windows SmartScreen or macOS Gatekeeper show a warning on a new desktop installer?",
     answer:
       "New or early-stage developer desktop software often triggers Windows Defender SmartScreen ('Windows protected your PC') or macOS Gatekeeper prompts until download reputation builds up or platform signing and notarization propagate across every release binary. Always verify that you downloaded the installer directly from https://codiwi.com and check the official release checksum before proceeding.",
   },
@@ -99,7 +99,7 @@ export default function SecurityPage() {
           buildArticleSchema({
             title: "Is Codiwi Safe? Security, Privacy & Installer Verification",
             description:
-              "Technical security and privacy overview for Codiwi: local-first synchronization, .codiwiignore secret isolation, stateless GitHub OAuth gateway, and beta installer verification.",
+              "Technical security and privacy overview for Codiwi: local-first synchronization, .codiwiignore secret isolation, stateless GitHub OAuth gateway, and installer verification.",
             path: "/security",
             datePublished: "2026-12-01",
             articleSection: "Security & Trust",
@@ -118,7 +118,7 @@ export default function SecurityPage() {
         eyebrow="Security, Privacy & Trust"
         title="Is Codiwi Safe?"
         titleMuted="Local-first by architecture."
-        description="Codiwi is built so your source code and secrets stay on authorized team hardware. Review exactly what data Codiwi accesses, how .codiwiignore isolates credentials, and why Windows or macOS may show a beta publisher prompt."
+        description="Codiwi is built so your source code and secrets stay on authorized team hardware. Review exactly what data Codiwi accesses, how .codiwiignore isolates credentials, and why Windows or macOS may show a publisher verification prompt."
         primaryCta={{
           label: "Read Security Docs",
           href: "/docs#security",
@@ -190,7 +190,7 @@ export default function SecurityPage() {
         <section className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8 space-y-6">
           <SectionHeading
             eyebrow="Installer Warnings Explained"
-            title="Why Windows or macOS may warn on beta developer software."
+            title="Why Windows or macOS may warn on newly released developer software."
             description="If Windows SmartScreen or macOS Gatekeeper displays a warning, it does not automatically mean an application is malicious—here is why it happens and how to verify official Codiwi files."
           />
 
@@ -202,8 +202,8 @@ export default function SecurityPage() {
               <p>
                 Microsoft SmartScreen flags newly released executables that have
                 not yet accumulated broad Windows download reputation or use a
-                standard rather than an EV certificate. This is common for early
-                and beta developer tools.
+                standard rather than an EV certificate. This is common for new
+                developer tools.
               </p>
               <p className="text-xs text-zinc-500">
                 Before running any Windows installer, confirm the download URL
@@ -219,7 +219,7 @@ export default function SecurityPage() {
               </h3>
               <p>
                 Apple Gatekeeper checks Developer ID signing and notarization
-                tickets on `.dmg` downloads. Pre-release or newly built beta
+                tickets on `.dmg` downloads. Unsigned or newly built desktop
                 artifacts can prompt a verification dialog before full
                 distribution notarization is complete for a given build.
               </p>
