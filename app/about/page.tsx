@@ -18,31 +18,26 @@ import {
   FaqEntry,
 } from "@/lib/schema";
 
-const FOUNDER_INSTAGRAM_URL = "https://www.instagram.com/hiteshkasalya";
+const FOUNDER_INSTAGRAM_URL = "https://www.instagram.com/hiteshkasliya";
 const FOUNDER_EMAIL = "hitesh.kasalya@codiwi.com";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Codiwi — Founder & Product Overview",
-  ogTitle: "About Codiwi — Founded by Hitesh Kasalya",
+  title: "About Codiwi — Real-Time AI Code Collaboration",
+  ogTitle: "About Codiwi — Real-Time AI Code Collaboration",
   description:
-    "Learn about Codiwi, the real-time code collaboration and local synchronization platform for AI coding teams, founded by Hitesh Kasalya.",
+    "About Codiwi: a real-time code collaboration and local project synchronization platform for teams working across Cursor, Codex, Antigravity, Claude Code, and VS Code.",
   path: "/about",
   ogDescription:
-    "About Codiwi and founder Hitesh Kasalya: building local-first real-time code synchronization across Cursor, Codex, Antigravity, Claude Code, and VS Code.",
+    "About Codiwi: keep compatible saved code changes synchronized across authorized local folders without manual git push/pull interruptions.",
   keywords: [
     "About Codiwi",
-    "Hitesh Kasalya",
-    "Codiwi founder",
+    "Codiwi",
     "AI coding collaboration",
+    "real-time code synchronization",
   ],
 });
 
 const ABOUT_FAQS: FaqEntry[] = [
-  {
-    question: "Who founded Codiwi?",
-    answer:
-      "Codiwi was founded by Hitesh Kasalya to help developers working across different AI coding environments keep their local projects synchronized without manual git push and pull interruptions.",
-  },
   {
     question: "What is Codiwi?",
     answer:
@@ -52,6 +47,11 @@ const ABOUT_FAQS: FaqEntry[] = [
     question: "Does Codiwi replace GitHub?",
     answer:
       "No. Codiwi synchronizes compatible local project changes between Git commits so teams do not have to push throwaway WIP commits, while GitHub remains your source control ledger for commits, branches, and pull requests.",
+  },
+  {
+    question: "Who founded Codiwi?",
+    answer:
+      "Codiwi was founded by Hitesh Kasalya (hitesh.kasalya@codiwi.com).",
   },
 ];
 
@@ -69,7 +69,7 @@ export default function AboutPage() {
           buildAboutPageSchema({
             name: "About Codiwi",
             description:
-              "Company and product overview for Codiwi, founded by Hitesh Kasalya to synchronize local codebases across different AI coding environments.",
+              "About Codiwi: a real-time code collaboration and local synchronization platform for developers across different AI coding environments.",
             path: "/about",
           }),
           buildFaqSchema(ABOUT_FAQS),
@@ -79,8 +79,8 @@ export default function AboutPage() {
       <SubpageHero
         eyebrow="About Codiwi"
         title="About Codiwi"
-        titleMuted="Collaboration built for mixed AI teams."
-        description="Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments. We help engineering teams keep compatible local changes aligned between commits without locking anyone into one editor."
+        titleMuted="One project. Every AI. Your entire team."
+        description="Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments. It connects authorized local project folders so compatible saved changes stay aligned between Git commits without forcing everyone onto one editor."
         primaryCta={{
           label: "Explore Team Vibe Coding",
           href: "/team-vibe-coding",
@@ -91,92 +91,25 @@ export default function AboutPage() {
         }}
         quickCard={{
           badge: "Overview",
-          title: "Built for multi-tool developer teams",
+          title: "Platform at a glance",
           summary:
-            "Connecting authorized local project folders across Cursor, OpenAI Codex, Google Antigravity, Claude Code, and Visual Studio Code.",
+            "Local-first synchronization across Cursor, OpenAI Codex, Google Antigravity, Claude Code, and Visual Studio Code.",
           points: [
+            { label: "Category", value: "AI coding collaboration & sync" },
+            { label: "Stage", value: "Public Beta" },
             { label: "Founder", value: "Hitesh Kasalya" },
             { label: "Contact", value: FOUNDER_EMAIL },
-            { label: "Stage", value: "Public Beta" },
-            { label: "Git & GitHub", value: "Clean PRs stay intact" },
           ],
         }}
       />
 
-      <article className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-14 pb-16 space-y-16">
-        {/* Founder Section */}
+      <article className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-14 pb-16 space-y-14">
+        {/* Website & Product Overview */}
         <section>
           <SectionHeading
-            eyebrow="Founder"
-            title="Hitesh Kasalya"
-            description="Builder of Codiwi."
-          />
-
-          <div className="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[0_10px_30px_-20px_rgba(9,9,11,0.12)]">
-            <div className="max-w-2xl space-y-2.5">
-              <p className="text-[15px] text-zinc-700 leading-relaxed">
-                I built Codiwi after running into a simple problem while building
-                software with teammates: everyone writes code faster in their
-                own AI coding tool—whether that&apos;s Cursor, Codex,
-                Antigravity, or VS Code—but keeping local folders synced between
-                commits still meant constant git push/pull handoffs or pasting
-                snippets in chat.
-              </p>
-              <p className="text-[14px] text-zinc-500 leading-relaxed">
-                Codiwi keeps compatible saved edits aligned across authorized
-                local project folders while keeping GitHub clean for real
-                commits and pull requests.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <a
-                href={`mailto:${FOUNDER_EMAIL}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-200 bg-white text-zinc-900 text-[13.5px] font-medium hover:bg-zinc-50 transition-colors"
-              >
-                <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{FOUNDER_EMAIL}</span>
-              </a>
-              <a
-                href={FOUNDER_INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-950 text-white text-[13.5px] font-medium hover:bg-black transition-all shadow-sm active:scale-95"
-              >
-                <svg
-                  className="w-4 h-4 shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </svg>
-                <span>Instagram · @hiteshkasalya</span>
-              </a>
-              <a
-                href={siteConfig.brand.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-200 bg-white text-zinc-900 text-[13.5px] font-medium hover:bg-zinc-50 transition-colors"
-              >
-                <span>GitHub Repo</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Product Principles */}
-        <section>
-          <SectionHeading
-            eyebrow="Why We Built Codiwi"
-            title="Individual AI speed outpaced team coordination."
-            description="Modern AI coding tools speed up solo development; Codiwi keeps the team working on the same project together."
+            eyebrow="What Codiwi Does"
+            title="Built for teams using different AI coding tools."
+            description="Keep working in the environment you prefer while compatible saved changes stay synced across your team's local folders."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -184,17 +117,17 @@ export default function AboutPage() {
               {
                 label: "01 · Tool Freedom",
                 title: "Any AI coding environment",
-                body: "Developers shouldn't have to abandon Cursor, OpenAI Codex, Google Antigravity, Claude Code, or VS Code just to collaborate on the same codebase.",
+                body: "Teammates can use Cursor, OpenAI Codex, Google Antigravity, Claude Code, or VS Code side by side on the same shared codebase.",
               },
               {
                 label: "02 · Between Commits",
                 title: "Zero WIP commit noise",
-                body: "Codiwi keeps compatible saved edits synchronized across authorized local project folders while leaving GitHub clean for reviewed pull requests.",
+                body: "Compatible saved edits sync across authorized local project folders automatically, leaving GitHub clean for reviewed pull requests.",
               },
               {
                 label: "03 · Local-First Safety",
                 title: "Secrets stay on disk",
-                body: "Sensitive configuration files matching .codiwiignore—such as .env*, *.pem, and credentials.json—stay strictly on each developer's machine.",
+                body: "Files matching .codiwiignore—such as .env*, *.pem, and credentials.json—never leave each developer's machine.",
               },
             ].map((item) => (
               <div
@@ -215,34 +148,76 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8">
-          <div className="flex flex-wrap gap-4 text-sm font-medium">
-            <Link
-              href="/codiwi-vs-github"
-              className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
+        {/* Minimal Founder & Contact Strip */}
+        <section className="rounded-2xl border border-zinc-200 bg-white px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-0.5">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 block">
+              Founder
+            </span>
+            <p className="text-[15px] font-semibold text-zinc-950">
+              Hitesh Kasalya
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={FOUNDER_INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-950 text-white text-[13px] font-medium hover:bg-black transition-all active:scale-95"
             >
-              Codiwi vs GitHub →
-            </Link>
-            <Link
-              href="/codiwi-vs-live-share"
-              className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
+              <svg
+                className="w-4 h-4 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+              <span>@hiteshkasliya</span>
+            </a>
+            <a
+              href={`mailto:${FOUNDER_EMAIL}`}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200 bg-white text-zinc-900 text-[13px] font-medium hover:bg-zinc-50 transition-colors"
             >
-              Codiwi vs Live Share →
-            </Link>
-            <Link
-              href="/security"
-              className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
-            >
-              Security &amp; Safety →
-            </Link>
-            <Link
-              href="/docs"
-              className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
-            >
-              Read Documentation →
-            </Link>
+              <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{FOUNDER_EMAIL}</span>
+            </a>
           </div>
         </section>
+
+        <div className="flex flex-wrap gap-4 text-sm font-medium">
+          <Link
+            href="/codiwi-vs-github"
+            className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
+          >
+            Codiwi vs GitHub →
+          </Link>
+          <Link
+            href="/codiwi-vs-live-share"
+            className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
+          >
+            Codiwi vs Live Share →
+          </Link>
+          <Link
+            href="/security"
+            className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
+          >
+            Security &amp; Safety →
+          </Link>
+          <Link
+            href="/docs"
+            className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
+          >
+            Read Documentation →
+          </Link>
+        </div>
 
         <section>
           <SectionHeading

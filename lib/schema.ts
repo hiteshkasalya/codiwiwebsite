@@ -26,7 +26,7 @@ export function buildOrganizationSchema() {
       "@type": "Person",
       name: "Hitesh Kasalya",
       email: "hitesh.kasalya@codiwi.com",
-      sameAs: ["https://www.instagram.com/hiteshkasalya"],
+      sameAs: ["https://www.instagram.com/hiteshkasliya"],
     },
     description:
       "Codiwi is an independent developer tools company building the real-time code collaboration and local project synchronization platform for software teams working across different AI coding environments (Cursor, OpenAI Codex, Google Antigravity, Claude Code, and VS Code).",
