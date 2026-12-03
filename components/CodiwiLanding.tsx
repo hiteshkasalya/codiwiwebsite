@@ -12,29 +12,16 @@ import { CodiwiMark } from "@/components/CodiwiMark";
 import { FaqAccordion } from "@/components/SubpageUI";
 import { trackCodiwiEvent } from "@/lib/analytics";
 import { HOME_FAQS } from "@/lib/home-faqs";
+import type { getDesktopRelease } from "@/lib/desktop-release";
 
-export function CodiwiLanding() {
-  const [brewCopied, setBrewCopied] = useState(false);
-  const [downloadNote, setDownloadNote] = useState<string | null>(null);
+export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<typeof getDesktopRelease> }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleCopyBrew = () => {
-    navigator.clipboard?.writeText("brew install codiwi/tap/codiwi");
-    trackCodiwiEvent("download_click", {
-      platform: "homebrew_cli",
-      location: "download_section",
-    });
-    setBrewCopied(true);
-    setTimeout(() => setBrewCopied(false), 2000);
-  };
-
-  const handleDownloadNotice = (label: string, platform: string) => {
+  const trackDownload = (platform: string) => {
     trackCodiwiEvent("download_click", {
       platform,
       location: "download_section",
     });
-    setDownloadNote(label);
-    setTimeout(() => setDownloadNote(null), 3000);
   };
 
   return (
@@ -590,11 +577,9 @@ export function CodiwiLanding() {
               </p>
             </div>
 
-            {downloadNote && (
-              <div className="max-w-md mx-auto mb-6 px-4 py-2.5 rounded-xl bg-zinc-950 text-white text-[13px] font-medium animate-soft-in">
-                ✓ {downloadNote}
-              </div>
-            )}
+            <p className="mb-6 text-sm text-zinc-600">
+              {desktopRelease ? `Version ${desktopRelease.version} · Unsigned beta` : "Desktop downloads will be available here at launch."}
+            </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto text-left">
               {/* macOS Card */}
@@ -607,7 +592,7 @@ export function CodiwiLanding() {
                       </svg>
                     </div>
                     <span className="text-[11.5px] font-medium text-zinc-500">
-                      macOS 12+ · Universal
+                      macOS 12+
                     </span>
                   </div>
                   <h3 className="text-xl font-semibold text-zinc-950 tracking-[-0.015em] mb-1.5">
@@ -618,40 +603,26 @@ export function CodiwiLanding() {
                     background filesystem sync.
                   </p>
                 </div>
-                <div>
-                  <div className="grid grid-cols-2 gap-2.5 mb-4">
-                    <button
-                      type="button"
+                {desktopRelease && (
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <a
+                      href={desktopRelease.downloads.macos_apple_silicon}
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-zinc-950 text-white font-medium text-[13px] hover:bg-zinc-800 transition-all active:scale-95 cursor-pointer"
-                      onClick={() =>
-                        handleDownloadNotice(
-                          "Preparing Codiwi for Apple Silicon (v0.9.4)...",
-                          "macos_apple_silicon"
-                        )
-                      }
+                      onClick={() => trackDownload("macos_apple_silicon")}
                     >
                       <span>Apple Silicon</span>
                       <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
+                    </a>
+                    <a
+                      href={desktopRelease.downloads.macos_intel}
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-900 font-medium text-[13px] transition-all active:scale-95 cursor-pointer"
-                      onClick={() =>
-                        handleDownloadNotice(
-                          "Preparing Codiwi for Intel (.dmg)...",
-                          "macos_intel"
-                        )
-                      }
+                      onClick={() => trackDownload("macos_intel")}
                     >
                       <span>Intel (.dmg)</span>
                       <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
+                    </a>
                   </div>
-                  <div className="pt-3 border-t border-zinc-100 flex items-center justify-between text-zinc-400 text-[11px]">
-                    <span>Apple Notarized</span>
-                    <span className="text-zinc-900 font-medium">✓ Verified</span>
-                  </div>
-                </div>
+                )}
               </div>
 
               {/* Windows Card */}
@@ -675,44 +646,17 @@ export function CodiwiLanding() {
                     and WSL compatibility.
                   </p>
                 </div>
-                <div>
-                  <button
-                    type="button"
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-[13px] font-medium transition-all mb-4 active:scale-95 cursor-pointer"
-                    onClick={() =>
-                      handleDownloadNotice(
-                        "Preparing Codiwi for Windows (v0.9.4 .exe)...",
-                        "windows_x64"
-                      )
-                    }
+                {desktopRelease && (
+                  <a
+                    href={desktopRelease.downloads.windows_x64}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-[13px] font-medium transition-all active:scale-95 cursor-pointer"
+                    onClick={() => trackDownload("windows_x64")}
                   >
                     <Download className="w-4 h-4" aria-hidden="true" />
                     <span>Download .exe (64-bit)</span>
-                  </button>
-                  <div className="pt-3 border-t border-zinc-100 flex items-center justify-between text-zinc-400 text-[11px]">
-                    <span className="font-mono">SHA-256: 8f9b...4a21</span>
-                    <span className="text-zinc-900 font-medium">
-                      ✓ Signed binary
-                    </span>
-                  </div>
-                </div>
+                  </a>
+                )}
               </div>
-            </div>
-
-            {/* CLI Homebrew */}
-            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-2.5 text-center text-[13px] text-zinc-500">
-              <span>Prefer the command line? Install via Homebrew:</span>
-              <button
-                type="button"
-                className="text-zinc-950 bg-zinc-100 hover:bg-zinc-200 px-3 py-1.5 rounded-lg border border-zinc-200 font-mono text-[12px] transition-colors active:scale-95 cursor-pointer max-w-full truncate"
-                onClick={handleCopyBrew}
-              >
-                <span id="brewText">
-                  {brewCopied
-                    ? "Copied ✓"
-                    : "brew install codiwi/tap/codiwi"}
-                </span>
-              </button>
             </div>
           </div>
         </section>

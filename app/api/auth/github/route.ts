@@ -31,6 +31,9 @@ export async function GET(request: NextRequest) {
   githubAuthUrl.searchParams.set("redirect_uri", redirectUri);
   githubAuthUrl.searchParams.set("scope", siteConfig.authGateway.scopes);
   githubAuthUrl.searchParams.set("state", state);
+  if (request.nextUrl.searchParams.get("source") === "desktop") {
+    githubAuthUrl.searchParams.set("prompt", "select_account");
+  }
 
   const response = NextResponse.redirect(githubAuthUrl.toString(), { status: 302 });
   response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");

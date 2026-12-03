@@ -2,13 +2,14 @@ export type CodiwiEventParams = Record<string, string | number | boolean>;
 
 declare global {
   interface Window {
-    dataLayer?: Array<Record<string, unknown>>;
+    dataLayer?: Array<unknown>;
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
 /**
- * Push a structured analytics event to Google Tag Manager's dataLayer.
- * Works across all current and future App Router pages automatically.
+ * Send a GA4 / Google Tag event (`gtag('event', ...)`) across all pages.
+ * Automatically forwards to connected GA4 streams and GTM dataLayer.
  */
 export function trackCodiwiEvent(
   event: string,
@@ -16,8 +17,9 @@ export function trackCodiwiEvent(
 ): void {
   if (typeof window === "undefined") return;
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event,
-    ...params,
-  });
+  if (typeof window.gtag === "function") {
+    window.gtag("event", event, params);
+    return;
+  }
+  window.dataLayer.push(["event", event, params]);
 }

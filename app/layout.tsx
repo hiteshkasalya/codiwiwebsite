@@ -113,7 +113,7 @@ export default function RootLayout({
               strategy="beforeInteractive"
             />
             <Script id="google-tag-init" strategy="beforeInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`}
+              {`window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag('js',new Date());`}
             </Script>
           </>
         )}

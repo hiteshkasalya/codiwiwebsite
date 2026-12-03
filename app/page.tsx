@@ -3,6 +3,7 @@ import { CodiwiLanding } from "@/components/CodiwiLanding";
 import { JsonLd } from "@/components/JsonLd";
 import { HOME_FAQS } from "@/lib/home-faqs";
 import { buildPageMetadata } from "@/lib/metadata";
+import { getDesktopRelease } from "@/lib/desktop-release";
 import {
   buildFaqSchema,
   buildOrganizationSchema,
@@ -37,7 +38,7 @@ export default function HomePage() {
           buildFaqSchema(HOME_FAQS),
         ]}
       />
-      <CodiwiLanding />
+      <CodiwiLanding desktopRelease={getDesktopRelease()} />
     </>
   );
 }
