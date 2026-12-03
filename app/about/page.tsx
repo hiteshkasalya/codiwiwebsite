@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Mail } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { SubpageLayout } from "@/components/SubpageLayout";
 import {
@@ -18,6 +19,7 @@ import {
 } from "@/lib/schema";
 
 const FOUNDER_INSTAGRAM_URL = "https://www.instagram.com/hiteshkasalya";
+const FOUNDER_EMAIL = "hitesh.kasalya@codiwi.com";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About Codiwi — Founder & Product Overview",
@@ -94,8 +96,8 @@ export default function AboutPage() {
             "Connecting authorized local project folders across Cursor, OpenAI Codex, Google Antigravity, Claude Code, and Visual Studio Code.",
           points: [
             { label: "Founder", value: "Hitesh Kasalya" },
+            { label: "Contact", value: FOUNDER_EMAIL },
             { label: "Stage", value: "Public Beta" },
-            { label: "Architecture", value: "Local-first folder sync" },
             { label: "Git & GitHub", value: "Clean PRs stay intact" },
           ],
         }}
@@ -128,6 +130,13 @@ export default function AboutPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href={`mailto:${FOUNDER_EMAIL}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-200 bg-white text-zinc-900 text-[13.5px] font-medium hover:bg-zinc-50 transition-colors"
+              >
+                <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{FOUNDER_EMAIL}</span>
+              </a>
               <a
                 href={FOUNDER_INSTAGRAM_URL}
                 target="_blank"

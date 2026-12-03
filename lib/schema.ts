@@ -25,6 +25,7 @@ export function buildOrganizationSchema() {
     founder: {
       "@type": "Person",
       name: "Hitesh Kasalya",
+      email: "hitesh.kasalya@codiwi.com",
       sameAs: ["https://www.instagram.com/hiteshkasalya"],
     },
     description:
