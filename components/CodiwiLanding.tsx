@@ -9,19 +9,30 @@ import { HowItWorksSection } from "@/components/HowItWorksSection";
 import { FeaturesSection } from "@/components/FeaturesSection";
 import { CompatibilitySection } from "@/components/CompatibilitySection";
 import { CodiwiMark } from "@/components/CodiwiMark";
+import { DownloadGuideModal } from "@/components/DownloadGuideModal";
 import { FaqAccordion } from "@/components/SubpageUI";
 import { trackCodiwiEvent } from "@/lib/analytics";
 import { HOME_FAQS } from "@/lib/home-faqs";
-import type { getDesktopRelease } from "@/lib/desktop-release";
+import type {
+  DesktopDownloadTarget,
+  getDesktopRelease,
+} from "@/lib/desktop-release";
 
 export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<typeof getDesktopRelease> }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeDownloadTarget, setActiveDownloadTarget] =
+    useState<DesktopDownloadTarget | null>(null);
 
   const trackDownload = (platform: string) => {
     trackCodiwiEvent("download_click", {
       platform,
       location: "download_section",
     });
+  };
+
+  const handleInstallerDownload = (target: DesktopDownloadTarget) => {
+    trackDownload(target);
+    setActiveDownloadTarget(target);
   };
 
   return (
@@ -616,7 +627,9 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                       href={desktopRelease.downloads.macos_apple_silicon}
                       download="Codiwi-mac-arm64.dmg"
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-zinc-950 text-white font-medium text-[13px] hover:bg-zinc-800 transition-all active:scale-95 cursor-pointer"
-                      onClick={() => trackDownload("macos_apple_silicon")}
+                      onClick={() =>
+                        handleInstallerDownload("macos_apple_silicon")
+                      }
                     >
                       <span>Apple Silicon</span>
                       <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -625,7 +638,7 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                       href={desktopRelease.downloads.macos_intel}
                       download="Codiwi-mac-x64.dmg"
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-900 font-medium text-[13px] transition-all active:scale-95 cursor-pointer"
-                      onClick={() => trackDownload("macos_intel")}
+                      onClick={() => handleInstallerDownload("macos_intel")}
                     >
                       <span>Intel (.dmg)</span>
                       <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -660,7 +673,7 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                     href={desktopRelease.downloads.windows_x64}
                     download="Codiwi-Setup.exe"
                     className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-[13px] font-medium transition-all active:scale-95 cursor-pointer"
-                    onClick={() => trackDownload("windows_x64")}
+                    onClick={() => handleInstallerDownload("windows_x64")}
                   >
                     <Download className="w-4 h-4" aria-hidden="true" />
                     <span>Download .exe (64-bit)</span>
@@ -668,6 +681,17 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                 )}
               </div>
             </div>
+
+            <p className="mt-5 text-[12.5px] text-zinc-500">
+              New release notice: Windows SmartScreen or macOS Gatekeeper may ask
+              for one-time approval on install.{" "}
+              <Link
+                href="/security"
+                className="text-zinc-900 font-medium underline underline-offset-4 hover:text-zinc-700"
+              >
+                Install guide &amp; SHA-256 checksums →
+              </Link>
+            </p>
           </div>
         </section>
 
@@ -937,6 +961,19 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
           </div>
         </div>
       </footer>
+
+      {desktopRelease && (
+        <DownloadGuideModal
+          target={activeDownloadTarget}
+          version={desktopRelease.version}
+          downloadHref={
+            activeDownloadTarget
+              ? desktopRelease.downloads[activeDownloadTarget]
+              : null
+          }
+          onClose={() => setActiveDownloadTarget(null)}
+        />
+      )}
     </>
   );
 }

@@ -10,6 +10,10 @@ import {
   SubpageHero,
 } from "@/components/SubpageUI";
 import { siteConfig } from "@/config/site";
+import {
+  DEFAULT_DESKTOP_RELEASE_VERSION,
+  DESKTOP_INSTALLER_SPECS,
+} from "@/lib/desktop-release";
 import { buildPageMetadata } from "@/lib/metadata";
 import {
   buildArticleSchema,
@@ -201,15 +205,26 @@ export default function SecurityPage() {
               </h3>
               <p>
                 Microsoft SmartScreen flags newly released executables that have
-                not yet accumulated broad Windows download reputation or use a
-                standard rather than an EV certificate. This is common for new
-                developer tools.
+                not yet accumulated broad Windows download reputation or signed
+                certificates. This is expected for early-stage desktop releases.
               </p>
-              <p className="text-xs text-zinc-500">
+              <ol className="list-decimal pl-5 space-y-1 text-[13px] text-zinc-600 pt-1">
+                <li>
+                  If Chrome or Edge warns in the download bar, choose{" "}
+                  <strong className="text-zinc-900">Keep</strong> →{" "}
+                  <strong className="text-zinc-900">Keep anyway</strong>.
+                </li>
+                <li>
+                  When opening <code className="font-mono text-zinc-900">Codiwi-Setup.exe</code>,
+                  click <strong className="text-zinc-900">More info</strong> →{" "}
+                  <strong className="text-zinc-900">Run anyway</strong>.
+                </li>
+              </ol>
+              <p className="text-xs text-zinc-500 pt-1">
                 Before running any Windows installer, confirm the download URL
                 originated strictly from{" "}
                 <strong className="text-zinc-900">https://codiwi.com</strong>{" "}
-                and verify the published SHA-256 checksum.
+                and verify its SHA-256 checksum below.
               </p>
             </div>
 
@@ -219,24 +234,60 @@ export default function SecurityPage() {
               </h3>
               <p>
                 Apple Gatekeeper checks Developer ID signing and notarization
-                tickets on `.dmg` downloads. Unsigned or newly built desktop
-                artifacts can prompt a verification dialog before full
-                distribution notarization is complete for a given build.
+                tickets on <code className="font-mono text-zinc-900">.dmg</code>{" "}
+                downloads. Current unsigned releases prompt a one-time approval
+                dialog on first launch.
               </p>
-              <p className="text-xs text-zinc-500">
-                Only open macOS builds obtained directly from{" "}
-                <strong className="text-zinc-900">https://codiwi.com</strong>{" "}
-                or official links listed in the{" "}
-                <a
-                  href={siteConfig.brand.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-zinc-900 underline underline-offset-4"
+              <ol className="list-decimal pl-5 space-y-1 text-[13px] text-zinc-600 pt-1">
+                <li>
+                  Drag <code className="font-mono text-zinc-900">Codiwi.app</code>{" "}
+                  to <strong className="text-zinc-900">Applications</strong> and
+                  try opening it once, then click{" "}
+                  <strong className="text-zinc-900">Done</strong>.
+                </li>
+                <li>
+                  Open <strong className="text-zinc-900">System Settings → Privacy &amp; Security</strong>,
+                  scroll to Security, and click{" "}
+                  <strong className="text-zinc-900">Open Anyway</strong> (or run{" "}
+                  <code className="font-mono text-zinc-900">
+                    xattr -cr /Applications/Codiwi.app
+                  </code>
+                  ).
+                </li>
+              </ol>
+              <p className="text-xs text-zinc-500 pt-1">
+                Only open macOS builds downloaded directly from{" "}
+                <strong className="text-zinc-900">https://codiwi.com</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-zinc-200 bg-white p-5 sm:p-6 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-[14.5px] font-semibold text-zinc-950">
+                Official v{DEFAULT_DESKTOP_RELEASE_VERSION} SHA-256 Checksums
+              </h3>
+              <span className="text-xs font-mono text-zinc-500">
+                https://codiwi.com/downloads/*
+              </span>
+            </div>
+            <div className="divide-y divide-zinc-200/80 border border-zinc-200/80 rounded-lg overflow-hidden">
+              {Object.values(DESKTOP_INSTALLER_SPECS).map((spec) => (
+                <div
+                  key={spec.target}
+                  className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 bg-zinc-50/40"
                 >
-                  official GitHub repository
-                </a>
-                .
-              </p>
+                  <div className="text-xs font-medium text-zinc-900">
+                    <span className="font-mono">{spec.filename}</span>{" "}
+                    <span className="text-zinc-500 font-normal">
+                      ({spec.sizeLabel})
+                    </span>
+                  </div>
+                  <code className="font-mono text-[11.5px] text-zinc-600 break-all">
+                    {spec.sha256}
+                  </code>
+                </div>
+              ))}
             </div>
           </div>
 
