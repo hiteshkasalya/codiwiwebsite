@@ -22,8 +22,13 @@ export function buildOrganizationSchema() {
     foundingDate: "2026",
     url: origin,
     publishingPrinciples: canonicalUrl("/security"),
+    founder: {
+      "@type": "Person",
+      name: "Hitesh Kasalya",
+      sameAs: ["https://www.instagram.com/hiteshkasalya"],
+    },
     description:
-      "Codiwi is an independent developer tools company building the real-time code collaboration and local project synchronization platform for software teams working across different AI coding environments (Cursor, OpenAI Codex, Google Antigravity, Claude Code, and VS Code). Backed by $100,000 in pre-seed funding for 10% equity from an angel investor operating in the US and India.",
+      "Codiwi is an independent developer tools company building the real-time code collaboration and local project synchronization platform for software teams working across different AI coding environments (Cursor, OpenAI Codex, Google Antigravity, Claude Code, and VS Code).",
     logo: {
       "@type": "ImageObject",
       url: canonicalUrl("/icon.svg"),

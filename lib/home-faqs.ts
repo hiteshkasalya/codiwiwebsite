@@ -49,8 +49,8 @@ export const HOME_FAQS: FaqEntry[] = [
       "Yes. Codiwi is built around a local-first architecture where your source files stay on authorized team machines instead of a cloud repository database, does not train AI models on your code, isolates .env* secrets and keys locally via .codiwiignore, and handles GitHub authentication through a stateless server-side OAuth gateway. See our Security & Safety page (/security) for installer verification and Windows/macOS beta warning guidance.",
   },
   {
-    question: "Who builds Codiwi and has Codiwi raised funding?",
+    question: "Who builds Codiwi?",
     answer:
-      "Codiwi is an independent developer tools startup building real-time local code synchronization across AI coding environments. Codiwi raised $100,000 in pre-seed funding for 10% equity (an implied $1,000,000 post-money valuation) from an angel investor active in both the United States and India. Learn more on the About page (/about).",
+      "Codiwi was founded by Hitesh Kasalya as an independent local-first collaboration platform for developers working across different AI coding environments—including Cursor, OpenAI Codex, Google Antigravity, Claude Code, and Visual Studio Code. See the About page (/about) for details.",
   },
 ];

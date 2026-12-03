@@ -16,6 +16,7 @@ const SUBPAGE_TABS = [
   { label: "Use Cases", href: "/use-cases" },
   { label: "Docs", href: "/docs" },
   { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
 ];
 
 /** Active-aware top bar and responsive mobile drawer shared across all documentation & hub routes. */

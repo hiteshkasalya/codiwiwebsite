@@ -86,6 +86,12 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
             >
               Blog
             </Link>
+            <Link
+              className="text-[13px] font-medium text-text-secondary hover:text-text-primary transition-colors"
+              href="/about"
+            >
+              About
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2.5 shrink-0">
@@ -142,6 +148,7 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                 { label: "Use Cases", href: "/use-cases" },
                 { label: "Documentation", href: "/docs" },
                 { label: "Blog", href: "/blog" },
+                { label: "About", href: "/about" },
                 { label: "FAQ", href: "#faq" },
               ].map((item) => (
                 <Link

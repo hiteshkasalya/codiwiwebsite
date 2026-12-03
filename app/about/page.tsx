@@ -17,38 +17,34 @@ import {
   FaqEntry,
 } from "@/lib/schema";
 
+const FOUNDER_INSTAGRAM_URL = "https://www.instagram.com/hiteshkasalya";
+
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Codiwi — Mission, Team Sync & Pre-Seed Funding",
-  ogTitle: "About Codiwi — Company Overview & Pre-Seed Milestone",
+  title: "About Codiwi — Founder & Product Overview",
+  ogTitle: "About Codiwi — Founded by Hitesh Kasalya",
   description:
-    "Learn about Codiwi, the real-time code collaboration and local synchronization platform for AI coding teams, backed by $100,000 in pre-seed angel funding across the US and India.",
+    "Learn about Codiwi, the real-time code collaboration and local synchronization platform for AI coding teams, founded by Hitesh Kasalya.",
   path: "/about",
   ogDescription:
-    "Company mission, product architecture, and pre-seed funding overview ($100,000 for 10% equity from a US- and India-active angel investor).",
+    "About Codiwi and founder Hitesh Kasalya: building local-first real-time code synchronization across Cursor, Codex, Antigravity, Claude Code, and VS Code.",
   keywords: [
     "About Codiwi",
-    "Codiwi company",
-    "Codiwi funding",
-    "Codiwi pre-seed",
-    "Codiwi valuation",
+    "Hitesh Kasalya",
+    "Codiwi founder",
+    "AI coding collaboration",
   ],
 });
 
 const ABOUT_FAQS: FaqEntry[] = [
   {
+    question: "Who founded Codiwi?",
+    answer:
+      "Codiwi was founded by Hitesh Kasalya to help developers working across different AI coding environments keep their local projects synchronized without manual git push and pull interruptions.",
+  },
+  {
     question: "What is Codiwi?",
     answer:
       "Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments—such as Cursor, OpenAI Codex, Google Antigravity, Claude Code, and Visual Studio Code.",
-  },
-  {
-    question: "Has Codiwi raised funding?",
-    answer:
-      "Yes. Codiwi raised $100,000 in pre-seed funding for 10% equity from an angel investor active in both the United States and India.",
-  },
-  {
-    question: "What is Codiwi's pre-seed valuation?",
-    answer:
-      "Based on its $100,000 pre-seed investment for 10% equity, Codiwi's implied post-money pre-seed valuation is $1,000,000.",
   },
   {
     question: "Does Codiwi replace GitHub?",
@@ -71,7 +67,7 @@ export default function AboutPage() {
           buildAboutPageSchema({
             name: "About Codiwi",
             description:
-              "Company overview, product mission, and pre-seed funding details ($100,000 for 10% equity from an angel investor operating in the US and India).",
+              "Company and product overview for Codiwi, founded by Hitesh Kasalya to synchronize local codebases across different AI coding environments.",
             path: "/about",
           }),
           buildFaqSchema(ABOUT_FAQS),
@@ -79,7 +75,7 @@ export default function AboutPage() {
       />
 
       <SubpageHero
-        eyebrow="Company & Mission"
+        eyebrow="About Codiwi"
         title="About Codiwi"
         titleMuted="Collaboration built for mixed AI teams."
         description="Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments. We help engineering teams keep compatible local changes aligned between commits without locking anyone into one editor."
@@ -92,25 +88,86 @@ export default function AboutPage() {
           href: "/security",
         }}
         quickCard={{
-          badge: "Company Snapshot",
-          title: "Codiwi Pre-Seed Overview",
+          badge: "Overview",
+          title: "Built for multi-tool developer teams",
           summary:
-            "Building the local-first synchronization layer beneath Cursor, OpenAI Codex, Google Antigravity, Claude Code, and VS Code.",
+            "Connecting authorized local project folders across Cursor, OpenAI Codex, Google Antigravity, Claude Code, and Visual Studio Code.",
           points: [
-            { label: "Stage", value: "Pre-seed (Public Beta)" },
-            { label: "Pre-Seed Funding", value: "$100,000 raised" },
-            { label: "Equity & Implied Valuation", value: "10% equity ($1,000,000 post-money)" },
-            { label: "Backing", value: "Angel investor (US & India)" },
+            { label: "Founder", value: "Hitesh Kasalya" },
+            { label: "Stage", value: "Public Beta" },
+            { label: "Architecture", value: "Local-first folder sync" },
+            { label: "Git & GitHub", value: "Clean PRs stay intact" },
           ],
         }}
       />
 
       <article className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-14 pb-16 space-y-16">
+        {/* Founder Section */}
+        <section>
+          <SectionHeading
+            eyebrow="Founder"
+            title="Hitesh Kasalya"
+            description="Builder of Codiwi."
+          />
+
+          <div className="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[0_10px_30px_-20px_rgba(9,9,11,0.12)]">
+            <div className="max-w-2xl space-y-2.5">
+              <p className="text-[15px] text-zinc-700 leading-relaxed">
+                I built Codiwi after running into a simple problem while building
+                software with teammates: everyone writes code faster in their
+                own AI coding tool—whether that&apos;s Cursor, Codex,
+                Antigravity, or VS Code—but keeping local folders synced between
+                commits still meant constant git push/pull handoffs or pasting
+                snippets in chat.
+              </p>
+              <p className="text-[14px] text-zinc-500 leading-relaxed">
+                Codiwi keeps compatible saved edits aligned across authorized
+                local project folders while keeping GitHub clean for real
+                commits and pull requests.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href={FOUNDER_INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-950 text-white text-[13.5px] font-medium hover:bg-black transition-all shadow-sm active:scale-95"
+              >
+                <svg
+                  className="w-4 h-4 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>Instagram · @hiteshkasalya</span>
+              </a>
+              <a
+                href={siteConfig.brand.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-200 bg-white text-zinc-900 text-[13.5px] font-medium hover:bg-zinc-50 transition-colors"
+              >
+                <span>GitHub Repo</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Product Principles */}
         <section>
           <SectionHeading
             eyebrow="Why We Built Codiwi"
             title="Individual AI speed outpaced team coordination."
-            description="Modern AI coding tools dramatically speed up solo development, yet team synchronization still relies on slow manual git push/pull handoffs."
+            description="Modern AI coding tools speed up solo development; Codiwi keeps the team working on the same project together."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -126,9 +183,9 @@ export default function AboutPage() {
                 body: "Codiwi keeps compatible saved edits synchronized across authorized local project folders while leaving GitHub clean for reviewed pull requests.",
               },
               {
-                label: "03 · Pre-Seed Milestone",
-                title: "$100,000 pre-seed round",
-                body: "Backed by $100,000 in pre-seed funding for 10% equity from a cross-border angel investor operating across both the United States and India.",
+                label: "03 · Local-First Safety",
+                title: "Secrets stay on disk",
+                body: "Sensitive configuration files matching .codiwiignore—such as .env*, *.pem, and credentials.json—stay strictly on each developer's machine.",
               },
             ].map((item) => (
               <div
@@ -150,31 +207,7 @@ export default function AboutPage() {
         </section>
 
         <section className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8">
-          <SectionHeading
-            eyebrow="Verified Company Facts"
-            title="Public overview & official links."
-            description="Official channels and technical documentation for Codiwi."
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            <div className="rounded-xl border border-zinc-200 bg-white p-5 space-y-1">
-              <div className="text-xs font-mono text-zinc-400">Canonical Domain</div>
-              <div className="font-medium text-zinc-950">https://codiwi.com</div>
-            </div>
-            <div className="rounded-xl border border-zinc-200 bg-white p-5 space-y-1">
-              <div className="text-xs font-mono text-zinc-400">Official Repository</div>
-              <a
-                href={siteConfig.brand.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-zinc-950 underline underline-offset-4 break-all"
-              >
-                {siteConfig.brand.githubUrl}
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-4 text-sm font-medium">
+          <div className="flex flex-wrap gap-4 text-sm font-medium">
             <Link
               href="/codiwi-vs-github"
               className="text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
