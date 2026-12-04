@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import { canonicalUrl, getCanonicalOrigin } from "@/lib/site-url";
 import "./globals.css";
 
@@ -145,6 +146,7 @@ export default function RootLayout({
               </Script>
             </>
           )}
+        <Analytics />
       </body>
     </html>
   );
