@@ -46,7 +46,7 @@ export const siteConfig = {
     shortDescription:
       "Codiwi connects developers using different AI coding environments—like Cursor, Codex, Antigravity, and VS Code—and keeps their authorized local project synchronized.",
     protocolScheme: "codiwi",
-    version: "0.1.12",
+    version: "0.1.13",
     releaseDate: "December 2026",
     githubUrl: "https://github.com/hiteshkasalya/codiwiwebsite",
     docsUrl: "/docs",

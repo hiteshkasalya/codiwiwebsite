@@ -1,4 +1,4 @@
-export const DEFAULT_DESKTOP_RELEASE_VERSION = "0.1.12";
+export const DEFAULT_DESKTOP_RELEASE_VERSION = "0.1.13";
 
 export type DesktopDownloadTarget =
   | "windows_x64"
@@ -26,7 +26,7 @@ export const DESKTOP_INSTALLER_SPECS: Record<
     platformNote: "Windows 10 / 11 · 64-bit",
     filename: "Codiwi-Setup.exe",
     sizeLabel: "63.6 MB",
-    sha256: "4e0efae058ae73119fd41d623709c6bae1ef26fb964fbd3f579216b463159b1f",
+    sha256: "027902bb317a4f8810add57497b9e1fc43260c45bf838341f8ea7dcf89f95e62",
   },
   macos_apple_silicon: {
     target: "macos_apple_silicon",
@@ -34,8 +34,8 @@ export const DESKTOP_INSTALLER_SPECS: Record<
     label: "Codiwi for macOS (Apple Silicon)",
     platformNote: "macOS 12+ · Apple Silicon (M1–M4)",
     filename: "Codiwi-mac-arm64.dmg",
-    sizeLabel: "93.5 MB",
-    sha256: "b0c7e86638190b092c55c6237ed41024ddd8da5178b195b08c46cc01c6a15c0f",
+    sizeLabel: "92.3 MB",
+    sha256: "d0203e4b884ac1229a825d0136c40650c7302b43f7891a977426b18aa63a2f7d",
   },
   macos_intel: {
     target: "macos_intel",
@@ -43,8 +43,8 @@ export const DESKTOP_INSTALLER_SPECS: Record<
     label: "Codiwi for macOS (Intel)",
     platformNote: "macOS 12+ · Intel (x86_64)",
     filename: "Codiwi-mac-x64.dmg",
-    sizeLabel: "97.2 MB",
-    sha256: "bfc63cb9486e11bb293c6abac984602686c6919ed747b92d4e8c64744ce7d02c",
+    sizeLabel: "96.3 MB",
+    sha256: "8e27c9fb9f477c355d76bc6a328be906b408a3b7bacb0d1f8f9ba6184aa82eb2",
   },
 };
 
@@ -70,12 +70,15 @@ export function getDesktopRelease() {
     }
   }
 
+  const download = (filename: string) =>
+    rawBaseUrl ? base + filename : base + filename + "?v=" + version;
+
   return {
     version,
     downloads: {
-      windows_x64: `${base}${DESKTOP_INSTALLER_SPECS.windows_x64.filename}`,
-      macos_apple_silicon: `${base}${DESKTOP_INSTALLER_SPECS.macos_apple_silicon.filename}`,
-      macos_intel: `${base}${DESKTOP_INSTALLER_SPECS.macos_intel.filename}`,
+      windows_x64: download(DESKTOP_INSTALLER_SPECS.windows_x64.filename),
+      macos_apple_silicon: download(DESKTOP_INSTALLER_SPECS.macos_apple_silicon.filename),
+      macos_intel: download(DESKTOP_INSTALLER_SPECS.macos_intel.filename),
     },
   };
 }

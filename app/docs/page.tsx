@@ -666,6 +666,15 @@ export default function DocsPage() {
                 <p className="text-xs font-mono text-zinc-400 mb-3">
                   v{siteConfig.brand.version} · {siteConfig.brand.releaseDate}
                 </p>
+                <p className="text-sm">
+                  Added app launch reporting on Windows and macOS, including opens
+                  before sign-in, for the private usage dashboard.
+                </p>
+              </div>
+              <div className="mt-3 rounded-xl border border-zinc-200/90 bg-white p-5">
+                <p className="text-xs font-mono text-zinc-400 mb-3">
+                  v0.1.12 · December 2026
+                </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-sm">
                   <li>
                     Launched Codiwi marketing site, multi-workflow interactive
