@@ -51,5 +51,6 @@ Without local workspace synchronization, teams of 3 or 4 developers fall back on
 - `/use-cases` — College capstones, 24–48 hour hackathons, startups, frontend/backend pairs, and AI-native teams
 - `/docs` — Full documentation, GitHub OAuth reference, security details, troubleshooting, FAQ, changelog, and terms
 - `/security` — Security & safety verification ("Is Codiwi Safe?"): local-first code isolation, `.codiwiignore`, OAuth scopes, and Windows SmartScreen / macOS Gatekeeper guidance
+- `/privacy` — Official Privacy Policy covering data collection, local filesystem access, encryption, telemetry, retention, third-party services, and Microsoft Store disclosures
 - `/about` — Product overview and founder profile (Hitesh Kasalya)
 - `/blog` — Engineering articles and practical collaboration patterns

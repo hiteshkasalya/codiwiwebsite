@@ -40,6 +40,7 @@ const PUBLIC_PATHS = [
   "/use-cases",
   "/docs",
   "/security",
+  "/privacy",
   "/about",
   "/blog",
   "/blog/what-is-vibe-coding-and-how-can-teams-collaborate",

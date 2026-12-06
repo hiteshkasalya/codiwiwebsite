@@ -183,6 +183,12 @@ export function SubpageLayout({ breadcrumbs, children }: SubpageLayoutProps) {
                 Trust &amp; Legal
               </span>
               <Link
+                href="/privacy"
+                className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              <Link
                 href="/security"
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
               >
@@ -192,7 +198,7 @@ export function SubpageLayout({ breadcrumbs, children }: SubpageLayoutProps) {
                 href="/docs#security"
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
               >
-                Security &amp; Privacy
+                Security Docs
               </Link>
               <Link
                 href="/docs#terms"

@@ -91,6 +91,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: canonicalUrl("/privacy"),
+      lastModified: new Date("2026-12-06T00:00:00Z"),
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
       url: canonicalUrl("/about"),
       lastModified: new Date("2026-12-03T00:00:00Z"),
       changeFrequency: "monthly",

@@ -935,7 +935,7 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
               </Link>
               <Link
                 className="text-sm text-zinc-600 hover:text-zinc-950 transition-colors"
-                href="/docs#security"
+                href="/privacy"
               >
                 Privacy Policy
               </Link>

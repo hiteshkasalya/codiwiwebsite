@@ -37,6 +37,7 @@ Codiwi is a real-time code collaboration and synchronization platform for develo
 - [Team Use Cases](/use-cases) — College, hackathon, startup, frontend/backend, and AI-native teams
 - [Documentation](/docs) — Setup steps, GitHub OAuth gateway reference, security model, troubleshooting, and FAQ
 - [Security & Safety](/security) — Local-first data boundaries, `.codiwiignore`, OAuth scopes, and installer verification
+- [Privacy Policy](/privacy) — Official Privacy Policy covering data collection, local access, encryption, telemetry, retention, and Microsoft Store disclosures
 - [About Codiwi](/about) — Product overview and founder Hitesh Kasalya
 - [Engineering Blog](/blog) — 11 technical guides on vibe coding in teams, local sync, conflict prevention, and security
 - [Complete LLM Context](/llms-full.txt) — Extended plain-text specification and FAQs

@@ -297,7 +297,7 @@ export const siteConfig = {
     legalLinks: [
       { label: "Documentation", href: "/docs" },
       { label: "Release Notes", href: "/docs#changelog" },
-      { label: "Privacy", href: "/docs#security" },
+      { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms", href: "/docs#terms" },
     ],
     copyright: `© ${new Date().getFullYear()} CodeSync. Built for developers.`,
