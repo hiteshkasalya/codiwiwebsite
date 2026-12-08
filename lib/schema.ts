@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { CODIWI_DESCRIPTION, CODIWI_FOUNDER, CODIWI_FOUNDER_ANSWER } from "@/lib/codiwi-identity";
 import { WINDOWS_MICROSOFT_STORE_URL } from "@/lib/desktop-release";
 import { canonicalUrl, getCanonicalOrigin } from "@/lib/site-url";
 
@@ -19,18 +20,19 @@ export function buildOrganizationSchema() {
     "@type": "Organization",
     "@id": `${origin}/#organization`,
     name: "Codiwi",
-    legalName: "Codiwi",
     foundingDate: "2026",
     url: origin,
-    publishingPrinciples: canonicalUrl("/security"),
     founder: {
       "@type": "Person",
-      name: "Hitesh Kasalya",
-      email: "hitesh.kasalya@codiwi.com",
-      sameAs: ["https://www.instagram.com/hiteshkasliya"],
+      "@id": canonicalUrl(CODIWI_FOUNDER.path),
+      url: canonicalUrl(CODIWI_FOUNDER.path),
+      name: CODIWI_FOUNDER.name,
+      email: CODIWI_FOUNDER.email,
+      jobTitle: "Founder of Codiwi",
+      description: CODIWI_FOUNDER_ANSWER,
+      sameAs: [CODIWI_FOUNDER.instagramUrl],
     },
-    description:
-      "Codiwi is an independent developer tools company building the real-time code collaboration and local project synchronization platform for software teams working across different AI coding environments (Cursor, OpenAI Codex, Google Antigravity, Claude Code, and VS Code).",
+    description: CODIWI_DESCRIPTION,
     logo: {
       "@type": "ImageObject",
       url: canonicalUrl("/icon.svg"),
@@ -42,7 +44,6 @@ export function buildOrganizationSchema() {
       "Local-First Workspace Synchronization",
       "Software Development Security",
     ],
-    sameAs: [siteConfig.brand.githubUrl],
   };
 }
 
@@ -81,6 +82,7 @@ export function buildSoftwareApplicationSchema() {
     image: canonicalUrl("/opengraph-image"),
     downloadUrl: canonicalUrl("/#download"),
     installUrl: WINDOWS_MICROSOFT_STORE_URL,
+    sameAs: [WINDOWS_MICROSOFT_STORE_URL],
     offers: { "@type": "Offer", price: 0, url: WINDOWS_MICROSOFT_STORE_URL },
     releaseNotes: canonicalUrl("/docs#changelog"),
     publishingPrinciples: canonicalUrl("/security"),
@@ -92,9 +94,8 @@ export function buildSoftwareApplicationSchema() {
       name: "Codiwi Documentation",
     },
     disambiguatingDescription:
-      "Collaboration and local project folder synchronization layer for teams using Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code. Codiwi is not an AI coding model, standalone code editor, or GitHub replacement.",
-    description:
-      "Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments—such as Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code—keeping compatible saved code changes synchronized across authorized local project folders.",
+      "Codiwi at www.codiwi.com is the Windows and macOS desktop app for syncing teammates’ saved local code between Git commits.",
+    description: CODIWI_DESCRIPTION,
     featureList: [
       "Local project folder synchronization across authorized teammates",
       "Support for team workflows using Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code",

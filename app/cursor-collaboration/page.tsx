@@ -13,7 +13,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 import { buildFaqSchema, FaqEntry } from "@/lib/schema";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Cursor Collaboration Across Shared Projects",
+  title: "Cursor Team Collaboration on One Local Codebase",
   ogTitle: "Collaborate on a Shared Project Using Cursor | Codiwi",
   description:
     "How multiple developers collaborate on the same project while working in Cursor alongside teammates using OpenAI Codex, Antigravity, or VS Code.",
@@ -62,8 +62,8 @@ export default function CursorCollaborationPage() {
         eyebrow="Multi-developer Cursor workflow"
         title="Collaborate on one shared project"
         titleMuted="while working in Cursor."
-        description="Cursor accelerates coding on your machine. Codiwi connects authorized team folders so Cursor teammates—and developers in Codex, Antigravity, or VS Code—stay synchronized in real time."
-        primaryCta={{ label: "Setup Guide", href: "/docs" }}
+        description="Install Codiwi on each teammate’s machine and connect their local project folders. Compatible saved changes sync between teammates working in Cursor, Codex, Antigravity, or VS Code."
+        primaryCta={{ label: "Download Codiwi", href: "/#download" }}
         secondaryCta={{
           label: "See Codex Workflow",
           href: "/codex-collaboration",

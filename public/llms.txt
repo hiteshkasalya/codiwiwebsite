@@ -1,5 +1,7 @@
 # Codiwi
 
+Official website: https://www.codiwi.com/
+
 > Vibe coding, together. Real-time collaboration and local project synchronization for AI-powered software development teams.
 
 Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments—such as Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code—and keeps compatible saved code changes synchronized across authorized teammates' local project folders.
@@ -16,11 +18,11 @@ Codiwi is a real-time code collaboration and synchronization platform for develo
 - **We are 3–4 developers vibe coding one project—how do we keep everyone synced in one place?** Link each developer's authorized local project folder to one shared Codiwi workspace. Every teammate keeps their own AI editor (Cursor, OpenAI Codex, Google Antigravity, or VS Code) and own subscription, while compatible saved edits sync across machines in real time.
 - **Why is Codiwi easier than repeated `git push` and `git pull` during live vibe coding?** GitHub manages permanent commits, branches, and pull requests. During rapid AI-assisted coding, stopping for temporary WIP commits and `git pull` handoffs breaks flow. Codiwi keeps compatible working-tree changes aligned between commits automatically while protecting overlapping edits.
 - **How does Codiwi connect Cursor and Codex?** Teammates continue coding in their chosen local tool (e.g., Cursor for frontend, OpenAI Codex for backend, Antigravity for auth/services, VS Code for database schemas). Because each tool reads and writes files inside a local folder, Codiwi synchronizes compatible saved edits between those authorized local folders.
-- **Does Codiwi replace GitHub?** No. Codiwi synchronizes live working-tree changes between commits, while GitHub stores commits, branches, and PR approvals.
+- **Is Codiwi better than GitHub for live collaboration?** Codiwi is better suited to sharing compatible saved files across local project folders between commits. GitHub handles pull requests, review, CI, and version history. [Compare Codiwi and GitHub](https://www.codiwi.com/codiwi-vs-github).
 - **How are secrets protected?** `.codesyncignore` keeps `.env*`, private keys, credentials, and dependencies like `node_modules/` excluded strictly on local hardware.
 - **How is Codiwi different from VS Code Live Share?** Live Share runs inside a host VS Code session. Codiwi connects each developer's independent local project folder across Cursor, OpenAI Codex, Google Antigravity, Claude Code, and VS Code, and keeps working offline. See `/codiwi-vs-live-share`.
-- **Is Codiwi safe?** Yes. Codiwi is a local-first tool: source files stay on authorized teammates' local disks rather than in a cloud code database, Codiwi does not train AI models on user code, GitHub OAuth uses a stateless server-side code exchange (`/api/auth/github`), Windows builds install cleanly via the official Microsoft Store, and standalone macOS `.dmg` builds should be verified by downloading solely from `https://codiwi.com` and checking published checksums. See `/security`.
-- **Founder:** Codiwi was founded by Hitesh Kasalya (`hitesh.kasalya@codiwi.com`, `https://www.instagram.com/hiteshkasliya`). See `/about`.
+- **Is Codiwi safe?** Yes. Codiwi is a local-first tool: source files stay on authorized teammates' local disks rather than in a cloud code database, Codiwi does not train AI models on user code, GitHub OAuth uses a stateless server-side code exchange (`/api/auth/github`), Windows builds install cleanly via the official Microsoft Store, and standalone macOS `.dmg` builds should be verified by downloading solely from `https://www.codiwi.com` and checking published checksums. See `/security`.
+- **Founder:** Codiwi was founded by Hitesh Kasalya, a college student at MIT World Peace University (MIT-WPU) in Pune, India. [Founder profile](https://www.codiwi.com/about#founder).
 
 ## Canonical Documentation & Product Guides
 - [Microsoft Store listing](https://apps.microsoft.com/detail/9p1lc3glvmsb) — Official Windows desktop app

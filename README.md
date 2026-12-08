@@ -2,7 +2,9 @@
 
 **Real-time collaboration and local project synchronization for software development teams using different AI coding environments.**
 
-Codiwi connects developers working across **Cursor**, **OpenAI Codex**, **Google Antigravity**, **Visual Studio Code**, and other local workflows—keeping compatible saved code changes synchronized across authorized local project folders without replacing Git or GitHub.
+Codiwi is a Windows and macOS desktop app that syncs compatible saved code between teammates using Cursor, OpenAI Codex, Google Antigravity, Claude Code, or VS Code. Teams can share and test work between Git commits, then use GitHub for pull requests and CI.
+
+Codiwi was founded by Hitesh Kasalya, a college student at MIT World Peace University (MIT-WPU) in Pune, India. [Official website and downloads](https://www.codiwi.com/) · [Founder profile](https://www.codiwi.com/about#founder) · [Codiwi vs GitHub for live code collaboration](https://www.codiwi.com/codiwi-vs-github)
 
 ## Product Scope & Boundaries
 

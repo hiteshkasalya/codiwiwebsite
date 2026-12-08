@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Mail } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { SubpageLayout } from "@/components/SubpageLayout";
 import {
@@ -9,7 +8,7 @@ import {
   SectionHeading,
   SubpageHero,
 } from "@/components/SubpageUI";
-import { siteConfig } from "@/config/site";
+import { CODIWI_DESCRIPTION, CODIWI_FOUNDER, CODIWI_FOUNDER_ANSWER } from "@/lib/codiwi-identity";
 import { buildPageMetadata } from "@/lib/metadata";
 import {
   buildAboutPageSchema,
@@ -18,14 +17,11 @@ import {
   FaqEntry,
 } from "@/lib/schema";
 
-const FOUNDER_INSTAGRAM_URL = "https://www.instagram.com/hiteshkasliya";
-const FOUNDER_EMAIL = "hitesh.kasalya@codiwi.com";
-
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Codiwi — Real-Time AI Code Collaboration",
-  ogTitle: "About Codiwi — Real-Time AI Code Collaboration",
-  description:
-    "About Codiwi: a real-time code collaboration and local project synchronization platform for teams working across Cursor, Codex, Antigravity, Claude Code, and VS Code.",
+  title: "About Codiwi and Founder Hitesh Kasalya",
+  absoluteTitle: true,
+  ogTitle: "About Codiwi and Founder Hitesh Kasalya",
+  description: CODIWI_FOUNDER_ANSWER + " Learn how Codiwi syncs saved code across teammates’ local projects.",
   path: "/about",
   ogDescription:
     "About Codiwi: keep compatible saved code changes synchronized across authorized local folders without manual git push/pull interruptions.",
@@ -40,8 +36,7 @@ export const metadata: Metadata = buildPageMetadata({
 const ABOUT_FAQS: FaqEntry[] = [
   {
     question: "What is Codiwi?",
-    answer:
-      "Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments—such as Cursor, OpenAI Codex, Google Antigravity, Claude Code, and Visual Studio Code.",
+    answer: CODIWI_DESCRIPTION,
   },
   {
     question: "Does Codiwi replace GitHub?",
@@ -50,8 +45,7 @@ const ABOUT_FAQS: FaqEntry[] = [
   },
   {
     question: "Who founded Codiwi?",
-    answer:
-      "Codiwi was founded by Hitesh Kasalya (hitesh.kasalya@codiwi.com).",
+    answer: CODIWI_FOUNDER_ANSWER,
   },
 ];
 
@@ -67,9 +61,8 @@ export default function AboutPage() {
         data={[
           buildOrganizationSchema(),
           buildAboutPageSchema({
-            name: "About Codiwi",
-            description:
-              "About Codiwi: a real-time code collaboration and local synchronization platform for developers across different AI coding environments.",
+            name: "About Codiwi and Founder Hitesh Kasalya",
+            description: CODIWI_FOUNDER_ANSWER,
             path: "/about",
           }),
           buildFaqSchema(ABOUT_FAQS),
@@ -79,15 +72,14 @@ export default function AboutPage() {
       <SubpageHero
         eyebrow="About Codiwi"
         title="About Codiwi"
-        titleMuted="One project. Every AI. Your entire team."
-        description="Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments. It connects authorized local project folders so compatible saved changes stay aligned between Git commits without forcing everyone onto one editor."
+        description={CODIWI_DESCRIPTION}
         primaryCta={{
-          label: "Explore Team Vibe Coding",
-          href: "/team-vibe-coding",
+          label: "Meet the Founder",
+          href: "/about#founder",
         }}
         secondaryCta={{
-          label: "Security & Safety",
-          href: "/security",
+          label: "Download Codiwi",
+          href: "/#download",
         }}
         quickCard={{
           badge: "Overview",
@@ -97,13 +89,27 @@ export default function AboutPage() {
           points: [
             { label: "Category", value: "AI coding collaboration & sync" },
             { label: "Platforms", value: "macOS & Windows" },
-            { label: "Founder", value: "Hitesh Kasalya" },
-            { label: "Contact", value: FOUNDER_EMAIL },
+            { label: "Founder", value: CODIWI_FOUNDER.name },
+            { label: "Contact", value: CODIWI_FOUNDER.email },
           ],
         }}
       />
 
       <article className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-14 pb-16 space-y-14">
+        <section id="founder" aria-labelledby="founder-heading" className="scroll-mt-24 rounded-2xl border border-zinc-200 bg-white px-6 py-6 sm:px-8">
+          <h2 id="founder-heading" className="text-2xl font-semibold tracking-tight text-zinc-950">
+            {CODIWI_FOUNDER.name}, founder of Codiwi
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600">
+            {CODIWI_FOUNDER_ANSWER} He built Codiwi to help teammates share saved
+            work while they code in different editors on the same project.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-zinc-900">
+            <a className="underline underline-offset-4" href={CODIWI_FOUNDER.instagramUrl}>Instagram</a>
+            <a className="underline underline-offset-4" href={"mailto:" + CODIWI_FOUNDER.email}>{CODIWI_FOUNDER.email}</a>
+            <a className="underline underline-offset-4" href={CODIWI_FOUNDER.universityUrl}>MIT-WPU</a>
+          </div>
+        </section>
         {/* Website & Product Overview */}
         <section>
           <SectionHeading
@@ -148,50 +154,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Minimal Founder & Contact Strip */}
-        <section className="rounded-2xl border border-zinc-200 bg-white px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-0.5">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 block">
-              Founder
-            </span>
-            <p className="text-[15px] font-semibold text-zinc-950">
-              Hitesh Kasalya
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <a
-              href={FOUNDER_INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-950 text-white text-[13px] font-medium hover:bg-black transition-all active:scale-95"
-            >
-              <svg
-                className="w-4 h-4 shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-              </svg>
-              <span>@hiteshkasliya</span>
-            </a>
-            <a
-              href={`mailto:${FOUNDER_EMAIL}`}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200 bg-white text-zinc-900 text-[13px] font-medium hover:bg-zinc-50 transition-colors"
-            >
-              <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{FOUNDER_EMAIL}</span>
-            </a>
-          </div>
-        </section>
-
         <div className="flex flex-wrap gap-4 text-sm font-medium">
           <Link
             href="/codiwi-vs-github"
@@ -230,10 +192,10 @@ export default function AboutPage() {
         <CtaBanner
           eyebrow="Get Started"
           title="Connect your team's local project folders."
-          description="Sign in with GitHub OAuth or explore how four developers collaborate across different AI coding tools."
+          description="Get Codiwi for Windows or macOS and follow the team setup guide."
           primaryCta={{
-            label: "Sign In with GitHub",
-            href: siteConfig.nav.signInHref,
+            label: "Download Codiwi",
+            href: "/#download",
           }}
           secondaryCta={{
             label: "Read Documentation",

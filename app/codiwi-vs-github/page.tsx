@@ -8,7 +8,6 @@ import {
   SectionHeading,
   SubpageHero,
 } from "@/components/SubpageUI";
-import { siteConfig } from "@/config/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import {
   buildFaqSchema,
@@ -20,7 +19,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Codiwi vs GitHub for Live Team Code Collaboration",
   ogTitle: "Codiwi vs GitHub: Live Code Sync vs Source Control | Codiwi",
   description:
-    "Compare Codiwi for live local file sync with GitHub for Git history, pull requests, and CI. See how to use both for a shared project.",
+    "Codiwi is better suited to live coding across local folders. It syncs saved files between commits. Use GitHub for branches, pull requests, and CI.",
   path: "/codiwi-vs-github",
   ogDescription:
     "Compare manual GitHub push/pull handoffs against Codiwi's real-time local folder synchronization across Cursor, Codex, Antigravity, and VS Code.",
@@ -31,6 +30,9 @@ export const metadata: Metadata = buildPageMetadata({
     "team vibe coding without constant git pull",
   ],
 });
+
+const LIVE_COLLABORATION_ANSWER =
+  "Codiwi is better suited than a GitHub push-and-pull workflow for live coding across separate local folders. Codiwi syncs compatible saved files so teammates can test unfinished work before it is committed. GitHub is where teams review pull requests, run CI, and merge finished changes.";
 
 const COMPARISON_ROWS = [
   {
@@ -92,6 +94,10 @@ const WORKFLOW_STEPS_COMPARISON = [
 
 const FAQS: FaqEntry[] = [
   {
+    question: "Is Codiwi better than GitHub for live coding collaboration?",
+    answer: LIVE_COLLABORATION_ANSWER,
+  },
+  {
     question: "When should a team use Codiwi alongside GitHub?",
     answer:
       "Use Codiwi if teammates need compatible saved files on their own computers while everyone is still coding. Use GitHub to review and merge finished changes. A team that only needs to share completed work may already have what it needs with Git branches and pull requests.",
@@ -133,11 +139,11 @@ export default function CodiwiVsGithubPage() {
       <SubpageHero
         eyebrow="Live Collaboration vs Version Control"
         title="Codiwi vs GitHub"
-        titleMuted="Why manual push/pull slows vibe coding."
-        description="Use Codiwi to share compatible saved files during a live coding session. Use GitHub when you need version history, reviewed pull requests, or CI. A four-person team can use both on the same project."
+        titleMuted="for live code collaboration"
+        description={LIVE_COLLABORATION_ANSWER}
         primaryCta={{
-          label: "Sign In with GitHub",
-          href: siteConfig.nav.signInHref,
+          label: "Download Codiwi",
+          href: "/#download",
         }}
         secondaryCta={{
           label: "Team Vibe Coding Guide",
@@ -195,6 +201,22 @@ export default function CodiwiVsGithubPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8">
+          <h2 className="text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl">
+            Test a teammate’s API change before they commit
+          </h2>
+          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-zinc-600">
+            <li>Start from the same Git revision and link both local folders to the same Codiwi workspace.</li>
+            <li>The backend developer saves a change to an API response in Codex. Codiwi syncs the compatible saved file to the frontend developer’s local folder.</li>
+            <li>The frontend developer reloads the local app in Cursor and checks the response. If both developers changed the same part of a file, review the competing versions before committing.</li>
+            <li>Once the integration passes locally, commit the change and open a GitHub pull request for review and CI.</li>
+          </ol>
+          <div className="mt-5 flex flex-wrap gap-5 text-sm font-medium text-zinc-900">
+            <Link className="underline underline-offset-4" href="/codex-collaboration">Set up Codex team collaboration</Link>
+            <a className="underline underline-offset-4" href="https://docs.github.com/en/pull-requests/reference/pull-requests">GitHub pull request documentation</a>
           </div>
         </section>
 
@@ -282,8 +304,8 @@ export default function CodiwiVsGithubPage() {
           title="Stop pushing throwaway WIP commits just to share code."
           description="Connect authorized local project folders with Codiwi and keep GitHub for clean milestone pull requests."
           primaryCta={{
-            label: "Sign In with GitHub",
-            href: siteConfig.nav.signInHref,
+            label: "Download Codiwi",
+            href: "/#download",
           }}
           secondaryCta={{
             label: "Read Documentation",

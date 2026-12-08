@@ -12,11 +12,11 @@ import {
 } from "@/lib/schema";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Codiwi | Vibe Coding Together with Cursor, Codex & More",
+  title: "Codiwi | Real-Time Code Collaboration Across Editors",
   absoluteTitle: true,
-  ogTitle: "Codiwi — Vibe coding, together.",
+  ogTitle: "Codiwi — Real-Time Code Collaboration",
   description:
-    "Sync saved code across your team's local project folders while each person uses their own editor. Get Codiwi for Windows on Microsoft Store or download for Mac.",
+    "Sync saved code across teammates using Cursor, Codex, Antigravity, or VS Code without constant Git push and pull. Download Codiwi for Windows or Mac.",
   path: "/",
   keywords: [
     "Codiwi",

@@ -203,16 +203,14 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
             {/* Main Headline */}
             <div className="text-center max-w-4xl mx-auto mb-6 sm:mb-8">
               <h1 className="text-[32px] sm:text-6xl lg:text-7xl font-semibold tracking-[-0.04em] text-zinc-950 leading-[1.08]">
-                Vibe coding, together.
-                <br />
-                <span className="text-zinc-400 font-normal">
-                  One project. Every AI. Your entire team.
-                </span>
+                Codiwi keeps your team’s code in sync
+                <br className="hidden sm:block" />{" "}
+                <span className="text-zinc-500 font-normal">across editors.</span>
               </h1>
               <p className="mt-4 sm:mt-6 text-[15.5px] sm:text-xl text-zinc-600 max-w-2xl mx-auto font-normal leading-relaxed">
-                Build one project with Cursor, Codex, Antigravity, or VS Code.
-                Codiwi syncs compatible saved files across your team&apos;s local
-                folders. Keep GitHub for commits and code review.
+                Sync compatible saved changes across your team&apos;s local project
+                folders while everyone keeps coding in Cursor, Codex, Antigravity,
+                Claude Code, or VS Code. Use GitHub for commits and code review.
               </p>
             </div>
 
@@ -794,6 +792,9 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                 </h2>
               </div>
               <FaqAccordion items={HOME_FAQS} openFirstCount={2} />
+              <Link href="/about#founder" className="mt-5 inline-block text-sm font-medium text-zinc-700 underline underline-offset-4 hover:text-zinc-950">
+                Meet Hitesh Kasalya, Codiwi’s founder
+              </Link>
             </div>
           </div>
         </section>

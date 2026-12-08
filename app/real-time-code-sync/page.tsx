@@ -31,6 +31,11 @@ export const metadata: Metadata = buildPageMetadata({
 
 const FAQS: FaqEntry[] = [
   {
+    question: "How can teammates sync uncommitted code between computers?",
+    answer:
+      "Connect each teammate’s local copy of the project to the same Codiwi workspace. When an authorized teammate saves an eligible file, Codiwi syncs compatible changes to the other local copies. Review any conflicting versions before committing.",
+  },
+  {
     question: "How does Codiwi synchronize local project folders?",
     answer:
       "Each developer connects their local workspace folder to an authorized Codiwi project. As compatible edits are saved to disk, Codiwi relays those updates to authorized teammates' local folders while ignoring patterns configured in .codesyncignore.",
@@ -110,8 +115,8 @@ export default function RealTimeCodeSyncPage() {
         eyebrow="Real-time code synchronization"
         title="Automatic local project sync"
         titleMuted="between teammates."
-        description="Share compatible saved changes directly between authorized local project folders without stopping to commit work-in-progress snapshots or run repeated git pull commands."
-        primaryCta={{ label: "Read Docs", href: "/docs#real-time-sync" }}
+        description={FAQS[0].answer}
+        primaryCta={{ label: "Download Codiwi", href: "/#download" }}
         secondaryCta={{
           label: "AI Collaboration Overview",
           href: "/ai-coding-collaboration",

@@ -1,10 +1,14 @@
+import { CODIWI_DESCRIPTION, CODIWI_FOUNDER_ANSWER } from "@/lib/codiwi-identity";
 import type { FaqEntry } from "@/lib/schema";
 
 export const HOME_FAQS: FaqEntry[] = [
   {
     question: "What is Codiwi?",
-    answer:
-      "Codiwi is a real-time collaboration and code synchronization layer for software development teams using different AI coding environments—such as Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code. It connects authorized developers' local project folders so compatible saved code changes stay synchronized without replacing Git or GitHub.",
+    answer: CODIWI_DESCRIPTION,
+  },
+  {
+    question: "Who founded Codiwi?",
+    answer: CODIWI_FOUNDER_ANSWER,
   },
   {
     question: "How does Codiwi connect Cursor, Codex, Antigravity, and VS Code?",
@@ -22,11 +26,6 @@ export const HOME_FAQS: FaqEntry[] = [
       "How is Codiwi easier than manual git push and git pull during active vibe coding?",
     answer:
       "GitHub is built for permanent commits, branches, and pull requests—not minute-by-minute live file sharing. Without Codiwi, 3 or 4 teammates have to repeatedly stop coding, create temporary WIP commits, push, and run git pull just to test each other's latest AI edits. Codiwi keeps compatible saved edits synchronized between commits automatically while flagging overlapping edits safely, so you only push clean milestone commits to GitHub.",
-  },
-  {
-    question: "What is Codiwi not?",
-    answer:
-      "Codiwi is not an AI coding model, not another code editor or IDE, not a replacement for GitHub, and not a generic project management tool. It focuses strictly on synchronizing compatible local project changes between teammates.",
   },
   {
     question: "Does Codiwi replace Git or GitHub?",
@@ -47,10 +46,5 @@ export const HOME_FAQS: FaqEntry[] = [
     question: "Is Codiwi safe to install and use with private codebases?",
     answer:
       "Yes. Codiwi is built around a local-first architecture where your source files stay on authorized team machines instead of a cloud repository database, does not train AI models on your code, isolates .env* secrets and keys locally via .codesyncignore, and handles GitHub authentication through a stateless server-side OAuth gateway. Windows is distributed cleanly via the Microsoft Store, and our Security & Safety page (/security) covers macOS installer verification and checksums.",
-  },
-  {
-    question: "Who builds Codiwi?",
-    answer:
-      "Codiwi was founded by Hitesh Kasalya as an independent local-first collaboration platform for developers working across different AI coding environments—including Cursor, OpenAI Codex, Google Antigravity, Claude Code, and Visual Studio Code. See the About page (/about) for details.",
   },
 ];

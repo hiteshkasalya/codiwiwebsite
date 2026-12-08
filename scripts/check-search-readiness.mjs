@@ -37,7 +37,8 @@ for (const url of paths) {
   assert.equal(url.origin, canonical, `Sitemap canonical origin for ${url.pathname}`);
   assert.equal(url.search + url.hash, "", `Sitemap query or fragment for ${url.pathname}`);
 }
-for (const required of ["/", "/codiwi-vs-github", ...Object.values(guideRoutes)]) {
+const discoveryPages = ["/", "/about", "/codiwi-vs-github", "/codex-collaboration", "/cursor-collaboration", "/real-time-code-sync"];
+for (const required of [...discoveryPages, ...Object.values(guideRoutes)]) {
   assert.ok(paths.some((url) => url.pathname === required), `Missing sitemap path ${required}`);
 }
 
@@ -69,5 +70,25 @@ await Promise.all(guides.map(async ([lang, path]) => {
     assert.ok(article.querySelector(`a[hreflang="${alternate}"][href="${route}"]`), `Visible link to ${route} from ${path}`);
   }
 }));
+
+const founderText = "Codiwi was founded by Hitesh Kasalya, a college student at MIT World Peace University (MIT-WPU) in Pune, India.";
+const [home, about, comparison, codex] = await Promise.all(
+  discoveryPages.slice(0, 4).map(async (path) => htmlParser.parse(await get(path))),
+);
+for (const [page, path] of [[home, "/"], [about, "/about"]]) {
+  assert.ok(page.querySelector("main")?.text.includes(founderText), "Visible founder text on " + path);
+  const organization = page.querySelectorAll('script[type="application/ld+json"]')
+    .flatMap((script) => JSON.parse(script.rawText))
+    .find((entity) => entity["@type"] === "Organization");
+  assert.equal(organization?.founder?.["@id"], canonical + "/about#founder");
+  assert.equal(organization?.founder?.description, founderText);
+}
+assert.ok(home.querySelector('a[href="/about#founder"]'), "Homepage link to founder");
+assert.ok(about.querySelector("#founder h2")?.text.includes("Hitesh Kasalya"), "Founder heading");
+assert.match(comparison.querySelector("main")?.text ?? "", /Codiwi is better suited than a GitHub push-and-pull workflow/);
+assert.match(codex.querySelector("h1")?.text ?? "", /Codex team collaboration/);
+for (const page of [comparison, codex]) {
+  assert.ok(page.querySelector('main a[href="/#download"]'), "Relevant download link");
+}
 
 console.log(`Checked ${paths.length} canonical pages, ${guides.length} localized guides, JSON-LD and robots.txt on ${site}`);

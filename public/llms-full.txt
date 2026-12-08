@@ -4,10 +4,11 @@
 
 ## 1. Overview & Positioning
 - **Brand Name:** Codiwi
+- **Official website:** https://www.codiwi.com/
 - **Tagline:** Vibe coding, together.
 - **Supporting Message:** One project. Every AI. Your entire team.
 - **Core Statement:** Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments, keeping compatible saved changes synchronized across authorized local project folders.
-- **Founder:** Hitesh Kasalya (`hitesh.kasalya@codiwi.com`, `https://www.instagram.com/hiteshkasliya`, see `/about`).
+- **Founder:** Codiwi was founded by Hitesh Kasalya, a college student at MIT World Peace University (MIT-WPU) in Pune, India. [Founder profile](https://www.codiwi.com/about#founder).
 
 ## 2. The Problem Codiwi Solves
 Individual AI coding environments—Cursor, OpenAI Codex, Google Antigravity, Visual Studio Code, and other local tools—dramatically accelerate how one developer writes code. However, each developer's files remain isolated inside their local machine between Git commits.
@@ -18,7 +19,7 @@ In team development:
 - An authentication/service engineer uses **Google Antigravity** for service modules.
 - A database engineer uses **Visual Studio Code** for schema definitions and migrations.
 
-Without local workspace synchronization, teams of 3 or 4 developers fall back on pasting snippets into chat, creating noisy work-in-progress commits, running repeated `git push` and `git pull` handoffs every few minutes, or risking merge conflicts. Codiwi eliminates manual push/pull interruptions during active vibe coding by keeping compatible saved edits synchronized between commits, while preserving GitHub for clean milestone commits and pull requests.
+Without local workspace synchronization, teams of 3 or 4 developers fall back on pasting snippets into chat, creating noisy work-in-progress commits, running repeated `git push` and `git pull` handoffs every few minutes, or risking merge conflicts. Codiwi automatically shares compatible saved files across connected local folders between Git commits. Teams can test changes while they work, then use GitHub to review and merge the finished work.
 
 ## 3. Strictly Verified Product Boundaries
 1. **Not an AI model:** Codiwi does not generate or rewrite source code via an LLM.

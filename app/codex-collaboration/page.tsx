@@ -13,10 +13,10 @@ import { buildPageMetadata } from "@/lib/metadata";
 import { buildFaqSchema, FaqEntry } from "@/lib/schema";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "OpenAI Codex Collaboration Across Teams",
+  title: "Codex Team Collaboration with Cursor and VS Code",
   ogTitle: "Collaborate Using OpenAI Codex Across Your Team | Codiwi",
   description:
-    "How teams synchronize code between OpenAI Codex workflows and teammates using Cursor, Google Antigravity, or Visual Studio Code on one local codebase.",
+    "Use Codex and Cursor on the same team project. Share compatible local changes with Codiwi without constant Git push and pull, then review the PR on GitHub.",
   path: "/codex-collaboration",
   ogDescription:
     "Connect local project folders so backend and CLI edits created with OpenAI Codex stay aligned with teammates using Cursor or VS Code.",
@@ -30,9 +30,9 @@ export const metadata: Metadata = buildPageMetadata({
 
 const FAQS: FaqEntry[] = [
   {
-    question: "How can I synchronize code between OpenAI Codex and Cursor?",
+    question: "How can my team use Codex and Cursor on the same project without constant Git push and pull?",
     answer:
-      "Connect each teammate's local project directory to the same Codiwi workspace. When a backend developer saves changes created in OpenAI Codex, compatible updates flow to the Cursor user's local project folder without manual copy-paste or temporary commits.",
+      "Start from the same Git revision and connect both local project folders to one Codiwi workspace. Codiwi syncs compatible saved files between the Codex and Cursor users so each teammate can test locally before opening a GitHub pull request.",
   },
   {
     question: "Does Codiwi integrate with OpenAI servers or replace Codex?",
@@ -58,12 +58,12 @@ export default function CodexCollaborationPage() {
 
       <SubpageHero
         eyebrow="Cross-environment Codex workflow"
-        title="Collaborate with OpenAI Codex"
-        titleMuted="alongside any editor."
-        description="When backend or infrastructure engineers run OpenAI Codex tasks while frontend teammates work in Cursor or VS Code, Codiwi bridges their authorized local project folders automatically."
+        title="Codex team collaboration"
+        titleMuted="with Cursor and VS Code"
+        description={FAQS[0].answer}
         primaryCta={{
-          label: "Inspect Real-Time Sync",
-          href: "/real-time-code-sync",
+          label: "Download Codiwi",
+          href: "/#download",
         }}
         secondaryCta={{
           label: "See Cursor Workflow",
@@ -83,6 +83,21 @@ export default function CodexCollaborationPage() {
       />
 
       <article className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-14 pb-16 space-y-14">
+        <section>
+          <SectionHeading
+            eyebrow="Setup"
+            title="Connect two local projects and verify the first sync"
+          />
+          <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-zinc-600">
+            <li>Check out the same Git revision on both machines. Open one copy in Cursor and run Codex in the other.</li>
+            <li>Connect the two project folders in Codiwi. Check the <code>.codesyncignore</code> rules before sharing files.</li>
+            <li>Have Codex update and save a test file. Check that the new content appears in Cursor’s local copy.</li>
+            <li>Run your project’s local tests. Review overlapping file changes if Codiwi flags them, then open a GitHub pull request when the work is ready.</li>
+          </ol>
+          <Link className="mt-4 inline-block text-sm font-medium underline underline-offset-4" href="/codiwi-vs-github">
+            Compare Codiwi and GitHub for live collaboration
+          </Link>
+        </section>
         <section>
           <SectionHeading
             eyebrow="Interactive split bridge"
@@ -157,8 +172,8 @@ export default function CodexCollaborationPage() {
           title="Connect Cursor frontend and Codex backend in one folder."
           description="Read our engineering guide on mixed-tool parallel collaboration or check real team use cases."
           primaryCta={{
-            label: "Cursor Collaboration",
-            href: "/cursor-collaboration",
+            label: "Download Codiwi",
+            href: "/#download",
           }}
           secondaryCta={{
             label: "AI Coding Collaboration",

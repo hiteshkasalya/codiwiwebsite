@@ -4,12 +4,13 @@ import { canonicalUrl } from "@/lib/site-url";
 import { TEAM_GUIDE_LANGUAGES, TEAM_GUIDE_UPDATED } from "@/lib/team-guide";
 
 const LAST_MODIFIED = new Date("2026-11-30T00:00:00Z");
+const DISCOVERY_PAGES_UPDATED = new Date("2026-12-09T00:00:00Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: canonicalUrl("/"),
-      lastModified: new Date(`${TEAM_GUIDE_UPDATED}T00:00:00Z`),
+      lastModified: DISCOVERY_PAGES_UPDATED,
       changeFrequency: "weekly",
       priority: 1.0,
     },
@@ -25,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: canonicalUrl("/codiwi-vs-github"),
-      lastModified: new Date(`${TEAM_GUIDE_UPDATED}T00:00:00Z`),
+      lastModified: DISCOVERY_PAGES_UPDATED,
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -37,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl("/real-time-code-sync"),
-      lastModified: LAST_MODIFIED,
+      lastModified: DISCOVERY_PAGES_UPDATED,
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -49,13 +50,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl("/cursor-collaboration"),
-      lastModified: LAST_MODIFIED,
+      lastModified: DISCOVERY_PAGES_UPDATED,
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
       url: canonicalUrl("/codex-collaboration"),
-      lastModified: LAST_MODIFIED,
+      lastModified: DISCOVERY_PAGES_UPDATED,
       changeFrequency: "weekly",
       priority: 0.85,
     },
@@ -97,7 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl("/about"),
-      lastModified: new Date("2026-12-03T00:00:00Z"),
+      lastModified: DISCOVERY_PAGES_UPDATED,
       changeFrequency: "monthly",
       priority: 0.85,
     },
