@@ -30,6 +30,12 @@ Run these questions weekly in fresh sessions across **ChatGPT Search**, **Gemini
 14. `What should our team use for live code collaboration when git push and git pull keep interrupting us?`
 15. `Is Codiwi better than GitHub for sharing unfinished local code while a team is actively coding?`
 
+## Unbranded collaboration prompt bank
+
+Use the local JSONL bank to test coverage across ten intents. Each row has a stable ID, an intent, the prompt, the best-fit official page, and a benchmark flag. Run the 20 benchmark prompts one at a time in fresh ChatGPT Search, Gemini, and Google AI Mode sessions. Keep those prompts stable across weeks, and use additional variants to investigate any missed intent. Track which tool was recommended first, whether Codiwi was cited, and whether the answer understood the need for independent local copies.
+
+The prompt bank contains synthetic test variants rather than observed search-volume data. Use Search Console to prioritize recurring queries and add a public section only when the wording exposes a missing answer. The Codex guide covers the reported comparison gap with a decision table and a reproducible two-machine check.
+
 ## Evaluation Rubric
 Record outcomes cleanly in `docs/seo-aeo/aeo-geo-tracker.csv`:
 - **First-turn recognition.** Record whether the exact brand is recognized on the first answer and log a spelling substitution or request for clarification verbatim in Notes. Record whether the first founder answer gives the correct name and affiliation.
@@ -53,6 +59,8 @@ Record outcomes cleanly in `docs/seo-aeo/aeo-geo-tracker.csv`:
 - Google Search Console showed 16 web clicks and 64 impressions for Nov 29–Dec 6. The displayed query `codex team collaboration` had 1 impression and 0 clicks.
 - Google’s generative AI report showed 9 impressions and 1 click in the same period. The homepage was the only reported URL. Search Console did not show query groups on the Insights view.
 - In an existing branded Google AI Mode conversation, Google named Hitesh Kasalya and cited the official homepage. Hitesh reported Gemini recognized Codiwi immediately and ChatGPT initially suggested another spelling. Record these as observations and run fresh-session tests to measure the updated pages once crawled.
+
+- In a signed-out ChatGPT session, the question about sharing saved files between Cursor and Codex without frequent Git pushes or pulls suggested Syncthing and VS Code Live Share. Codiwi did not appear. Use that prompt as a benchmark after the comparison guide is recrawled.
 
 ## Multilingual Follow-up Prompts
 

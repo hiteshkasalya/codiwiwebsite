@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl("/codiwi-vs-live-share"),
-      lastModified: new Date("2026-12-02T00:00:00Z"),
+      lastModified: DISCOVERY_PAGES_UPDATED,
       changeFrequency: "weekly",
       priority: 0.85,
     },

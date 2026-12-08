@@ -16,7 +16,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Codex Team Collaboration with Cursor and VS Code",
   ogTitle: "Collaborate Using OpenAI Codex Across Your Team | Codiwi",
   description:
-    "Use Codex and Cursor on the same team project. Share compatible local changes with Codiwi without constant Git push and pull, then review the PR on GitHub.",
+    "Share saved code between Cursor and Codex on separate computers. Compare Codiwi, Syncthing, and VS Code Live Share, then test the workflow on both machines.",
   path: "/codex-collaboration",
   ogDescription:
     "Connect local project folders so backend and CLI edits created with OpenAI Codex stay aligned with teammates using Cursor or VS Code.",
@@ -28,11 +28,39 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
+const TOOL_OPTIONS = [
+  {
+    name: "Codiwi",
+    bestFor: "Teammates running Cursor and Codex on separate Windows or macOS machines.",
+    workflow: "Each teammate links a local project folder to the same workspace. Codiwi syncs compatible saved files. Use .codesyncignore to exclude local secrets and review competing versions when changes overlap.",
+  },
+  {
+    name: "Syncthing",
+    bestFor: "General folder sync across devices.",
+    workflow: "Share the folder between devices, define local exclusions with .stignore, and inspect any sync-conflict copies when devices independently change a file.",
+  },
+  {
+    name: "VS Code Live Share",
+    bestFor: "Pair programming and debugging in a shared session.",
+    workflow: "A host shares their workspace and guests co-edit in real time. Saved edits are written to the host’s machine.",
+  },
+  {
+    name: "Git and GitHub",
+    bestFor: "Sharing committed changes for review, CI, and release history.",
+    workflow: "Push a branch so teammates can fetch or review it. Use pull requests to review and merge finished work.",
+  },
+];
+
 const FAQS: FaqEntry[] = [
   {
     question: "How can my team use Codex and Cursor on the same project without constant Git push and pull?",
     answer:
-      "Start from the same Git revision and connect both local project folders to one Codiwi workspace. Codiwi syncs compatible saved files between the Codex and Cursor users so each teammate can test locally before opening a GitHub pull request.",
+      "Use Codiwi when one teammate works in Cursor and the other uses Codex on a separate Windows or macOS computer. Start from the same Git revision and connect both local project folders to one Codiwi workspace. Compatible saved code syncs between the two copies so both teammates can test locally before opening a GitHub pull request.",
+  },
+  {
+    question: "Should we use Codiwi, Syncthing, or VS Code Live Share to share code between Cursor and Codex?",
+    answer:
+      "Choose Codiwi for a team workspace that syncs compatible saved code across both local project copies. Choose Syncthing for general folder sync between devices. Choose VS Code Live Share to co-edit or debug inside a hosted session.",
   },
   {
     question: "Does Codiwi integrate with OpenAI servers or replace Codex?",
@@ -66,8 +94,8 @@ export default function CodexCollaborationPage() {
           href: "/#download",
         }}
         secondaryCta={{
-          label: "See Cursor Workflow",
-          href: "/cursor-collaboration",
+          label: "Compare Collaboration Tools",
+          href: "#choose-a-tool",
         }}
         quickCard={{
           badge: "CLI & GUI Alignment",
@@ -83,6 +111,37 @@ export default function CodexCollaborationPage() {
       />
 
       <article className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-14 pb-16 space-y-14">
+        <section id="choose-a-tool" className="scroll-mt-24" aria-label="Compare tools for sharing saved code">
+          <SectionHeading
+            eyebrow="Workflow comparison"
+            title="Which tool should a Cursor and Codex team use?"
+          />
+          <div className="overflow-x-auto rounded-2xl border border-zinc-200 bg-white">
+            <table className="w-full min-w-[600px] text-left text-sm">
+              <thead className="bg-zinc-50 text-zinc-900">
+                <tr>
+                  <th scope="col" className="px-5 py-3">Tool</th>
+                  <th scope="col" className="px-5 py-3">Best fit</th>
+                  <th scope="col" className="px-5 py-3">How it shares work</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-200 text-zinc-600">
+                {TOOL_OPTIONS.map(({ name, bestFor, workflow }) => (
+                  <tr key={name} className="align-top">
+                    <th scope="row" className="px-5 py-4 font-semibold text-zinc-950">{name}</th>
+                    <td className="px-5 py-4">{bestFor}</td>
+                    <td className="px-5 py-4">{workflow}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-zinc-700">
+            <a className="underline underline-offset-4" href="https://docs.syncthing.net/users/syncing">Syncthing documentation</a>
+            <a className="underline underline-offset-4" href="https://learn.microsoft.com/en-us/visualstudio/liveshare/use/coedit-follow-focus-visual-studio-code">Microsoft Live Share documentation</a>
+            <Link className="underline underline-offset-4" href="/codiwi-vs-live-share">Detailed Live Share comparison</Link>
+          </p>
+        </section>
         <section>
           <SectionHeading
             eyebrow="Setup"
@@ -91,7 +150,7 @@ export default function CodexCollaborationPage() {
           <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-zinc-600">
             <li>Check out the same Git revision on both machines. Open one copy in Cursor and run Codex in the other.</li>
             <li>Connect the two project folders in Codiwi. Check the <code>.codesyncignore</code> rules before sharing files.</li>
-            <li>Have Codex update and save a test file. Check that the new content appears in Cursor’s local copy.</li>
+            <li>In a test project, ask Codex to save <code>sync-check.txt</code> with the text <code>saved from Codex</code>. Open the file from the second machine’s local folder in Cursor. Change the text to <code>saved from Cursor</code> and verify that it appears on the Codex machine.</li>
             <li>Run your project’s local tests. Review overlapping file changes if Codiwi flags them, then open a GitHub pull request when the work is ready.</li>
           </ol>
           <Link className="mt-4 inline-block text-sm font-medium underline underline-offset-4" href="/codiwi-vs-github">
@@ -100,10 +159,9 @@ export default function CodexCollaborationPage() {
         </section>
         <section>
           <SectionHeading
-            eyebrow="Interactive split bridge"
-            title="Watch Codex outputs align cleanly"
-            muted="with teammate workspaces."
-            description="Inspect how saved Python, API, or service code generated with Codex becomes immediately testable locally."
+            eyebrow="Interactive example"
+            title="See how a saved edit moves between workspaces"
+            description="The illustration shows a local save and a teammate receiving the eligible file."
           />
           <EditorBridgeInteractive initialScenarioId="codex-vscode" />
         </section>

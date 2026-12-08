@@ -20,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Codiwi vs VS Code Live Share for AI Coding Teams",
   ogTitle: "Codiwi vs VS Code Live Share: Cross-Editor Code Sync | Codiwi",
   description:
-    "Compare Codiwi and VS Code Live Share. See why mixed teams using Cursor, OpenAI Codex, Antigravity, Claude Code, and VS Code choose local folder sync over single-IDE sessions.",
+    "Compare Codiwi for sharing compatible saved files across local Cursor and Codex projects with VS Code Live Share for hosted co-editing and debugging.",
   path: "/codiwi-vs-live-share",
   ogDescription:
     "VS Code Live Share couples guests to a host VS Code session. Codiwi syncs authorized local project folders across Cursor, Codex, Antigravity, Claude Code, and VS Code.",
@@ -35,9 +35,9 @@ export const metadata: Metadata = buildPageMetadata({
 
 const MATRIX_ROWS = [
   {
-    feature: "Works across Cursor + OpenAI Codex + Antigravity + Claude Code + VS Code",
-    liveShare: "No — requires VS Code-compatible session hosting",
-    codiwi: "Yes — syncs at the local folder level below every editor or CLI",
+    feature: "How teammates connect",
+    liveShare: "A host shares a project and guests join the collaboration session",
+    codiwi: "Each teammate connects their local project folder to a shared Codiwi workspace",
   },
   {
     feature: "Each developer keeps their own local files & dev server",
@@ -55,9 +55,9 @@ const MATRIX_ROWS = [
     codiwi: "Local work continues unblocked; compatible updates reconcile on reconnect",
   },
   {
-    feature: "Individual AI subscriptions & extensions",
-    liveShare: "Session tied to host workspace environment",
-    codiwi: "Every developer keeps their own extensions, themes, and AI subscription",
+    feature: "Where saved changes are written",
+    liveShare: "Session edits are saved to the host’s machine",
+    codiwi: "Compatible saved files sync to each connected local folder",
   },
   {
     feature: "Git & GitHub independence",
@@ -73,9 +73,9 @@ const FAQS: FaqEntry[] = [
       "VS Code Live Share is designed for pair-programming inside a host's VS Code session. Codiwi connects authorized local project folders across different tools—so teammates using Cursor, OpenAI Codex, Google Antigravity, Claude Code, and VS Code all edit locally on their own machines while compatible saved changes stay synchronized.",
   },
   {
-    question: "Can VS Code Live Share connect Cursor, Codex, and Antigravity together?",
+    question: "Which tool fits two people using Cursor and Codex on separate computers?",
     answer:
-      "No. Terminal AI agents like OpenAI Codex or Claude Code, and mixed editor setups across Cursor, Antigravity, and VS Code, do not all run inside one shared Live Share host session. Codiwi operates at the local filesystem layer so every tool works natively.",
+      "Choose Codiwi when each developer needs a separate local project copy and compatible saved files should appear on both machines. Choose Live Share when both developers want to co-edit or debug one hosted workspace.",
   },
   {
     question: "What happens in Codiwi if one teammate closes their laptop?",
@@ -104,8 +104,7 @@ export default function CodiwiVsLiveSharePage() {
       <SubpageHero
         eyebrow="Cross-Editor Comparison"
         title="Codiwi vs VS Code Live Share"
-        titleMuted="Built for mixed AI editors, not one host IDE."
-        description="Live Share was built for pair-programming inside VS Code. Codiwi is built for teams of 2–4+ developers working across Cursor, OpenAI Codex, Google Antigravity, Claude Code, and VS Code on their own local machines."
+        description={FAQS[1].answer}
         primaryCta={{
           label: "Sign In with GitHub",
           href: siteConfig.nav.signInHref,
@@ -116,9 +115,9 @@ export default function CodiwiVsLiveSharePage() {
         }}
         quickCard={{
           badge: "Direct Answer",
-          title: "No host lock-in. Every AI tool stays local.",
+          title: "Codiwi syncs each teammate’s local copy",
           summary:
-            "Instead of streaming a host IDE session to guests, Codiwi synchronizes compatible saved files across authorized local folders.",
+            "Save a compatible change in Cursor or Codex and it can sync to your teammate’s connected local project folder.",
           points: [
             { label: "Editors", value: "Cursor, Codex, Antigravity, Claude, VS Code" },
             { label: "Offline Resilience", value: "Local coding continues if a peer sleeps" },
@@ -180,6 +179,12 @@ export default function CodiwiVsLiveSharePage() {
             >
               Codiwi vs GitHub →
             </Link>
+            <Link href="/codex-collaboration#choose-a-tool" className="font-medium text-zinc-900 underline underline-offset-4">
+              Compare tools for Cursor and Codex
+            </Link>
+            <a href="https://learn.microsoft.com/en-us/visualstudio/liveshare/use/coedit-follow-focus-visual-studio-code" className="font-medium text-zinc-900 underline underline-offset-4">
+              Microsoft Live Share documentation
+            </a>
             <Link
               href="/team-vibe-coding"
               className="font-medium text-zinc-900 underline underline-offset-4"

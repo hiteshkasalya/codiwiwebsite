@@ -87,6 +87,11 @@ assert.ok(home.querySelector('a[href="/about#founder"]'), "Homepage link to foun
 assert.ok(about.querySelector("#founder h2")?.text.includes("Hitesh Kasalya"), "Founder heading");
 assert.match(comparison.querySelector("main")?.text ?? "", /Codiwi is better suited than a GitHub push-and-pull workflow/);
 assert.match(codex.querySelector("h1")?.text ?? "", /Codex team collaboration/);
+const toolComparison = codex.querySelector("#choose-a-tool");
+assert.deepEqual(toolComparison?.querySelectorAll("tbody th").map((cell) => cell.text.trim()),
+  ["Codiwi", "Syncthing", "VS Code Live Share", "Git and GitHub"], "Visible tool comparison on the Codex page");
+assert.ok(toolComparison.querySelector('a[href="https://docs.syncthing.net/users/syncing"]'), "Syncthing source");
+assert.ok(toolComparison.querySelector('a[href="/codiwi-vs-live-share"]'), "Live Share comparison link");
 for (const page of [comparison, codex]) {
   assert.ok(page.querySelector('main a[href="/#download"]'), "Relevant download link");
 }
