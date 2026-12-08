@@ -127,7 +127,7 @@ export default function AboutPage() {
               {
                 label: "03 · Local-First Safety",
                 title: "Secrets stay on disk",
-                body: "Files matching .codiwiignore—such as .env*, *.pem, and credentials.json—never leave each developer's machine.",
+                body: "Files matching .codesyncignore—such as .env*, *.pem, and credentials.json—never leave each developer's machine.",
               },
             ].map((item) => (
               <div

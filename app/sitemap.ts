@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { BLOG_ARTICLES } from "@/lib/blog-data";
 import { canonicalUrl } from "@/lib/site-url";
+import { TEAM_GUIDE_LANGUAGES, TEAM_GUIDE_UPDATED } from "@/lib/team-guide";
 
 const LAST_MODIFIED = new Date("2026-11-30T00:00:00Z");
 
@@ -18,12 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    {
-      url: canonicalUrl("/team-vibe-coding"),
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
+    ...Object.values(TEAM_GUIDE_LANGUAGES).map(({ path }) => ({
+      url: canonicalUrl(path),
+      lastModified: new Date(`${TEAM_GUIDE_UPDATED}T00:00:00Z`),
+    })),
     {
       url: canonicalUrl("/codiwi-vs-github"),
       lastModified: new Date("2026-12-02T00:00:00Z"),

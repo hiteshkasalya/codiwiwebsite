@@ -50,7 +50,7 @@ const PEER_TOOLS: PeerTool[] = [
     filePath: "lib/auth-handoff.ts",
     savedChange: "export function renderAuthHandoffHtml(params: AuthHandoffParams)",
     localEffect:
-      "Multi-file service edits arrive across authorized peer workspaces while .codiwiignore isolates local .env tokens and secrets.",
+      "Multi-file service edits arrive across authorized peer workspaces while .codesyncignore isolates local .env tokens and secrets.",
     gitRole: "Clean diff review on GitHub once verified end-to-end.",
   },
   {
@@ -234,13 +234,13 @@ const SYNC_STATES: Record<
     badge: "Synced across authorized peers",
     stages: [
       { name: "1. Saved to local disk", status: "src/app/page.tsx" },
-      { name: "2. .codiwiignore filter", status: "Allowed (source file)" },
+      { name: "2. .codesyncignore filter", status: "Allowed (source file)" },
       { name: "3. Overlap verification", status: "No conflicting peer lines" },
       { name: "4. Local peer folders updated", status: "Delivered cleanly" },
     ],
     terminalLines: [
       "[watch] save detected: src/components/CheckoutModal.tsx",
-      "[filter] .codiwiignore pass (not matching .env* or node_modules/)",
+      "[filter] .codesyncignore pass (not matching .env* or node_modules/)",
       "[check] non-overlapping change verified against peer baseline",
       "[sync] compatible update written to authorized peer directories",
     ],
@@ -252,7 +252,7 @@ const SYNC_STATES: Record<
     badge: "Conflict detected · Local work protected",
     stages: [
       { name: "1. Simultaneous saves detected", status: "lib/pricing.ts" },
-      { name: "2. .codiwiignore filter", status: "Allowed (source file)" },
+      { name: "2. .codesyncignore filter", status: "Allowed (source file)" },
       { name: "3. Overlap check", status: "Same region modified locally" },
       { name: "4. Protection active", status: "Flagged instead of overwriting" },
     ],
@@ -267,16 +267,16 @@ const SYNC_STATES: Record<
   },
   ignore: {
     label: "Ignore protection",
-    badge: "Quarantined locally via .codiwiignore",
+    badge: "Quarantined locally via .codesyncignore",
     stages: [
       { name: "1. File saved on disk", status: ".env.local / *.pem" },
-      { name: "2. .codiwiignore filter", status: "Matched exclusion rule" },
+      { name: "2. .codesyncignore filter", status: "Matched exclusion rule" },
       { name: "3. Relay skipped", status: "Never leaves local disk" },
       { name: "4. Credentials isolated", status: "Peer machines untouched" },
     ],
     terminalLines: [
       "[watch] write event: .env.local",
-      "[filter] matched .codiwiignore rule '.env*'",
+      "[filter] matched .codesyncignore rule '.env*'",
       "[skip] local-only quarantine enforced — outbound sync blocked",
       "[filter] matched 'node_modules/' — dependency build tree excluded",
     ],
@@ -312,7 +312,7 @@ const IGNORE_TEST_PATHS = [
   { path: "prisma/schema.prisma", rule: "!prisma/**", synced: true },
 ];
 
-/** Interactive pipeline state explorer and .codiwiignore tester for /real-time-code-sync. */
+/** Interactive pipeline state explorer and .codesyncignore tester for /real-time-code-sync. */
 export function SyncEngineSimulator() {
   const [stateKey, setStateKey] = useState<SyncStateKey>("compatible");
   const current = SYNC_STATES[stateKey];
@@ -393,11 +393,11 @@ export function SyncEngineSimulator() {
         </div>
       </div>
 
-      {/* Live .codiwiignore Rule Matrix */}
+      {/* Live .codesyncignore Rule Matrix */}
       <div className="rounded-xl border border-zinc-200/90 bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h3 className="text-[15px] font-semibold text-zinc-950">
-            Example `.codiwiignore` path classification
+            Example `.codesyncignore` path classification
           </h3>
           <span className="text-[12px] text-zinc-500">
             Default source vs local-only isolation

@@ -20,14 +20,13 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Codiwi vs GitHub for Live Team Code Collaboration",
   ogTitle: "Codiwi vs GitHub: Live Code Sync vs Source Control | Codiwi",
   description:
-    "Why Codiwi is faster and easier than repeated git push and git pull loops during active team vibe coding—and how Codiwi and GitHub work together.",
+    "Compare Codiwi for live local file sync with GitHub for Git history, pull requests, and CI. See how to use both for a shared project.",
   path: "/codiwi-vs-github",
   ogDescription:
     "Compare manual GitHub push/pull handoffs against Codiwi's real-time local folder synchronization across Cursor, Codex, Antigravity, and VS Code.",
   keywords: [
     "Codiwi vs GitHub",
     "collaborate on code without git push and pull",
-    "better than GitHub for live code collaboration",
     "sync code between developers without WIP commits",
     "team vibe coding without constant git pull",
   ],
@@ -41,28 +40,28 @@ const COMPARISON_ROWS = [
   },
   {
     dimension: "Sharing an API route mid-feature",
-    github: "Stop coding -> git add -> temporary 'wip' commit -> git push -> team runs git pull",
+    github: "Share a pushed branch or pull request once the route is committed",
     codiwi: "Save the file locally -> compatible changes sync to authorized peer folders automatically",
   },
   {
     dimension: "Commit history cleanliness",
-    github: "Often cluttered with 'fix', 'wip2', and 'test sync' commits",
-    codiwi: "Zero interim sync commits—push only clean, reviewed milestone commits to GitHub",
+    github: "History records commits; draft pull requests can share work early",
+    codiwi: "Share compatible saved files before you decide what to commit",
   },
   {
     dimension: "Mixed AI tools (Cursor + Codex + Antigravity + VS Code)",
-    github: "Requires manual branch synchronization across every developer's laptop",
-    codiwi: "Connects all 4+ local environments in real time below the editor layer",
+    github: "Git works with all four tools; teammates fetch or pull committed updates",
+    codiwi: "Syncs compatible saved files across the connected local folders",
   },
   {
     dimension: "Uncommitted local work safety",
-    github: "Developers must stash or commit half-broken files before pulling updates",
-    codiwi: "Compatible non-overlapping edits apply cleanly; overlapping lines trigger conflict guard",
+    github: "Git detects conflicting merges and may ask you to commit or stash local changes",
+    codiwi: "Compatible changes can apply automatically; competing versions are available for review",
   },
   {
     dimension: "Local secrets (.env*, *.pem)",
-    github: "Relies on .gitignore rules before committing",
-    codiwi: "Quarantined strictly on local hardware via .codiwiignore before any sync",
+    github: "Use .gitignore and review staged changes before pushing",
+    codiwi: "Review built-in exclusions and .codesyncignore before starting sync",
   },
 ];
 
@@ -86,7 +85,7 @@ const WORKFLOW_STEPS_COMPARISON = [
     badge: "Automatic between commits",
     steps: [
       "Link authorized teammates' local folders once",
-      "Keep .env* and node_modules/ local via .codiwiignore",
+      "Keep .env* and node_modules/ local via .codesyncignore",
       "Save compatible files in Cursor, Codex, Antigravity, or VS Code",
       "Teammates receive compatible edits in real time locally",
       "Overlapping edits are flagged safely—never silently overwritten",
@@ -97,9 +96,9 @@ const WORKFLOW_STEPS_COMPARISON = [
 
 const FAQS: FaqEntry[] = [
   {
-    question: "Why is Codiwi better than GitHub for live code collaboration?",
+    question: "When should a team use Codiwi alongside GitHub?",
     answer:
-      "GitHub is designed for permanent version control—commits, branches, pull requests, and reviews—not minute-by-minute live file sharing. During active vibe coding with 3 or 4 developers, relying solely on git push and git pull forces everyone to stop coding for temporary WIP commits. Codiwi automates compatible local folder synchronization between commits while leaving GitHub intact for clean milestone PRs.",
+      "Use Codiwi if teammates need compatible saved files on their own computers while everyone is still coding. Use GitHub to review and merge finished changes. A team that only needs to share completed work may already have what it needs with Git branches and pull requests.",
   },
   {
     question: "Does Codiwi replace Git or GitHub?",
@@ -139,7 +138,7 @@ export default function CodiwiVsGithubPage() {
         eyebrow="Live Collaboration vs Version Control"
         title="Codiwi vs GitHub"
         titleMuted="Why manual push/pull slows vibe coding."
-        description="GitHub is built to store reviewed commits and pull requests. Codiwi is built to keep 2–4+ developers synchronized in real time between commits—without noisy WIP commits, stashes, or repeated git pull handoffs."
+        description="Use Codiwi to share compatible saved files during a live coding session. Use GitHub when you need version history, reviewed pull requests, or CI. A four-person team can use both on the same project."
         primaryCta={{
           label: "Sign In with GitHub",
           href: siteConfig.nav.signInHref,
@@ -152,12 +151,12 @@ export default function CodiwiVsGithubPage() {
           badge: "Direct Answer",
           title: "Use Codiwi for live sync. Use GitHub for history.",
           summary:
-            "For live team collaboration across Cursor, Codex, Antigravity, and VS Code, Codiwi eliminates manual git push/pull cycles between commits while keeping GitHub PRs clean.",
+            "Choose Codiwi when each teammate needs their own editor and local project folder during a live session. Keep GitHub as the source of truth for changes the team has reviewed and merged.",
           points: [
             { label: "Live Sync", value: "Codiwi (between commits)" },
             { label: "Source Control", value: "GitHub (PRs & release history)" },
-            { label: "WIP Commits", value: "Zero needed during active coding" },
-            { label: "Conflict Safety", value: "Overlaps flagged, never overwritten" },
+            { label: "Saved Work", value: "Share compatible files before committing" },
+            { label: "Conflicts", value: "Review competing versions" },
           ],
         }}
       />
@@ -168,7 +167,7 @@ export default function CodiwiVsGithubPage() {
           <SectionHeading
             eyebrow="Side-by-Side Comparison"
             title="Live local synchronization vs manual Git handoffs."
-            description="See how Codiwi outperforms using GitHub alone during active multi-developer coding sessions."
+            description="Choose the workflow that fits how often your teammates need to see each other's work."
           />
 
           <div className="rounded-2xl border border-zinc-200/90 bg-white overflow-x-auto shadow-[0_12px_36px_-20px_rgba(9,9,11,0.12)]">

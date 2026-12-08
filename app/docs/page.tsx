@@ -19,14 +19,14 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Documentation — Setup, OAuth & Local Sync",
   ogTitle: "Codiwi Documentation — Local Sync & GitHub Auth Gateway",
   description:
-    "Official Codiwi docs covering local folder sync, GitHub OAuth gateway setup, team invites, conflict detection, .codiwiignore rules, and FAQ.",
+    "Official Codiwi docs covering local folder sync, GitHub OAuth gateway setup, team invites, conflict detection, .codesyncignore rules, and FAQ.",
   path: "/docs",
   ogDescription:
-    "Architecture, GitHub Cloud Auth Gateway protocol, real-time local folder sync workflow, .codiwiignore rules, and troubleshooting.",
+    "Architecture, GitHub Cloud Auth Gateway protocol, real-time local folder sync workflow, .codesyncignore rules, and troubleshooting.",
   keywords: [
     "Codiwi documentation",
     "Codiwi GitHub OAuth",
-    ".codiwiignore",
+    ".codesyncignore",
     "Codiwi troubleshooting",
     "local code sync docs",
   ],
@@ -185,7 +185,7 @@ export default function DocsPage() {
           buildArticleSchema({
             title: "Codiwi Documentation",
             description:
-              "Technical overview, GitHub OAuth gateway reference, local synchronization workflow, .codiwiignore privacy controls, and FAQ for Codiwi.",
+              "Technical overview, GitHub OAuth gateway reference, local synchronization workflow, .codesyncignore privacy controls, and FAQ for Codiwi.",
             path: "/docs",
             datePublished: "2026-11-30",
             articleSection: "Documentation",
@@ -193,7 +193,7 @@ export default function DocsPage() {
               "Codiwi documentation",
               "local project sync",
               "GitHub OAuth gateway",
-              ".codiwiignore",
+              ".codesyncignore",
             ],
           }),
           buildFaqSchema(DOC_FAQS),
@@ -251,7 +251,7 @@ export default function DocsPage() {
                 },
                 {
                   eyebrow: "03 · Privacy",
-                  title: ".codiwiignore Controls",
+                  title: ".codesyncignore Controls",
                   desc: "Keep .env secrets and build caches strictly local.",
                   href: "#security",
                 },
@@ -600,7 +600,7 @@ export default function DocsPage() {
                       body: "Keeps GITHUB_CLIENT_SECRET strictly server-side during OAuth exchange and never stores tokens to disk.",
                     },
                     {
-                      title: "Granular .codiwiignore",
+                      title: "Granular .codesyncignore",
                       body: "Quarantines .env*, *.pem certificates, credentials, and build directories locally.",
                     },
                   ].map((item) => (
@@ -618,7 +618,7 @@ export default function DocsPage() {
               </div>
 
               <CopyableCodeBlock
-                filename=".codiwiignore"
+                filename=".codesyncignore"
                 label="Recommended baseline"
                 code={CODIWI_IGNORE_SNIPPET}
               />
@@ -643,7 +643,7 @@ export default function DocsPage() {
                   },
                   {
                     title: "Files skipped during sync",
-                    fix: "Inspect your local .codiwiignore rules to ensure source directories are not inadvertently filtered.",
+                    fix: "Inspect your local .codesyncignore rules to ensure source directories are not inadvertently filtered.",
                   },
                 ].map((item) => (
                   <div key={item.title} className="p-5">

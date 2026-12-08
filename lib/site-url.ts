@@ -1,12 +1,14 @@
 const PLACEHOLDER_URL = "https://yourdomain.com";
-const DEFAULT_FALLBACK_ORIGIN = "https://codiwi.com";
+const PRODUCTION_ORIGIN = "https://www.codiwi.com";
 
 function normalizeOrigin(raw: string): string {
   const cleaned = raw.trim().replace(/\/+$/, "");
   const withProtocol = /^https?:\/\//i.test(cleaned)
     ? cleaned
     : `https://${cleaned}`;
-  return withProtocol.replace(/^https?:\/\/www\.codiwi\.com$/i, DEFAULT_FALLBACK_ORIGIN);
+  return /^https?:\/\/(?:www\.)?codiwi\.com$/i.test(withProtocol)
+    ? PRODUCTION_ORIGIN
+    : withProtocol;
 }
 
 export function getCanonicalOrigin(): string {
@@ -15,17 +17,7 @@ export function getCanonicalOrigin(): string {
     return normalizeOrigin(configured);
   }
 
-  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (vercelProd) {
-    return normalizeOrigin(vercelProd);
-  }
-
-  const vercelUrl = process.env.VERCEL_URL?.trim();
-  if (vercelUrl) {
-    return normalizeOrigin(vercelUrl);
-  }
-
-  return DEFAULT_FALLBACK_ORIGIN;
+  return PRODUCTION_ORIGIN;
 }
 
 export function canonicalUrl(path = "/"): string {

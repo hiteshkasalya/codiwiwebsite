@@ -15,7 +15,7 @@ export const HOME_FAQS: FaqEntry[] = [
     question:
       "We are 3 or 4 developers vibe coding one project—how do we keep everyone synced in one place?",
     answer:
-      "Each teammate signs in with GitHub, links their own local project folder to the same Codiwi workspace, and keeps coding in their preferred tool (such as Cursor, OpenAI Codex, Google Antigravity, or VS Code) under their own AI subscription. Codiwi synchronizes compatible saved changes across all 3 or 4 machines in real time so everyone builds against the same live codebase.",
+      "Start from the same Git commit and assign folders for frontend, backend, auth, and database. Each approved teammate links their local folder to the same Codiwi workspace and works in their own editor. Codiwi syncs compatible saved files. Review the integrated change in a GitHub pull request.",
   },
   {
     question:
@@ -46,7 +46,7 @@ export const HOME_FAQS: FaqEntry[] = [
   {
     question: "Is Codiwi safe to install and use with private codebases?",
     answer:
-      "Yes. Codiwi is built around a local-first architecture where your source files stay on authorized team machines instead of a cloud repository database, does not train AI models on your code, isolates .env* secrets and keys locally via .codiwiignore, and handles GitHub authentication through a stateless server-side OAuth gateway. Windows is distributed cleanly via the Microsoft Store, and our Security & Safety page (/security) covers macOS installer verification and checksums.",
+      "Yes. Codiwi is built around a local-first architecture where your source files stay on authorized team machines instead of a cloud repository database, does not train AI models on your code, isolates .env* secrets and keys locally via .codesyncignore, and handles GitHub authentication through a stateless server-side OAuth gateway. Windows is distributed cleanly via the Microsoft Store, and our Security & Safety page (/security) covers macOS installer verification and checksums.",
   },
   {
     question: "Who builds Codiwi?",

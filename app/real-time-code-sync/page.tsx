@@ -33,7 +33,7 @@ const FAQS: FaqEntry[] = [
   {
     question: "How does Codiwi synchronize local project folders?",
     answer:
-      "Each developer connects their local workspace folder to an authorized Codiwi project. As compatible edits are saved to disk, Codiwi relays those updates to authorized teammates' local folders while ignoring patterns configured in .codiwiignore.",
+      "Each developer connects their local workspace folder to an authorized Codiwi project. As compatible edits are saved to disk, Codiwi relays those updates to authorized teammates' local folders while ignoring patterns configured in .codesyncignore.",
   },
   {
     question: "How does Codiwi handle overlapping file changes?",
@@ -61,7 +61,7 @@ const SYNC_ARCHITECTURE_PILLARS = [
   {
     eyebrow: "02 · Privacy filter",
     title: "Filesystem monitoring & ignore rules",
-    body: "Respects .codiwiignore rules—keeping .env*, private keys (*.pem), credentials, and build trees like node_modules or .next isolated locally.",
+    body: "Respects .codesyncignore rules—keeping .env*, private keys (*.pem), credentials, and build trees like node_modules or .next isolated locally.",
   },
   {
     eyebrow: "03 · Save relay",
@@ -120,17 +120,17 @@ export default function RealTimeCodeSyncPage() {
           badge: "Sync Guarantees",
           title: "Safe working-tree alignment",
           summary:
-            "Compatible saved changes sync cleanly across peers, secrets remain local via .codiwiignore, and Git commits remain intentional.",
+            "Compatible saved changes sync cleanly across peers, secrets remain local via .codesyncignore, and Git commits remain intentional.",
           points: [
             { label: "Sync trigger", value: "Compatible file saves on disk" },
-            { label: "Secrets filter", value: ".codiwiignore isolation" },
+            { label: "Secrets filter", value: ".codesyncignore isolation" },
             { label: "Conflict safety", value: "Preserve local buffer" },
           ],
         }}
       />
 
       <article className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-14 pb-16 space-y-16">
-        {/* Interactive Sync Pipeline & .codiwiignore Tester */}
+        {/* Interactive Sync Pipeline & .codesyncignore Tester */}
         <section>
           <SectionHeading
             eyebrow="Interactive pipeline"
@@ -165,7 +165,7 @@ export default function RealTimeCodeSyncPage() {
           </div>
         </section>
 
-        {/* Git Pull vs Codiwi Comparison & Copyable .codiwiignore */}
+        {/* Git Pull vs Codiwi Comparison & Copyable .codesyncignore */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 rounded-2xl border border-zinc-200/90 bg-surface-subtle p-6 sm:p-8">
             <h2 className="text-xl font-semibold text-zinc-950">
@@ -198,7 +198,7 @@ export default function RealTimeCodeSyncPage() {
 
           <div className="lg:col-span-5">
             <CopyableCodeBlock
-              filename=".codiwiignore"
+              filename=".codesyncignore"
               label="Local privacy rules"
               code={IGNORE_SNIPPET}
               variant="dark"

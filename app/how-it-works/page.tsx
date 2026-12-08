@@ -15,7 +15,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "How Codiwi Works — Local Folder Sync & Conflict Protection",
   ogTitle: "How Codiwi Works — Real-Time AI Coding Collaboration",
   description:
-    "Learn how Codiwi connects authorized teammates' local project folders across Cursor, OpenAI Codex, Antigravity, and VS Code using GitHub OAuth, .codiwiignore, and conflict detection.",
+    "Learn how Codiwi connects authorized teammates' local project folders across Cursor, OpenAI Codex, Antigravity, and VS Code using GitHub OAuth, .codesyncignore, and conflict detection.",
   path: "/how-it-works",
   ogDescription:
     "Step-by-step overview of how Codiwi authenticates via GitHub OAuth, links authorized local folders, synchronizes compatible saved edits, and protects overlapping changes.",
@@ -47,11 +47,11 @@ const STEPS = [
   },
   {
     step: "03",
-    title: "Invite teammates & configure .codiwiignore",
+    title: "Invite teammates & configure .codesyncignore",
     summary:
       "Share an invite with authorized teammates and keep environment secrets, credentials, and heavy build directories excluded locally.",
     detail:
-      "Files matching .codiwiignore—such as .env*, *.pem, credentials.json, node_modules/, and .next/—never leave your machine.",
+      "Files matching .codesyncignore—such as .env*, *.pem, credentials.json, node_modules/, and .next/—never leave your machine.",
   },
   {
     step: "04",
@@ -67,7 +67,7 @@ const FAQS: FaqEntry[] = [
   {
     question: "How does Codiwi work?",
     answer:
-      "Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments. Teammates authenticate via GitHub OAuth, link authorized local project folders, exclude secrets with .codiwiignore, and receive compatible saved changes across machines while overlapping edits are flagged for safe resolution.",
+      "Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments. Teammates authenticate via GitHub OAuth, link authorized local project folders, exclude secrets with .codesyncignore, and receive compatible saved changes across machines while overlapping edits are flagged for safe resolution.",
   },
   {
     question: "How does Codiwi differ from GitHub?",
@@ -117,7 +117,7 @@ export default function HowItWorksPage() {
           points: [
             { label: "Auth", value: "Stateless GitHub OAuth gateway" },
             { label: "Scope", value: "Authorized local project folders" },
-            { label: "Exclusions", value: ".codiwiignore keeps secrets local" },
+            { label: "Exclusions", value: ".codesyncignore keeps secrets local" },
             { label: "Safety", value: "Conflict detection protects local edits" },
           ],
         }}
@@ -242,7 +242,7 @@ export default function HowItWorksPage() {
         <CtaBanner
           eyebrow="Get Started"
           title="Ready to connect your team's local project folders?"
-          description="Download Codiwi for macOS or Windows, or review the complete setup and .codiwiignore documentation."
+          description="Download Codiwi for macOS or Windows, or review the complete setup and .codesyncignore documentation."
           primaryCta={{ label: "Download Desktop App", href: "/#download" }}
           secondaryCta={{ label: "Read Documentation", href: "/docs" }}
         />

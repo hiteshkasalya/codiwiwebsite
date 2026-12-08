@@ -241,7 +241,7 @@ export default function AiCodingCollaborationPage() {
                 },
                 {
                   a: "Reads and saves standard project files on disk",
-                  b: "Flags overlapping changes & isolates .env via .codiwiignore",
+                  b: "Flags overlapping changes & isolates .env via .codesyncignore",
                   c: "Enforces release history & team merge gates",
                 },
               ].map((row, i) => (
@@ -360,7 +360,7 @@ export default function AiCodingCollaborationPage() {
         <CtaBanner
           eyebrow="Explore further"
           title="Understand the local sync & conflict guard engine."
-          description="Inspect how saved files pass through .codiwiignore filtering, compatibility checks, and offline recovery."
+          description="Inspect how saved files pass through .codesyncignore filtering, compatibility checks, and offline recovery."
           primaryCta={{
             label: "Inspect Real-Time Sync",
             href: "/real-time-code-sync",

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { WINDOWS_MICROSOFT_STORE_URL } from "@/lib/desktop-release";
 import { canonicalUrl, getCanonicalOrigin } from "@/lib/site-url";
 
 export interface BreadcrumbItem {
@@ -79,10 +80,11 @@ export function buildSoftwareApplicationSchema() {
     url: origin,
     image: canonicalUrl("/opengraph-image"),
     downloadUrl: canonicalUrl("/#download"),
+    installUrl: WINDOWS_MICROSOFT_STORE_URL,
     releaseNotes: canonicalUrl("/docs#changelog"),
     publishingPrinciples: canonicalUrl("/security"),
     permissions:
-      "GitHub OAuth identity verification (read:user, user:email, repo) and authorized local project folder synchronization with .codiwiignore exclusions",
+      "GitHub OAuth identity verification (read:user, user:email, repo) and authorized local project folder synchronization with .codesyncignore exclusions",
     softwareHelp: {
       "@type": "WebPage",
       url: canonicalUrl("/docs"),
@@ -97,7 +99,7 @@ export function buildSoftwareApplicationSchema() {
       "Support for team workflows using Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code",
       "Conflict detection and local edit protection for overlapping modifications",
       "Stateless GitHub OAuth gateway and non-intrusive Git/GitHub compatibility",
-      "Granular .codiwiignore rules to keep secrets and build artifacts local",
+      "Granular .codesyncignore rules to keep secrets and build artifacts local",
     ],
     publisher: {
       "@id": `${origin}/#organization`,
@@ -139,6 +141,9 @@ export function buildArticleSchema(params: {
   path: string;
   datePublished: string;
   dateModified?: string;
+  language?: string;
+  imagePath?: string;
+  aboutSoftware?: boolean;
   keywords?: string[];
   articleSection?: string;
 }) {
@@ -150,8 +155,9 @@ export function buildArticleSchema(params: {
     headline: params.title,
     description: params.description,
     url,
-    inLanguage: "en-US",
-    image: canonicalUrl("/opengraph-image"),
+    inLanguage: params.language ?? "en-US",
+    image: canonicalUrl(params.imagePath ?? "/opengraph-image"),
+    ...(params.aboutSoftware ? { about: { "@id": `${origin}/#software` } } : {}),
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": url,

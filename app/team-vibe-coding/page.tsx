@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { SubpageLayout } from "@/components/SubpageLayout";
+import { TeamGuide } from "@/components/TeamGuide";
 import {
   CtaBanner,
   FaqAccordion,
@@ -12,7 +13,9 @@ import {
 import { MultiToolTopologyVisual } from "@/components/WorkflowVisuals";
 import { siteConfig } from "@/config/site";
 import { buildPageMetadata } from "@/lib/metadata";
+import { TEAM_GUIDE_UPDATED, TEAM_GUIDES, teamGuideAlternates } from "@/lib/team-guide";
 import {
+  buildArticleSchema,
   buildFaqSchema,
   buildSoftwareApplicationSchema,
   FaqEntry,
@@ -23,8 +26,9 @@ export const metadata: Metadata = buildPageMetadata({
   absoluteTitle: true,
   ogTitle: "How to Vibe Code Together as a Team | Codiwi",
   description:
-    "Learn how teams can collaborate on one software project using different AI coding tools. Connect your development workflow with Codiwi.",
+    "A four-person workflow for vibe coding one project with Cursor, Codex, Antigravity, or VS Code. Assign folders, verify your first sync, and review work on GitHub.",
   path: "/team-vibe-coding",
+  languages: teamGuideAlternates(),
   ogDescription:
     "Four developers, four different AI coding environments (Cursor, Codex, Google Antigravity, VS Code), one shared project. See how Codiwi keeps compatible saved changes synchronized.",
   keywords: [
@@ -99,7 +103,7 @@ const WORKFLOW_STEPS = [
     step: "03",
     title: "Select your local project folder",
     detail:
-      "Point Codiwi at the local project directory on your machine (for example, your cloned repository folder) and configure .codiwiignore so secrets like .env*, *.pem, credentials.json, and heavy folders like node_modules/ stay strictly local.",
+      "Point Codiwi at the local project directory on your machine (for example, your cloned repository folder) and configure .codesyncignore so secrets like .env*, *.pem, credentials.json, and heavy folders like node_modules/ stay strictly local.",
     note: "Every AI coding editor reads and writes standard files inside this local directory.",
   },
   {
@@ -163,12 +167,12 @@ const FAQS: FaqEntry[] = [
     question:
       "How can we share code between different AI coding environments?",
     answer:
-      "Instead of pasting snippets in chat or pushing noisy temporary Git commits, connect each teammate's local project directory to a shared Codiwi workspace. Compatible saved edits sync across authorized folders, while .codiwiignore keeps local .env secrets and build caches excluded.",
+      "Instead of pasting snippets in chat or pushing noisy temporary Git commits, connect each teammate's local project directory to a shared Codiwi workspace. Compatible saved edits sync across authorized folders, while .codesyncignore keeps local .env secrets and build caches excluded.",
   },
   {
     question: "How does Codiwi synchronize saved changes?",
     answer:
-      "Codiwi links authorized teammates' local project folders and synchronizes compatible saved file modifications between machines while respecting .codiwiignore exclusions. It operates between Git commits so local editors and dev servers reflect current project state.",
+      "Codiwi links authorized teammates' local project folders and synchronizes compatible saved file modifications between machines while respecting .codesyncignore exclusions. It operates between Git commits so local editors and dev servers reflect current project state.",
   },
   {
     question: "What happens when two developers edit the same file?",
@@ -204,6 +208,15 @@ export default function TeamVibeCodingPage() {
       <JsonLd
         data={[
           buildSoftwareApplicationSchema(),
+          buildArticleSchema({
+            title: TEAM_GUIDES.en.title,
+            description: TEAM_GUIDES.en.answer,
+            path: "/team-vibe-coding",
+            datePublished: "2026-11-30",
+            dateModified: TEAM_GUIDE_UPDATED,
+            imagePath: "/team-project-sync.png",
+            aboutSoftware: true,
+          }),
           buildFaqSchema(FAQS),
         ]}
       />
@@ -235,6 +248,8 @@ export default function TeamVibeCodingPage() {
       />
 
       <div className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-14 pb-16 space-y-20">
+        <TeamGuide language="en" />
+
         {/* Scenario Breakdown */}
         <section>
           <SectionHeading

@@ -123,7 +123,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         bullets: [
           "Keep request/response interfaces in dedicated shared schema or contract files.",
           "Divide routes and UI views by feature directory before parallel sprint sessions.",
-          "Configure .codiwiignore early so .env secrets and OS/build folders stay strictly local.",
+          "Configure .codesyncignore early so .env secrets and OS/build folders stay strictly local.",
         ],
         codeExample: {
           filename: "workspace-map.txt",
@@ -154,7 +154,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: "Are secrets like .env files copied between teammates?",
         answer:
-          "No. Rules in .codiwiignore exclude .env*, certificates, credentials, and build directories like node_modules/ so local secrets never leave your machine.",
+          "No. Rules in .codesyncignore exclude .env*, certificates, credentials, and build directories like node_modules/ so local secrets never leave your machine.",
       },
     ],
     relatedLinks: [
@@ -313,7 +313,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         bullets: [
           "Zero forced migration away from Cursor, Codex CLI, Antigravity, or VS Code.",
           "Local compilers, hot-reload servers, and database containers run at full hardware speed.",
-          "Private configuration files (.env*, PEM keys) stay strictly quarantined via .codiwiignore.",
+          "Private configuration files (.env*, PEM keys) stay strictly quarantined via .codesyncignore.",
         ],
       },
       {
@@ -323,7 +323,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           "Combining selective exclude lists with conservative conflict protection keeps both your credentials and your unsaved edits secure.",
         ],
         codeExample: {
-          filename: ".codiwiignore",
+          filename: ".codesyncignore",
           label: "Local secret quarantine",
           code: `.env*\n*.pem\ncredentials.json\nnode_modules/\n.next/`,
         },
@@ -333,7 +333,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: "What is the benefit of local folder sync vs a cloud browser IDE?",
         answer:
-          "Local sync lets every engineer keep their fast desktop editor, local terminal, and native toolchain while keeping source files aligned—and keeps local secrets quarantined on hardware via .codiwiignore.",
+          "Local sync lets every engineer keep their fast desktop editor, local terminal, and native toolchain while keeping source files aligned—and keeps local secrets quarantined on hardware via .codesyncignore.",
       },
     ],
     relatedLinks: [
@@ -357,7 +357,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: "Step 1: Agree on repository directory ownership",
         paragraphs: [
-          "Clone the same GitHub repository locally and verify each teammate uses matching ignore rules in .codiwiignore so local build outputs, temporary lock caches, and secret .env* files never cross machines.",
+          "Clone the same GitHub repository locally and verify each teammate uses matching ignore rules in .codesyncignore so local build outputs, temporary lock caches, and secret .env* files never cross machines.",
           "Clearly separating UI directories from API route modules minimizes overlapping edits while both sides move at AI speed.",
         ],
       },
@@ -412,7 +412,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: "Stage 1 & 2: Filesystem watching paired with strict ignore filtering",
         paragraphs: [
-          "Codiwi observes files saved inside an authorized local project root. Before any change leaves your machine, local filter rules check .codiwiignore so credentials (.env*), keys (*.pem), and generated caches (node_modules/, .next/, dist/) stay isolated locally.",
+          "Codiwi observes files saved inside an authorized local project root. Before any change leaves your machine, local filter rules check .codesyncignore so credentials (.env*), keys (*.pem), and generated caches (node_modules/, .next/, dist/) stay isolated locally.",
           "Because synchronization listens at the operating system folder boundary rather than inside a single editor plugin, it works consistently across Cursor, Codex, Antigravity, and VS Code.",
         ],
       },
@@ -435,7 +435,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         codeExample: {
           filename: "sync-lifecycle.txt",
           label: "Four pipeline stages",
-          code: `Save to disk -> .codiwiignore check -> Compatibility check -> Apply OR Conflict Guard`,
+          code: `Save to disk -> .codesyncignore check -> Compatibility check -> Apply OR Conflict Guard`,
         },
       },
     ],
@@ -530,7 +530,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         bullets: [
           "Separate shared interfaces from implementation components to reduce single-file hot spots.",
           "Sync early on compatible edits so drift never accumulates across an entire workday.",
-          "Keep .codiwiignore updated for environment overrides and local scratch files.",
+          "Keep .codesyncignore updated for environment overrides and local scratch files.",
         ],
         codeExample: {
           filename: "modular-ownership.txt",
@@ -605,16 +605,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "is-codiwi-safe-security-privacy-and-local-first-sync",
     title:
-      "Is Codiwi Safe? Local-First Architecture, .codiwiignore, and Installer Trust",
+      "Is Codiwi Safe? Local-First Architecture, .codesyncignore, and Installer Trust",
     seoTitle: "Is Codiwi Safe? Security, Privacy & Installer Guide",
     description:
-      "How Codiwi protects your source code and credentials with local-first synchronization, .codiwiignore isolation, stateless GitHub OAuth, and installer verification.",
+      "How Codiwi protects your source code and credentials with local-first synchronization, .codesyncignore isolation, stateless GitHub OAuth, and installer verification.",
     category: "Security & Trust",
     publishedAt: "2026-12-01",
     readTime: "6 min read",
     primaryKeyword: "is Codiwi safe",
     summary:
-      "Codiwi is a local-first code collaboration and synchronization tool that keeps source code on authorized team machines, excludes .env secrets via .codiwiignore, never trains AI models on your code, and authenticates through a stateless GitHub OAuth gateway.",
+      "Codiwi is a local-first code collaboration and synchronization tool that keeps source code on authorized team machines, excludes .env secrets via .codesyncignore, never trains AI models on your code, and authenticates through a stateless GitHub OAuth gateway.",
     sections: [
       {
         heading: "Local-first architecture keeps code under your control",
@@ -624,9 +624,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
       },
       {
-        heading: "How .codiwiignore isolates secrets and local credentials",
+        heading: "How .codesyncignore isolates secrets and local credentials",
         paragraphs: [
-          "Sensitive configuration files should never leave your laptop. Before connecting a shared folder, teams configure .codiwiignore to keep environment files, certificates, credentials, and dependency trees strictly local.",
+          "Sensitive configuration files should never leave your laptop. Before connecting a shared folder, teams configure .codesyncignore to keep environment files, certificates, credentials, and dependency trees strictly local.",
         ],
         bullets: [
           ".env and .env.* stay quarantined on each developer's own machine.",
@@ -634,7 +634,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           "Heavy local folders (node_modules/, .next/, dist/) stay excluded.",
         ],
         codeExample: {
-          filename: ".codiwiignore",
+          filename: ".codesyncignore",
           label: "Local secret exclusions",
           code: `.env\n.env.*\n*.pem\n*.key\ncredentials.json\nnode_modules/\n.next/\ndist/`,
         },

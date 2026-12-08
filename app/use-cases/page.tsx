@@ -125,7 +125,7 @@ const USE_CASE_FAQS: FaqEntry[] = [
   {
     question: "Can teammates keep separate local secrets while syncing code?",
     answer:
-      "Yes. Rules in .codiwiignore ensure local .env* files, keys, and heavy build dependencies remain quarantined strictly on each teammate's laptop.",
+      "Yes. Rules in .codesyncignore ensure local .env* files, keys, and heavy build dependencies remain quarantined strictly on each teammate's laptop.",
   },
 ];
 

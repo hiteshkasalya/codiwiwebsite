@@ -5,7 +5,7 @@
   - `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, and `*`.
 - **`GPTBot` Decision (Documented):**
   - `OAI-SearchBot` controls ChatGPT Search retrieval/citations; `GPTBot` controls OpenAI model-training crawling.
-  - Currently `GPTBot` is allowed on public marketing & docs pages (and blocked on `/api/` and `/_next/`) to maximize early category recognition for a brand-new product.
+  - Currently `GPTBot` is allowed on public pages and static assets under the site's training policy, and blocked on `/api/`. This setting is independent of ChatGPT Search.
   - To opt out of model training later while preserving ChatGPT Search discovery, edit the `GPTBot` rule in `app/robots.ts` to `disallow: "/"`.
 - **Protected Private/Auth Endpoints (`/api/*`):**
   - Disallowed in `robots.ts` AND enforced via HTTP header `X-Robots-Tag: noindex, nofollow, noarchive` in `next.config.ts`, `app/api/auth/github/route.ts`, and `lib/auth-handoff.ts`.
@@ -16,7 +16,7 @@
 
 ### A. Vercel Environment Variables
 Set inside **Vercel Dashboard -> Settings -> Environment Variables**:
-- `NEXT_PUBLIC_SITE_URL` = `https://your-production-domain.com` (critical: drives `<link rel="canonical">`, `robots.txt`, `sitemap.xml`, and JSON-LD URLs!)
+- The production canonical origin is `https://www.codiwi.com`, matching the apex-to-www redirect. For another domain, configure `NEXT_PUBLIC_SITE_URL` before building.
 - `GITHUB_CLIENT_ID` & `GITHUB_CLIENT_SECRET` (for GitHub OAuth gateway)
 - Optional verification & telemetry:
   - `NEXT_PUBLIC_GSC_VERIFICATION` (Google Search Console HTML tag token)
@@ -26,17 +26,18 @@ Set inside **Vercel Dashboard -> Settings -> Environment Variables**:
 ### B. Google Search Console
 1. Open [Google Search Console](https://search.google.com/search-console) -> **Add property** (Domain or URL prefix).
 2. Add your verification token via DNS TXT or set `NEXT_PUBLIC_GSC_VERIFICATION` in Vercel and redeploy.
-3. Submit sitemap: `https://your-production-domain.com/sitemap.xml`.
+3. Submit `https://www.codiwi.com/sitemap.xml`.
 4. Use **URL Inspection** on `/` and `/ai-coding-collaboration` to verify live HTML, canonical URL, and mobile usability.
 
 ### C. Bing Webmaster Tools & IndexNow
 1. Open [Bing Webmaster Tools](https://www.bing.com/webmasters) -> import from GSC or verify via `NEXT_PUBLIC_BING_VERIFICATION`.
-2. Submit `https://your-production-domain.com/sitemap.xml`.
-3. For IndexNow: generate a 32-char hex key, place `<key>.txt` containing that exact key inside `public/<key>.txt`, deploy, and run:
+2. Submit `https://www.codiwi.com/sitemap.xml`.
+3. After deploying, submit changed pages through IndexNow. The command checks the live key file and sitemap first:
    ```bash
-   NEXT_PUBLIC_SITE_URL=https://your-production-domain.com INDEXNOW_API_KEY=<key> node scripts/submit-indexnow.mjs
+   node scripts/submit-indexnow.mjs /team-vibe-coding /es/programar-en-equipo-con-ia /hi/team-vibe-coding
    ```
    *(Note: Submitting URLs requests fast discovery; it does not guarantee indexing.)*
+4. On a different host, set `NEXT_PUBLIC_SITE_URL` and `INDEXNOW_API_KEY` and publish the matching verification file first. Run without paths only for a site-wide change.
 
 ### D. Analytics Events to Compare Over Time (GA4 / Search Console)
 - Search Console: Organic impressions, clicks, query mix (branded `"codiwi"` vs non-branded `"AI coding collaboration"`), indexed page count, crawl errors.

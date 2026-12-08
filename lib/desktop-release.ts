@@ -1,7 +1,7 @@
 export const DEFAULT_DESKTOP_RELEASE_VERSION = "0.1.13";
 
 export const WINDOWS_MICROSOFT_STORE_URL =
-  "https://apps.microsoft.com/detail/9P1LC3GLVMSB?hl=en-us&gl=IN&ocid=pdpshare";
+  "https://apps.microsoft.com/detail/9p1lc3glvmsb";
 
 export type DesktopDownloadTarget =
   | "windows_x64"

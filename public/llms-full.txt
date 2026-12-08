@@ -33,7 +33,7 @@ Without local workspace synchronization, teams of 3 or 4 developers fall back on
 - **GitHub OAuth Flow (Implemented):**
   - `GET /api/auth/github` generates CSRF state, sets HTTP-only `codesync_oauth_state` cookie, sets `X-Robots-Tag: noindex, nofollow, noarchive`, and redirects to GitHub OAuth (`read:user user:email repo`).
   - `GET /api/auth/callback` validates CSRF state, exchanges `code` server-side with `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`, fetches verified GitHub user metadata, and renders a non-indexed client handoff shell returning a session token via deep link (`codiwi://auth?token=...`).
-- **Privacy & Ignore Controls (`.codiwiignore`):**
+- **Privacy & Ignore Controls (`.codesyncignore`):**
   - Developers exclude sensitive local files such as `.env*`, `*.pem`, `credentials.json`, and heavy dependencies (`node_modules/`, `.next/`, `dist/`) so they stay strictly local.
 
 ## 5. Core Public Pages & URLs
@@ -43,14 +43,14 @@ Without local workspace synchronization, teams of 3 or 4 developers fall back on
 - `/codiwi-vs-github` — Comparison: why Codiwi outperforms manual `git push`/`git pull` WIP loops between commits while preserving GitHub PRs
 - `/codiwi-vs-live-share` — Comparison: cross-editor local folder sync across Cursor, Codex, Antigravity, Claude Code, and VS Code vs VS Code Live Share
 - `/real-time-code-sync` — Deep dive into folder sync, ignore patterns, conflict detection, offline reconnect, and Git coexistence
-- `/how-it-works` — Step-by-step workflow: GitHub OAuth handoff, local folder selection, `.codiwiignore`, and conflict protection
+- `/how-it-works` — Step-by-step workflow: GitHub OAuth handoff, local folder selection, `.codesyncignore`, and conflict protection
 - `/cursor-collaboration` — Workflows for multiple developers using Cursor with or without mixed tools
 - `/codex-collaboration` — Workflows for developers pairing OpenAI Codex backend/CLI edits with team editors
 - `/antigravity-collaboration` — Workflows for teams pairing Google Antigravity with Cursor, Codex, and VS Code
 - `/claude-code-collaboration` — Workflows for bridging Claude Code terminal edits to GUI editor teammates
 - `/use-cases` — College capstones, 24–48 hour hackathons, startups, frontend/backend pairs, and AI-native teams
 - `/docs` — Full documentation, GitHub OAuth reference, security details, troubleshooting, FAQ, changelog, and terms
-- `/security` — Security & safety verification ("Is Codiwi Safe?"): local-first code isolation, `.codiwiignore`, OAuth scopes, Microsoft Store Windows release, and macOS Gatekeeper checksum verification
+- `/security` — Security & safety verification ("Is Codiwi Safe?"): local-first code isolation, `.codesyncignore`, OAuth scopes, Microsoft Store Windows release, and macOS Gatekeeper checksum verification
 - `/privacy` — Official Privacy Policy covering data collection, local filesystem access, encryption, telemetry, retention, third-party services, and Microsoft Store disclosures
 - `/about` — Product overview and founder profile (Hitesh Kasalya)
 - `/blog` — Engineering articles and practical collaboration patterns

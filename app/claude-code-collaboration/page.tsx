@@ -73,10 +73,10 @@ export default function ClaudeCodeCollaborationPage() {
           badge: "CLI-to-GUI Sync",
           title: "Bridge terminal saves to GUI workspaces",
           summary:
-            "Every terminal save passes through .codiwiignore filtering and overlap verification before applying to authorized peer folders.",
+            "Every terminal save passes through .codesyncignore filtering and overlap verification before applying to authorized peer folders.",
           points: [
             { label: "Sync Model", value: "Local directory watching" },
-            { label: "Secrets Rule", value: ".codiwiignore keeps .env* local" },
+            { label: "Secrets Rule", value: ".codesyncignore keeps .env* local" },
             { label: "Affiliation", value: "Independent (not Anthropic)" },
           ],
         }}
@@ -88,7 +88,7 @@ export default function ClaudeCodeCollaborationPage() {
             eyebrow="Lifecycle & Safety"
             title="Inspect how CLI file writes sync safely"
             muted="with conflict protection."
-            description="Switch between compatible saves, overlapping edit protection, .codiwiignore isolation, and offline reconnect."
+            description="Switch between compatible saves, overlapping edit protection, .codesyncignore isolation, and offline reconnect."
           />
           <SyncEngineSimulator />
         </section>
@@ -126,7 +126,7 @@ export default function ClaudeCodeCollaborationPage() {
         <CtaBanner
           eyebrow="Terminal & GUI Aligned"
           title="Keep CLI agents and visual editors synced on one project."
-          description="Explore how Codiwi complements GitHub or review our security and .codiwiignore controls."
+          description="Explore how Codiwi complements GitHub or review our security and .codesyncignore controls."
           primaryCta={{
             label: "Codiwi vs GitHub",
             href: "/codiwi-vs-github",

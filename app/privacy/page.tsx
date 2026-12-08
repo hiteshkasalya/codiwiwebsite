@@ -137,7 +137,7 @@ const PRIVACY_FAQS: FaqEntry[] = [
   {
     question: "What local files does the Microsoft Store / Windows desktop app access?",
     answer:
-      "Codiwi only reads and writes project files inside local directories that you explicitly select, create, or connect, plus its own local configuration/cache directories. Built-in security filters and .codesyncignore (.codiwiignore) exclude common secret files (.env*, *.pem, *.key, credentials) and build folders (node_modules/, .git/, dist/).",
+      "Codiwi only reads and writes project files inside local directories that you explicitly select, create, or connect, plus its own local configuration/cache directories. Built-in security filters and .codesyncignore exclude common secret files (.env*, *.pem, *.key, credentials) and build folders (node_modules/, .git/, dist/).",
   },
   {
     question: "How can I delete my data or revoke access?",
@@ -394,12 +394,8 @@ export default function PrivacyPolicyPage() {
                 ), alongside custom rules in{" "}
                 <code className="font-mono text-xs bg-zinc-100 px-1 py-0.5 rounded text-zinc-900">
                   .codesyncignore
-                </code>{" "}
-                (documented as{" "}
-                <code className="font-mono text-xs bg-zinc-100 px-1 py-0.5 rounded text-zinc-900">
-                  .codiwiignore
                 </code>
-                ). Any other non-ignored file up to 2 MB in a connected project folder may be read and synced to approved teammates.
+                . Any other non-ignored file up to 2 MB in a connected project folder may be read and synced to approved teammates.
               </p>
             </div>
 

@@ -27,17 +27,17 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Is Codiwi Safe? Security, Privacy & Installer Verification",
   ogTitle: "Is Codiwi Safe? Security, Privacy & Trust | Codiwi",
   description:
-    "Learn how Codiwi protects your source code, local secrets, and GitHub account. Understand local-first sync, .codiwiignore isolation, Microsoft Store distribution, and macOS installer verification.",
+    "Learn how Codiwi protects your source code, local secrets, and GitHub account. Understand local-first sync, .codesyncignore isolation, Microsoft Store distribution, and macOS installer verification.",
   path: "/security",
   ogDescription:
-    "Transparent breakdown of Codiwi's local-first sync architecture, stateless GitHub OAuth gateway, .codiwiignore secret isolation, Microsoft Store Windows release, and macOS Gatekeeper guidance.",
+    "Transparent breakdown of Codiwi's local-first sync architecture, stateless GitHub OAuth gateway, .codesyncignore secret isolation, Microsoft Store Windows release, and macOS Gatekeeper guidance.",
   keywords: [
     "is Codiwi safe",
     "Codiwi security",
     "Codiwi privacy",
     "Codiwi Microsoft Store",
     "Codiwi macOS Gatekeeper",
-    ".codiwiignore security",
+    ".codesyncignore security",
   ],
 });
 
@@ -57,7 +57,7 @@ const SECURITY_FAQS: FaqEntry[] = [
   {
     question: "Is Codiwi safe to install and use on private codebases?",
     answer:
-      "Codiwi is designed around a local-first workflow where source files stay on authorized teammates' machines rather than being stored in a cloud repository database. Sensitive files such as .env*, *.pem, and credentials.json are excluded locally via .codiwiignore, and GitHub sign-in runs through a stateless server-side OAuth gateway.",
+      "Codiwi is designed around a local-first workflow where source files stay on authorized teammates' machines rather than being stored in a cloud repository database. Sensitive files such as .env*, *.pem, and credentials.json are excluded locally via .codesyncignore, and GitHub sign-in runs through a stateless server-side OAuth gateway.",
   },
   {
     question:
@@ -80,7 +80,7 @@ const SECURITY_FAQS: FaqEntry[] = [
     question:
       "How does Codiwi prevent .env files, API keys, and secrets from syncing?",
     answer:
-      "Codiwi uses .codiwiignore rules so environment files (.env, .env.*), private keys (*.pem, *.key), credentials.json, and dependency/build folders (node_modules/, .next/, dist/) remain strictly on your local disk and are excluded from workspace synchronization.",
+      "Codiwi uses .codesyncignore rules so environment files (.env, .env.*), private keys (*.pem, *.key), credentials.json, and dependency/build folders (node_modules/, .next/, dist/) remain strictly on your local disk and are excluded from workspace synchronization.",
   },
   {
     question:
@@ -104,7 +104,7 @@ export default function SecurityPage() {
           buildArticleSchema({
             title: "Is Codiwi Safe? Security, Privacy & Installer Verification",
             description:
-              "Technical security and privacy overview for Codiwi: local-first synchronization, .codiwiignore secret isolation, stateless GitHub OAuth gateway, and installer verification.",
+              "Technical security and privacy overview for Codiwi: local-first synchronization, .codesyncignore secret isolation, stateless GitHub OAuth gateway, and installer verification.",
             path: "/security",
             datePublished: "2026-12-01",
             articleSection: "Security & Trust",
@@ -112,7 +112,7 @@ export default function SecurityPage() {
               "is Codiwi safe",
               "Codiwi security",
               "local-first code sync",
-              ".codiwiignore",
+              ".codesyncignore",
             ],
           }),
           buildFaqSchema(SECURITY_FAQS),
@@ -123,7 +123,7 @@ export default function SecurityPage() {
         eyebrow="Security, Privacy & Trust"
         title="Is Codiwi Safe?"
         titleMuted="Local-first by architecture."
-        description="Codiwi is built so your source code and secrets stay on authorized team hardware. Review exactly what data Codiwi accesses, how .codiwiignore isolates credentials, Microsoft Store Windows verification, and macOS installer checksums."
+        description="Codiwi is built so your source code and secrets stay on authorized team hardware. Review exactly what data Codiwi accesses, how .codesyncignore isolates credentials, Microsoft Store Windows verification, and macOS installer checksums."
         primaryCta={{
           label: "Read Security Docs",
           href: "/docs#security",
@@ -139,7 +139,7 @@ export default function SecurityPage() {
             "Codiwi is a local project synchronization tool—not an AI training pipeline or cloud code host.",
           points: [
             { label: "Source Storage", value: "Local hardware (no cloud repo DB)" },
-            { label: "Secrets Rule", value: ".codiwiignore isolates .env* & keys" },
+            { label: "Secrets Rule", value: ".codesyncignore isolates .env* & keys" },
             { label: "Auth Flow", value: "Stateless GitHub OAuth + CSRF check" },
             { label: "Conflict Guard", value: "Never silently overwrites overlaps" },
           ],
@@ -164,7 +164,7 @@ export default function SecurityPage() {
               },
               {
                 label: "02 · Credential Isolation",
-                title: ".codiwiignore keeps secrets local",
+                title: ".codesyncignore keeps secrets local",
                 body: "Environment variables (.env, .env.*), private certificates (*.pem), credentials.json, and build caches like node_modules/ stay strictly on your own disk.",
               },
               {
@@ -309,22 +309,22 @@ export default function SecurityPage() {
               </li>
               <li>
                 Inspect and customize your{" "}
-                <code className="font-mono text-zinc-900">.codiwiignore</code>{" "}
+                <code className="font-mono text-zinc-900">.codesyncignore</code>{" "}
                 file before connecting a local workspace directory.
               </li>
             </ul>
           </div>
         </section>
 
-        {/* .codiwiignore Baseline */}
+        {/* .codesyncignore Baseline */}
         <section className="space-y-5">
           <SectionHeading
             eyebrow="Local Isolation"
-            title="Baseline .codiwiignore configuration."
+            title="Baseline .codesyncignore configuration."
             description="Exclude secrets, private keys, and local dependency trees before linking your project folder."
           />
           <CopyableCodeBlock
-            filename=".codiwiignore"
+            filename=".codesyncignore"
             label="Recommended exclusions"
             code={CODIWI_IGNORE_BASELINE}
             variant="dark"

@@ -210,9 +210,9 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                 </span>
               </h1>
               <p className="mt-4 sm:mt-6 text-[15.5px] sm:text-xl text-zinc-600 max-w-2xl mx-auto font-normal leading-relaxed">
-                Build with Codex, Antigravity, Cursor or your favorite coding
-                environment. Codiwi connects your team and keeps everyone&apos;s
-                local project synchronized in real time.
+                Build one project with Cursor, Codex, Antigravity, or VS Code.
+                Codiwi syncs compatible saved files across your team&apos;s local
+                folders. Keep GitHub for commits and code review.
               </p>
             </div>
 
@@ -268,9 +268,9 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                 Free to download •{" "}
                 <a
                   className="text-zinc-900 hover:underline underline-offset-4 font-medium transition-colors"
-                  href="#how-it-works"
+                  href="/team-vibe-coding"
                 >
-                  See how it works →
+                  Set up a four-person team →
                 </a>
               </p>
             </div>
@@ -498,7 +498,7 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                   </div>
                   <div className="border-l-2 border-zinc-200 pl-4">
                     <h3 className="text-zinc-950 text-[14.5px] font-semibold block">
-                      Granular .codiwiignore rules
+                      Granular .codesyncignore rules
                     </h3>
                     <p className="text-zinc-500 text-[13.5px] mt-0.5 leading-relaxed">
                       Keep{" "}
@@ -516,7 +516,7 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                 <div className="rounded-xl bg-white border border-zinc-200/90 shadow-[0_14px_40px_-16px_rgba(9,9,11,0.08)] overflow-hidden">
                   <div className="px-5 py-3.5 bg-zinc-50/80 border-b border-zinc-200/80 flex items-center justify-between text-[12px]">
                     <span className="font-mono font-medium text-zinc-900">
-                      .codiwiignore
+                      .codesyncignore
                     </span>
                     <span className="text-zinc-500 font-medium">
                       Local isolation enforced
@@ -731,7 +731,7 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                   {
                     tag: "Core sync engine",
                     title: "Real-Time Code Sync",
-                    desc: "Filesystem watching, .codiwiignore isolation, conflict detection, and Git coexistence.",
+                    desc: "Filesystem watching, .codesyncignore isolation, conflict detection, and Git coexistence.",
                     href: "/real-time-code-sync",
                   },
                   {

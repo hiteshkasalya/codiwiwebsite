@@ -19,6 +19,8 @@ export function buildPageMetadata(params: {
   type?: "website" | "article";
   publishedTime?: string;
   keywords?: string[];
+  languages?: Record<string, string>;
+  locale?: string;
 }): Metadata {
   const url = canonicalUrl(params.path);
   const ogTitle =
@@ -40,10 +42,11 @@ export function buildPageMetadata(params: {
     ...(params.keywords ? { keywords: params.keywords } : {}),
     alternates: {
       canonical: url,
+      languages: params.languages,
     },
     openGraph: {
       type: params.type ?? "website",
-      locale: "en_US",
+      locale: params.locale ?? "en_US",
       siteName: "Codiwi",
       url,
       title: ogTitle,

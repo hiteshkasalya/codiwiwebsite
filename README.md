@@ -15,7 +15,7 @@ Codiwi connects developers working across **Cursor**, **OpenAI Codex**, **Google
 
 Built with Next.js App Router (`app/`), featuring static/SSG HTML rendering, JSON-LD structured data, dynamic Open Graph social images (including per-article `/blog/[slug]/opengraph-image`), custom `not-found.tsx`, `/blog/rss.xml` RSS feed, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `public/llms.txt`, and `public/llms-full.txt`:
 
-- `/` — Product overview, interactive workspace visualization, comparison ledger, security model, desktop targets, and FAQ (`https://codiwi.com`)
+- `/` — Product overview, interactive workspace visualization, comparison ledger, security model, desktop targets, and FAQ (`https://www.codiwi.com`)
 - `/team-vibe-coding` — Step-by-step guide for four developers building one project across Cursor, OpenAI Codex, Google Antigravity, and VS Code
 - `/codiwi-vs-github` — Side-by-side comparison of Codiwi live sync between commits vs manual `git push` / `git pull` WIP loops
 - `/codiwi-vs-live-share` — Side-by-side comparison of cross-editor local folder sync vs host-coupled VS Code Live Share
