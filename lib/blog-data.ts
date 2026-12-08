@@ -18,6 +18,7 @@ export interface BlogArticle {
   description: string;
   category: string;
   publishedAt: string;
+  updatedAt?: string;
   readTime: string;
   primaryKeyword: string;
   summary: string;
@@ -97,6 +98,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: "collaborate-when-developers-use-different-ai-coding-tools",
+    updatedAt: "2026-12-08",
     title: "How to Collaborate When Developers Use Different AI Coding Tools",
     seoTitle: "Collaborate Across Different AI Coding Tools",
     description:
@@ -160,6 +162,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     relatedLinks: [
       { label: "Cursor Collaboration Workflow", href: "/cursor-collaboration" },
       { label: "Codex Collaboration Workflow", href: "/codex-collaboration" },
+      { label: "Four-person team setup and first sync", href: "/team-vibe-coding#four-person-workflow" },
       { label: "Codiwi Documentation", href: "/docs" },
     ],
   },
@@ -343,6 +346,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: "how-frontend-and-backend-developers-work-on-same-project",
+    updatedAt: "2026-12-08",
     title: "How Frontend and Backend Developers Can Work on the Same Project Simultaneously",
     seoTitle: "Frontend & Backend Collaboration on One Codebase",
     description:
@@ -395,6 +399,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     relatedLinks: [
       { label: "Codex Collaboration Guide", href: "/codex-collaboration" },
       { label: "Cursor Collaboration Guide", href: "/cursor-collaboration" },
+      { label: "Divide work across a four-person team", href: "/team-vibe-coding#four-person-workflow" },
     ],
   },
   {

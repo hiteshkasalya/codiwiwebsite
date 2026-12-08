@@ -62,6 +62,7 @@ export default async function BlogArticlePage({ params }: BlogPostPageProps) {
       description: article.description,
       path: `/blog/${article.slug}`,
       datePublished: article.publishedAt,
+      dateModified: article.updatedAt,
       articleSection: article.category,
       keywords: [article.primaryKeyword, article.category, "Codiwi"],
     }),

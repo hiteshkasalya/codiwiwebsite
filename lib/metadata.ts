@@ -16,6 +16,7 @@ export function buildPageMetadata(params: {
   ogTitle?: string;
   ogDescription?: string;
   ogImagePath?: string;
+  ogImageAlt?: string;
   type?: "website" | "article";
   publishedTime?: string;
   keywords?: string[];
@@ -32,7 +33,7 @@ export function buildPageMetadata(params: {
         url: params.ogImagePath,
         width: 1200,
         height: 630,
-        alt: ogTitle,
+        alt: params.ogImageAlt ?? ogTitle,
       }
     : DEFAULT_OG_IMAGE;
 
@@ -60,7 +61,7 @@ export function buildPageMetadata(params: {
       card: "summary_large_image",
       title: ogTitle,
       description: ogDescription,
-      images: [params.ogImagePath ?? "/twitter-image"],
+      images: params.ogImagePath ? [ogImage] : ["/twitter-image"],
     },
   };
 }

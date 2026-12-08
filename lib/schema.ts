@@ -81,6 +81,7 @@ export function buildSoftwareApplicationSchema() {
     image: canonicalUrl("/opengraph-image"),
     downloadUrl: canonicalUrl("/#download"),
     installUrl: WINDOWS_MICROSOFT_STORE_URL,
+    offers: { "@type": "Offer", price: 0, url: WINDOWS_MICROSOFT_STORE_URL },
     releaseNotes: canonicalUrl("/docs#changelog"),
     publishingPrinciples: canonicalUrl("/security"),
     permissions:

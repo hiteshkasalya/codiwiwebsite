@@ -29,6 +29,8 @@ export const metadata: Metadata = buildPageMetadata({
     "A four-person workflow for vibe coding one project with Cursor, Codex, Antigravity, or VS Code. Assign folders, verify your first sync, and review work on GitHub.",
   path: "/team-vibe-coding",
   languages: teamGuideAlternates(),
+  ogImagePath: "/team-vibe-coding/share-image",
+  ogImageAlt: "Vibe code together on one project. Codiwi's guide for four developers, with an example team workspace.",
   ogDescription:
     "Four developers, four different AI coding environments (Cursor, Codex, Google Antigravity, VS Code), one shared project. See how Codiwi keeps compatible saved changes synchronized.",
   keywords: [
@@ -214,7 +216,7 @@ export default function TeamVibeCodingPage() {
             path: "/team-vibe-coding",
             datePublished: "2026-11-30",
             dateModified: TEAM_GUIDE_UPDATED,
-            imagePath: "/team-project-sync.png",
+            imagePath: "/team-vibe-coding/share-image",
             aboutSoftware: true,
           }),
           buildFaqSchema(FAQS),

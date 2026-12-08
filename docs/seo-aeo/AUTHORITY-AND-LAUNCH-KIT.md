@@ -23,6 +23,14 @@ Authentic third-party citations across GitHub, developer communities, and softwa
 - **Tagline (<= 60 chars):** `Sync local project folders across AI coding tools`
 - **Description:** Keep teammates coding in Cursor, OpenAI Codex, Antigravity, and VS Code working on the same local project without constant WIP commits or switching editors.
 
+## X Post Draft
+
+> Four devs, one app: split frontend, API, auth, and database. Keep your own editor. Codiwi syncs compatible saved files while GitHub handles reviews. Here's the setup, from the first invite to the first shared change.
+>
+> https://www.codiwi.com/team-vibe-coding?utm_source=x&utm_medium=social&utm_campaign=team_vibe_coding
+
+Pair it with a short recording from a sample workspace. Show a save on one computer, the change arriving on another, and the GitHub PR used to review the result.
+
 ## 4. Legitimate Developer Communities & Directories (Manual Submission Only)
 - **Dev.to / Hashnode**: Cross-publish condensed developer guides (setting canonical URL back to your site's `/blog/[slug]` via Dev.to / Hashnode canonical tag support!).
 - **Reddit** (`r/SideProject`, `r/cursor`, `r/ExperiencedDevs` — strictly follow each subreddit's Showoff Saturday / self-promotion rules and share genuine workflow breakdowns + short screen recording demos).

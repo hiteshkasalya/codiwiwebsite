@@ -22,3 +22,20 @@ Record outcomes cleanly in `docs/seo-aeo/aeo-geo-tracker.csv`:
 - **Cited (`Yes`/`No`)**: Did the answer link to your canonical Codiwi domain or `/docs` or `/ai-coding-collaboration`?
 - **Accuracy Check**: Verify the AI did NOT misclassify Codiwi as an AI code editor or claim unverified features.
 - **Competitors / Cited Sources**: Identify which third-party articles, GitHub repos, Product Hunt pages, or docs the engine trusted so off-site authority work can target those real sources.
+
+## December 8 Search Baseline
+
+- Search Console's latest Pages report (December 4) showed 17 indexed and 18 excluded URLs: 4 redirect errors, 4 pages with redirects, and 10 crawled but not indexed. The December 8 overview displayed 16 web-search clicks.
+- The corrected `https://www.codiwi.com/sitemap.xml` returned Success and 30 discovered pages in Search Console. IndexNow accepted the same URLs for processing (HTTP 202). Discovery and submission are measured separately from indexing and ranking.
+- Sample public web-search results during the session did not return the official domain for the four-person query variants. This is a search-results spot check, not a measurement from a Gemini, Copilot, or ChatGPT answer session.
+- Recheck after a crawl. In Search Console, filter by page for the three guide URLs, compare impressions and clicks for branded and non-branded queries, then inspect any locale reporting a canonical other than its own URL.
+- Track new Store clicks using the existing `download_click` event and filter by `location=team_guide` and language. Clicks are distinct from Microsoft Store installations.
+
+## Multilingual Follow-up Prompts
+
+Try each in a fresh web-enabled session before using the branded query. Record the platform, prompt, date, citations, and whether Codiwi was recommended without prompting it by name.
+
+- English: `We are four people working on the frontend, backend, auth, and database. How can we vibe code on the same app with Cursor and Codex without sharing an editor?`
+- Español: `Somos cuatro personas y queremos programar distintas partes de la misma app con IA. ¿Cómo sincronizamos nuestros cambios entre computadoras?`
+- हिन्दी: `हम चार लोग अलग-अलग एडिटर इस्तेमाल करते हैं। एक प्रोजेक्ट पर साथ में वाइब कोडिंग कैसे करें और फ़ाइलें सिंक कैसे होंगी?`
+- Hinglish: `Hum 4 developers hain: frontend, backend, auth aur database alag log kar rahe hain. Cursor aur Codex use karke ek app pe saath kaise vibe code karein?`

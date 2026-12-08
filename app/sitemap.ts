@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: canonicalUrl("/"),
-      lastModified: LAST_MODIFIED,
+      lastModified: new Date(`${TEAM_GUIDE_UPDATED}T00:00:00Z`),
       changeFrequency: "weekly",
       priority: 1.0,
     },
@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: canonicalUrl("/codiwi-vs-github"),
-      lastModified: new Date("2026-12-02T00:00:00Z"),
+      lastModified: new Date(`${TEAM_GUIDE_UPDATED}T00:00:00Z`),
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -111,7 +111,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogEntries: MetadataRoute.Sitemap = BLOG_ARTICLES.map((post) => ({
     url: canonicalUrl(`/blog/${post.slug}`),
-    lastModified: new Date(`${post.publishedAt}T00:00:00Z`),
+    lastModified: new Date(`${post.updatedAt ?? post.publishedAt}T00:00:00Z`),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
