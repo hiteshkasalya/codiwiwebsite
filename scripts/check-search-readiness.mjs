@@ -7,6 +7,7 @@ const guideRoutes = {
   en: "/team-vibe-coding",
   es: "/es/programar-en-equipo-con-ia",
   hi: "/hi/team-vibe-coding",
+  ja: "/ja/team-vibe-coding",
 };
 const guides = Object.entries(guideRoutes);
 const alternates = [...guides, ["x-default", guideRoutes.en]];

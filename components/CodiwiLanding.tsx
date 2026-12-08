@@ -264,7 +264,7 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
 
             <div className="text-center mb-6 sm:mb-10">
               <p className="text-[12px] text-zinc-500 font-normal">
-                Available for macOS (Universal) and Windows (Microsoft Store) •
+                Available for Apple Silicon, Intel Mac, and Windows (Microsoft Store) •
                 Free to download •{" "}
                 <a
                   className="text-zinc-900 hover:underline underline-offset-4 font-medium transition-colors"
@@ -593,8 +593,8 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                 </span>
               </h2>
               <p className="mt-4 text-base sm:text-[17px] text-zinc-500 leading-relaxed">
-                Connect your team across every AI coding tool and keep everyone&apos;s
-                local codebase aligned automatically.
+                Link your team&apos;s local project folders and sync compatible
+                saved changes while each developer works in their own editor.
               </p>
             </div>
 

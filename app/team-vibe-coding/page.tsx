@@ -25,8 +25,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "How to Vibe Code Together as a Team | Codiwi",
   absoluteTitle: true,
   ogTitle: "How to Vibe Code Together as a Team | Codiwi",
-  description:
-    "A four-person workflow for vibe coding one project with Cursor, Codex, Antigravity, or VS Code. Assign folders, verify your first sync, and review work on GitHub.",
+  description: TEAM_GUIDES.en.searchDescription,
   path: "/team-vibe-coding",
   languages: teamGuideAlternates(),
   ogImagePath: "/team-vibe-coding/share-image",

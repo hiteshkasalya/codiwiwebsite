@@ -28,7 +28,8 @@ Record outcomes cleanly in `docs/seo-aeo/aeo-geo-tracker.csv`:
 - Search Console's latest Pages report (December 4) showed 17 indexed and 18 excluded URLs: 4 redirect errors, 4 pages with redirects, and 10 crawled but not indexed. The December 8 overview displayed 16 web-search clicks.
 - The corrected `https://www.codiwi.com/sitemap.xml` returned Success and 30 discovered pages in Search Console. IndexNow accepted the same URLs for processing (HTTP 202). Discovery and submission are measured separately from indexing and ranking.
 - Sample public web-search results during the session did not return the official domain for the four-person query variants. This is a search-results spot check, not a measurement from a Gemini, Copilot, or ChatGPT answer session.
-- Recheck after a crawl. In Search Console, filter by page for the three guide URLs, compare impressions and clicks for branded and non-branded queries, then inspect any locale reporting a canonical other than its own URL.
+- Recheck after a crawl. In Search Console, filter by page for the guide URLs, compare impressions and clicks for branded and non-branded queries, then inspect any locale reporting a canonical other than its own URL.
+- The English guide's live Google test found the page could be indexed and detected one valid breadcrumb. The indexed view still reported that the URL was unknown to Google.
 - Track new Store clicks using the existing `download_click` event and filter by `location=team_guide` and language. Clicks are distinct from Microsoft Store installations.
 
 ## Multilingual Follow-up Prompts
@@ -39,3 +40,4 @@ Try each in a fresh web-enabled session before using the branded query. Record t
 - Español: `Somos cuatro personas y queremos programar distintas partes de la misma app con IA. ¿Cómo sincronizamos nuestros cambios entre computadoras?`
 - हिन्दी: `हम चार लोग अलग-अलग एडिटर इस्तेमाल करते हैं। एक प्रोजेक्ट पर साथ में वाइब कोडिंग कैसे करें और फ़ाइलें सिंक कैसे होंगी?`
 - Hinglish: `Hum 4 developers hain: frontend, backend, auth aur database alag log kar rahe hain. Cursor aur Codex use karke ek app pe saath kaise vibe code karein?`
+- 日本語: `4人で同じアプリのフロントエンド、API、認証、DBを分担します。CursorやCodexで作業しながら、ローカルの変更をどう共有できますか？`

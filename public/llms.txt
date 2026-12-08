@@ -29,6 +29,7 @@ Codiwi is a real-time code collaboration and synchronization platform for develo
 - [Team Vibe Coding](/team-vibe-coding) — How four developers using Cursor, Codex, Antigravity, and VS Code collaborate on one project
 - [Programar en equipo con IA](/es/programar-en-equipo-con-ia) — Guía en español para equipos de cuatro personas
 - [टीम में वाइब कोडिंग](/hi/team-vibe-coding) — चार लोगों के लिए हिन्दी गाइड
+- [チームでバイブコーディング](/ja/team-vibe-coding) — 4人チーム向けの日本語ガイド
 - [Codiwi vs GitHub](/codiwi-vs-github) — Why Codiwi eliminates manual `git push`/`git pull` handoffs between commits while keeping GitHub for PRs
 - [Codiwi vs VS Code Live Share](/codiwi-vs-live-share) — Local cross-editor sync across Cursor, Codex, Antigravity, Claude Code, and VS Code vs host-coupled sessions
 - [Real-Time Code Synchronization](/real-time-code-sync) — Folder-level sync, `.codesyncignore`, conflict detection, and Git pairing

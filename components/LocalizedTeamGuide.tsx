@@ -3,18 +3,15 @@ import { SubpageLayout } from "@/components/SubpageLayout";
 import { TeamGuide } from "@/components/TeamGuide";
 import { buildPageMetadata } from "@/lib/metadata";
 import { buildArticleSchema } from "@/lib/schema";
-import { TEAM_GUIDE_LANGUAGES, TEAM_GUIDE_UPDATED, TEAM_GUIDES, teamGuideAlternates } from "@/lib/team-guide";
+import { TEAM_GUIDE_LANGUAGES, TEAM_GUIDE_UPDATED, TEAM_GUIDES, TeamGuideLanguage, teamGuideAlternates } from "@/lib/team-guide";
 
-export function localizedTeamGuideMetadata(language: "es" | "hi") {
+export function localizedTeamGuideMetadata(language: Exclude<TeamGuideLanguage, "en">) {
   const { path, locale } = TEAM_GUIDE_LANGUAGES[language];
-  const { title, answer } = TEAM_GUIDES[language];
-  const description = language === "es"
-    ? "Una guía para equipos de cuatro personas que usan Cursor, Codex, Antigravity o VS Code en el mismo proyecto con Codiwi."
-    : "Cursor, Codex, Antigravity या VS Code इस्तेमाल करने वाली चार लोगों की टीम के लिए Codiwi पर एक प्रोजेक्ट में साथ काम करने की गाइड।";
+  const { title, searchDescription, answer } = TEAM_GUIDES[language];
 
   return buildPageMetadata({
     title,
-    description,
+    description: searchDescription,
     ogDescription: answer,
     path,
     type: "article",
@@ -23,7 +20,7 @@ export function localizedTeamGuideMetadata(language: "es" | "hi") {
   });
 }
 
-export function LocalizedTeamGuide({ language }: { language: "es" | "hi" }) {
+export function LocalizedTeamGuide({ language }: { language: Exclude<TeamGuideLanguage, "en"> }) {
   const { path } = TEAM_GUIDE_LANGUAGES[language];
   const { title, answer } = TEAM_GUIDES[language];
   return (

@@ -6,21 +6,21 @@ export const TEAM_GUIDE_LANGUAGES = {
   en: { path: "/team-vibe-coding", label: "English", locale: "en_US" },
   es: { path: "/es/programar-en-equipo-con-ia", label: "Español", locale: "es" },
   hi: { path: "/hi/team-vibe-coding", label: "हिन्दी", locale: "hi_IN" },
+  ja: { path: "/ja/team-vibe-coding", label: "日本語", locale: "ja_JP" },
 } as const;
 
 export type TeamGuideLanguage = keyof typeof TEAM_GUIDE_LANGUAGES;
 
 export function teamGuideAlternates() {
   return {
-    en: canonicalUrl(TEAM_GUIDE_LANGUAGES.en.path),
-    es: canonicalUrl(TEAM_GUIDE_LANGUAGES.es.path),
-    hi: canonicalUrl(TEAM_GUIDE_LANGUAGES.hi.path),
+    ...Object.fromEntries(Object.entries(TEAM_GUIDE_LANGUAGES).map(([language, guide]) => [language, canonicalUrl(guide.path)])),
     "x-default": canonicalUrl(TEAM_GUIDE_LANGUAGES.en.path),
   };
 }
 
 type TeamGuide = {
   title: string;
+  searchDescription: string;
   answer: string;
   ownershipHeading: string;
   roleLabel: string;
@@ -42,6 +42,7 @@ type TeamGuide = {
 export const TEAM_GUIDES: Record<TeamGuideLanguage, TeamGuide> = {
   en: {
     title: "How can four people vibe code on the same project?",
+    searchDescription: "A four-person workflow for vibe coding one project with Cursor, Codex, Antigravity, or VS Code. Assign folders, verify your first sync, and review work on GitHub.",
     answer:
       "Start from the same Git commit, give each person ownership of a different part of the project, and link each local folder to one Codiwi workspace. Teammates can use Cursor, Codex, Antigravity, or VS Code. Codiwi syncs compatible saved files between computers. Use GitHub for pull requests, reviews, and release history.",
     ownershipHeading: "Split one project into four areas",
@@ -74,6 +75,7 @@ export const TEAM_GUIDES: Record<TeamGuideLanguage, TeamGuide> = {
   },
   es: {
     title: "¿Cómo pueden cuatro personas programar juntas con IA?",
+    searchDescription: "Una guía para equipos de cuatro personas que usan Cursor, Codex, Antigravity o VS Code en el mismo proyecto con Codiwi.",
     answer:
       "Partan del mismo commit de Git, asignen una parte del proyecto a cada persona y vinculen las carpetas locales a un espacio de Codiwi. Cada integrante puede usar Cursor, Codex, Antigravity o VS Code. Codiwi sincroniza los cambios guardados compatibles entre equipos. Usen GitHub para las solicitudes de cambios, las revisiones y el historial de versiones.",
     ownershipHeading: "Dividan el proyecto en cuatro áreas",
@@ -106,6 +108,7 @@ export const TEAM_GUIDES: Record<TeamGuideLanguage, TeamGuide> = {
   },
   hi: {
     title: "चार लोग एक ही प्रोजेक्ट पर साथ में वाइब कोडिंग कैसे करें?",
+    searchDescription: "Cursor, Codex, Antigravity या VS Code इस्तेमाल करने वाली चार लोगों की टीम के लिए Codiwi पर एक प्रोजेक्ट में साथ काम करने की गाइड।",
     answer:
       "एक ही Git कमिट से शुरू करें, प्रोजेक्ट का अलग हिस्सा हर सदस्य को दें और सभी लोकल फ़ोल्डर एक Codiwi वर्कस्पेस से जोड़ें। हर सदस्य Cursor, Codex, Antigravity या VS Code में काम कर सकता है। Codiwi सेव किए गए संगत बदलाव कंप्यूटरों के बीच सिंक करता है। पुल रिक्वेस्ट, समीक्षा और रिलीज़ के इतिहास के लिए GitHub का इस्तेमाल करें।",
     ownershipHeading: "प्रोजेक्ट का काम चार हिस्सों में बाँटें",
@@ -135,5 +138,38 @@ export const TEAM_GUIDES: Record<TeamGuideLanguage, TeamGuide> = {
     languagePicker: "यह गाइड दूसरी भाषा में पढ़ें",
     imageAlt: "Windows पर Codiwi का प्रोजेक्ट, जिसमें फ़ोल्डर सिंक, GitHub स्टेटस और सदस्य की मंज़ूरी दिख रही है",
     imageCaption: "Windows पर Codiwi का एक उदाहरण प्रोजेक्ट। कोड बदलने से पहले टीम के अनुरोध और फ़ोल्डर सिंक की स्थिति देखें।",
+  },
+  ja: {
+    title: "4人で同じプロジェクトをバイブコーディングする方法",
+    searchDescription: "Cursor、Codex、Antigravity、VS Codeを使う4人のチーム向け。Codiwiでローカルのファイルを同期し、GitHubで変更をレビューする手順を紹介します。",
+    answer:
+      "同じGitコミットを起点に、担当範囲を4人で分け、それぞれのローカルフォルダーを1つのCodiwiワークスペースに接続します。メンバーはCursor、Codex、Antigravity、VS Codeなど、普段のエディターを使えます。Codiwiで競合のない保存済みの変更を同期し、プルリクエストやレビュー、リリース履歴の管理にはGitHubを使います。",
+    ownershipHeading: "プロジェクトを4つの担当に分ける",
+    roleLabel: "担当",
+    folderLabel: "フォルダー例",
+    handoffLabel: "事前に決めること",
+    roles: [
+      { name: "フロントエンド", folder: "src/components/", handoff: "画面が必要とするデータ、読み込み中とエラー時の表示。" },
+      { name: "バックエンド", folder: "api/", handoff: "エンドポイント、リクエストの項目、レスポンス例。" },
+      { name: "認証・サービス", folder: "lib/auth/", handoff: "認証が必要なルートと、未ログイン時の挙動。" },
+      { name: "データベース・テスト", folder: "prisma/", handoff: "マイグレーションの担当者とサンプルデータでの確認方法。" },
+    ],
+    sharedFiles:
+      "ロックファイルやAPIの型定義など、共有ファイルには担当者を1人決めます。まず、画面からリクエストを送り、APIがセッションを確認し、データベースがレコードを返す流れを1つ決めましょう。AIアシスタントには担当フォルダーを伝え、担当外の変更が必要なときはチームで相談します。",
+    setupHeading: "チームを接続し、最初の同期を確認する",
+    steps: [
+      { title: "同じコードから始める", text: "各自のコンピューターにローカルフォルダーを用意し、全員が同じブランチとコミットをチェックアウトします。" },
+      { title: "Codiwiをインストールして招待する", text: "WindowsではMicrosoft StoreからCodiwiをインストールします。My Projectsでプロジェクトを作成または接続し、招待リンクを共有して参加を承認します。各メンバーは自分のローカルフォルダーを接続します。" },
+      { title: "同期の除外設定を確認する", text: "プロジェクト設定のIgnored files & folders（Windowsでは.codesyncignore）を開き、.env、秘密鍵、認証情報、依存関係のフォルダー、ビルド成果物を除外します。" },
+      { title: "小さな変更で試す", text: "共有READMEやテスト用ファイルに1行追加します。別のメンバーが自分のエディターで変更を確認できたら、フロントエンドからバックエンドまでの変更を1つ一緒に試してからプルリクエストを作ります。" },
+    ],
+    conflictHeading: "同じファイルを2人が編集した場合は？",
+    conflict:
+      "Codiwiが競合を表示したら、ファイルの担当者と両方の内容を確認し、合意した内容を保存します。関連するテストを実行し、マージ前にGitHubで最終差分をレビューします。",
+    download: "Microsoft StoreでCodiwiを入手",
+    otherDownloads: "macOS版のダウンロード",
+    languagePicker: "別の言語で読む",
+    imageAlt: "Windows版Codiwiのプロジェクト画面。フォルダー同期、GitHubへの公開状況、チームの参加リクエストが表示されています。",
+    imageCaption: "Windows版Codiwiのサンプルプロジェクト。作業を始める前に、参加リクエストと同期状態を確認します。",
   },
 };

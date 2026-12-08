@@ -67,28 +67,24 @@ const COMPARISON_ROWS = [
 
 const WORKFLOW_STEPS_COMPARISON = [
   {
-    title: "Manual GitHub Sharing Loop (Active Sprint)",
-    badge: "8 manual steps per sync",
+    title: "Share work through a GitHub branch",
+    badge: "Share committed changes",
     steps: [
-      "Pause prompting/coding in Cursor or Codex",
-      "Stage unfinished files (git add .)",
-      "Create a throwaway 'wip' commit",
-      "Push branch to GitHub (git push)",
-      "Message teammates in Slack/Discord to pull",
-      "Teammates stash uncommitted local changes",
-      "Run git pull across each laptop",
-      "Pop stash and untangle accidental merge conflicts",
+      "Commit the files you want teammates to review or test",
+      "Push your branch and open a draft pull request when useful",
+      "Teammates fetch the branch or view the diff on GitHub",
+      "Review, run CI, and merge when the change is ready",
     ],
   },
   {
-    title: "Codiwi + GitHub Layered Workflow",
-    badge: "Automatic between commits",
+    title: "Share saved work with Codiwi",
+    badge: "Sync between commits",
     steps: [
       "Link authorized teammates' local folders once",
       "Keep .env* and node_modules/ local via .codesyncignore",
       "Save compatible files in Cursor, Codex, Antigravity, or VS Code",
       "Teammates receive compatible edits in real time locally",
-      "Overlapping edits are flagged safely—never silently overwritten",
+      "Review competing versions if Codiwi flags a conflict",
       "When a feature slice is ready, push one clean PR to GitHub",
     ],
   },
@@ -205,9 +201,9 @@ export default function CodiwiVsGithubPage() {
         {/* Step-Count Contrast */}
         <section>
           <SectionHeading
-            eyebrow="Friction Breakdown"
-            title="8 manual Git steps vs automatic sync on save."
-            description="Every time an AI editor generates a new endpoint or component, manual Git handoffs interrupt the entire team."
+            eyebrow="Two ways to share work"
+            title="Share a branch or sync a saved file."
+            description="For a frontend developer testing an API, the right workflow depends on whether they need the saved file now or a branch they can review and test."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

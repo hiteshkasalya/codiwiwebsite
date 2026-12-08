@@ -40,6 +40,7 @@ Without local workspace synchronization, teams of 3 or 4 developers fall back on
 - `/` — Main landing page, comparison ledger, workflow demo, compatibility overview, security model, desktop targets, and FAQ
 - `/ai-coding-collaboration` — Platform overview for mixed-editor engineering teams
 - `/team-vibe-coding` — Step-by-step guide for four developers collaborating across Cursor, OpenAI Codex, Google Antigravity, and VS Code
+- `/es/programar-en-equipo-con-ia`, `/hi/team-vibe-coding`, and `/ja/team-vibe-coding` — Spanish, Hindi, and Japanese versions of the four-person workflow
 - `/codiwi-vs-github` — Comparison: why Codiwi outperforms manual `git push`/`git pull` WIP loops between commits while preserving GitHub PRs
 - `/codiwi-vs-live-share` — Comparison: cross-editor local folder sync across Cursor, Codex, Antigravity, Claude Code, and VS Code vs VS Code Live Share
 - `/real-time-code-sync` — Deep dive into folder sync, ignore patterns, conflict detection, offline reconnect, and Git coexistence
