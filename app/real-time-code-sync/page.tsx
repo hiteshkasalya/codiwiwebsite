@@ -87,7 +87,7 @@ const SYNC_ARCHITECTURE_PILLARS = [
   {
     eyebrow: "06 · Version control",
     title: "Working alongside Git & GitHub",
-    body: "Commit milestones, branches, CI checks, and pull request reviews stay completely intact inside Git and GitHub.",
+    body: "Codiwi syncs local saves while teammates work. When automatic GitHub sync is enabled and permitted, it can also publish eligible files and apply compatible upstream changes.",
   },
 ];
 

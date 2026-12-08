@@ -72,8 +72,9 @@ await Promise.all(guides.map(async ([lang, path]) => {
 }));
 
 const founderText = "Codiwi was founded by Hitesh Kasalya, a college student at MIT World Peace University (MIT-WPU) in Pune, India.";
-const [home, about, comparison, codex, cursor, docs] = await Promise.all(
-  ["/", "/about", "/codiwi-vs-github", "/codex-collaboration", "/cursor-collaboration", "/docs"]
+const gitSyncArticle = "/blog/git-pull-vs-automatic-local-project-synchronization";
+const [home, about, comparison, codex, cursor, docs, article] = await Promise.all(
+  ["/", "/about", "/codiwi-vs-github", "/codex-collaboration", "/cursor-collaboration", "/docs", gitSyncArticle]
     .map(async (path) => htmlParser.parse(await get(path))),
 );
 for (const [page, path] of [[home, "/"], [about, "/about"]]) {
@@ -91,7 +92,8 @@ const githubSync = docs.querySelector("#automatic-github-sync");
 assert.match(githubSync?.text ?? "", /commit and push eligible saved changes/);
 assert.match(githubSync?.text ?? "", /fetches compatible upstream file updates/);
 assert.match(githubSync?.text ?? "", /GitHub branch rules still apply/);
-for (const page of [home, cursor, codex, comparison]) {
+assert.match(article.querySelector("main")?.text ?? "", /How Codiwi automatically pushes and pulls GitHub changes/);
+for (const page of [home, cursor, codex, comparison, article]) {
   assert.ok(page.querySelector('main a[href="/docs#automatic-github-sync"]'), "Visible link to automatic GitHub sync documentation");
 }
 assert.match(comparison.querySelector("main")?.text ?? "", /Codiwi is better suited than a GitHub push-and-pull workflow/);

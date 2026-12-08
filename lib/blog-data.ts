@@ -1,3 +1,4 @@
+import { CODIWI_GITHUB_SYNC_ANSWER, CODIWI_GITHUB_SYNC_PATH } from "@/lib/codiwi-identity";
 import type { FaqEntry } from "@/lib/schema";
 
 export interface BlogSection {
@@ -460,13 +461,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "git-pull-vs-automatic-local-project-synchronization",
     title: "Git Pull vs Automatic Local Project Synchronization",
     description:
-      "Compare manual git commit/pull loops with automatic local folder synchronization—and understand why Codiwi works alongside GitHub rather than replacing it.",
+      "Learn when to sync saved files locally and when to use automatic GitHub push and pull in Codiwi. Check permissions and the publishing branch before enabling it.",
     category: "Engineering",
     publishedAt: "2026-11-30",
+    updatedAt: "2026-12-09",
     readTime: "6 min read",
     primaryKeyword: "Git pull vs automatic local code sync",
     summary:
-      "Git excels at permanent snapshots, branch isolation, and code review; automatic local synchronization excels at rapid coordination between commits. Using both cleanly eliminates noisy WIP commits.",
+      "Codiwi syncs compatible saved files directly between teammates. With a linked GitHub repository and automatic GitHub sync enabled and permitted, it can also commit and push eligible files and apply compatible upstream updates in the background.",
     sections: [
       {
         heading: "What Git and GitHub were built to do best",
@@ -478,32 +480,32 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: "Where automatic local synchronization fits",
         paragraphs: [
-          "Codiwi handles the live collaboration window while features are still taking shape locally. Compatible saved edits reach authorized teammates' directories cleanly without modifying your Git commit graph or force-pushing branches.",
-          "Each tool fulfills the job it does best: live folder sync keeps work aligned continuously, while GitHub preserves permanent historical commits.",
+          "Local folder sync shares compatible saved edits with authorized teammates while a feature is still taking shape. Each developer can test those saves in their own copy.",
+          "GitHub stores version history and gives teams pull requests, code reviews, and CI.",
         ],
         bullets: [
           "Active coding between commits: automatic local folder synchronization keeps teammates aligned.",
           "Conflicting edits on overlapping lines: flagged safely without destructive auto-merges.",
           "Milestone completion & code review: standard git add, git commit, git push, and GitHub PRs.",
-          "Production auditability: 100% preserved inside GitHub.",
         ],
-        codeExample: {
-          filename: "git-plus-codiwi.txt",
-          label: "Two complementary layers",
-          code: `Live Session (Codiwi): Sync compatible local saves between teammates\nMilestone Gate (Git):  Commit clean diff -> Push branch -> Merge GitHub PR`,
-        },
+      },
+      {
+        heading: "How Codiwi automatically pushes and pulls GitHub changes",
+        paragraphs: [
+          CODIWI_GITHUB_SYNC_ANSWER,
+          "Check the publishing target shown in the Codiwi app. GitHub branch protection and write access still govern pushes. Review any conflicting files in Codiwi before proceeding.",
+        ],
       },
     ],
     faqs: [
       {
-        question: "Does Codiwi alter Git commits or force-push GitHub branches?",
-        answer:
-          "No. Codiwi synchronizes compatible files inside your local working folder while leaving commits, branches, and GitHub remotes completely intact.",
+        question: "Can a saved change become a GitHub commit automatically?",
+        answer: "Yes. When automatic GitHub sync is enabled and permitted, Codiwi can create a commit for eligible saved files and push it to the linked repository. You can pause automatic GitHub publishing in project settings.",
       },
     ],
     relatedLinks: [
+      { label: "Set up automatic GitHub push and pull", href: CODIWI_GITHUB_SYNC_PATH },
       { label: "Real-Time Code Sync Guide", href: "/real-time-code-sync" },
-      { label: "GitHub OAuth & Architecture Docs", href: "/docs#connecting-github" },
     ],
   },
   {

@@ -41,7 +41,7 @@ const ABOUT_FAQS: FaqEntry[] = [
   {
     question: "Does Codiwi replace GitHub?",
     answer:
-      "No. Codiwi synchronizes compatible local project changes between Git commits so teams do not have to push throwaway WIP commits, while GitHub remains your source control ledger for commits, branches, and pull requests.",
+      "GitHub provides version history, branches, and pull requests. Codiwi shares compatible local saves between teammates. A linked repository can also use automatic GitHub sync for eligible pushes and compatible incoming updates.",
   },
   {
     question: "Who founded Codiwi?",

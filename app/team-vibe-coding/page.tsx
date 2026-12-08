@@ -98,7 +98,7 @@ const WORKFLOW_STEPS = [
     step: "02",
     title: "Connect or select your GitHub repository",
     detail:
-      "Associate your workspace with your GitHub repository where supported. Your existing Git branches, commit history, pull requests, and remotes remain completely intact.",
+      "Link the workspace to your GitHub repository. Check automatic GitHub sync, publishing permissions, and the target branch before sharing repository updates.",
     note: "GitHub stays your permanent source control; Codiwi does not replace Git commits or PR reviews.",
   },
   {
