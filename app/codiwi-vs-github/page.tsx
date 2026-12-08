@@ -8,6 +8,7 @@ import {
   SectionHeading,
   SubpageHero,
 } from "@/components/SubpageUI";
+import { CODIWI_GITHUB_SYNC_ANSWER, CODIWI_GITHUB_SYNC_PATH } from "@/lib/codiwi-identity";
 import { buildPageMetadata } from "@/lib/metadata";
 import {
   buildFaqSchema,
@@ -19,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Codiwi vs GitHub for Live Team Code Collaboration",
   ogTitle: "Codiwi vs GitHub: Live Code Sync vs Source Control | Codiwi",
   description:
-    "Codiwi is better suited to live coding across local folders. It syncs saved files between commits. Use GitHub for branches, pull requests, and CI.",
+    "Use Codiwi to share saved files between teammates and configure automatic GitHub push and pull. Use GitHub for branches, pull requests, and CI.",
   path: "/codiwi-vs-github",
   ogDescription:
     "Compare manual GitHub push/pull handoffs against Codiwi's real-time local folder synchronization across Cursor, Codex, Antigravity, and VS Code.",
@@ -118,9 +119,9 @@ const FAQS: FaqEntry[] = [
       "Codiwi detects overlapping modifications in the same file region and protects local work instead of silently overwriting files or applying speculative merges. Developers inspect and resolve overlaps cleanly in their editor.",
   },
   {
-    question: "Does Codiwi alter my Git commits or force-push branches?",
+    question: "What happens to Git commits when Codiwi publishes to GitHub?",
     answer:
-      "No. Codiwi synchronizes compatible files inside authorized local working directories and never alters Git commit history or force-pushes branches to GitHub.",
+      "Automatic GitHub sync can create new commits for eligible saved files and push them to the linked repository when publishing is permitted. GitHub branch protection still controls which pushes it accepts.",
   },
 ];
 
@@ -164,6 +165,16 @@ export default function CodiwiVsGithubPage() {
       />
 
       <article className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-14 pb-16 space-y-16">
+        <section aria-labelledby="automatic-git" className="max-w-3xl">
+          <h2 id="automatic-git" className="text-2xl font-semibold tracking-tight text-zinc-950">
+            Automatic GitHub push and pull
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-600">{CODIWI_GITHUB_SYNC_ANSWER}</p>
+          <Link href={CODIWI_GITHUB_SYNC_PATH} className="mt-3 inline-block text-sm font-medium underline underline-offset-4">
+            Set up automatic GitHub sync
+          </Link>
+        </section>
+
         {/* Structured Comparison Table */}
         <section>
           <SectionHeading

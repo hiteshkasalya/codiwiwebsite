@@ -100,6 +100,7 @@ export function buildSoftwareApplicationSchema() {
       "Local project folder synchronization across authorized teammates",
       "Support for team workflows using Cursor, OpenAI Codex, Google Antigravity, and Visual Studio Code",
       "Conflict detection and local edit protection for overlapping modifications",
+      "Configurable automatic GitHub sync for eligible pushes and compatible upstream file updates",
       "Stateless GitHub OAuth gateway and non-intrusive Git/GitHub compatibility",
       "Granular .codesyncignore rules to keep secrets and build artifacts local",
     ],

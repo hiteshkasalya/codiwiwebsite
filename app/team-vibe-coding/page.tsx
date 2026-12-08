@@ -12,8 +12,9 @@ import {
 } from "@/components/SubpageUI";
 import { MultiToolTopologyVisual } from "@/components/WorkflowVisuals";
 import { siteConfig } from "@/config/site";
+import { CODIWI_GITHUB_SYNC_PATH } from "@/lib/codiwi-identity";
 import { buildPageMetadata } from "@/lib/metadata";
-import { TEAM_GUIDE_UPDATED, TEAM_GUIDES, teamGuideAlternates } from "@/lib/team-guide";
+import { TEAM_GUIDES, teamGuideAlternates } from "@/lib/team-guide";
 import {
   buildArticleSchema,
   buildFaqSchema,
@@ -214,7 +215,7 @@ export default function TeamVibeCodingPage() {
             description: TEAM_GUIDES.en.answer,
             path: "/team-vibe-coding",
             datePublished: "2026-11-30",
-            dateModified: TEAM_GUIDE_UPDATED,
+            dateModified: "2026-12-09",
             imagePath: "/team-vibe-coding/share-image",
             aboutSoftware: true,
           }),
@@ -225,7 +226,7 @@ export default function TeamVibeCodingPage() {
       <SubpageHero
         eyebrow="Team Vibe Coding Guide"
         title="How to Vibe Code Together as a Team"
-        description="Four developers want to build one application. One uses Cursor, another uses OpenAI Codex, another uses Google Antigravity, and another uses VS Code. Here is how to collaborate on one shared project without forcing everyone onto the same editor or sharing AI subscriptions."
+        description="Building one app with a friend or a small team? Connect each person’s local project folder in Codiwi to share compatible saved files while everyone works in their own editor. This walkthrough shows how teammates using Cursor, Codex, Antigravity, and VS Code can split one project."
         primaryCta={{
           label: "Sign In with GitHub",
           href: siteConfig.nav.signInHref,
@@ -249,6 +250,20 @@ export default function TeamVibeCodingPage() {
       />
 
       <div className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-14 pb-16 space-y-20">
+        <section aria-labelledby="two-person-workflow" className="max-w-3xl">
+          <h2 id="two-person-workflow" className="text-2xl font-semibold tracking-tight text-zinc-950">
+            How do I vibe code on the same project with a friend?
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+            Invite your friend into one Codiwi workspace and connect both local copies of the project.
+            Each person uses their own editor and can test the other person’s compatible saved changes.
+            If you link GitHub, you can also configure automatic push and pull for eligible repository updates.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-zinc-900">
+            <Link href="/cursor-collaboration" className="underline underline-offset-4">Set up two editors</Link>
+            <Link href={CODIWI_GITHUB_SYNC_PATH} className="underline underline-offset-4">Configure automatic GitHub sync</Link>
+          </div>
+        </section>
         <TeamGuide language="en" />
 
         {/* Scenario Breakdown */}

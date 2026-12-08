@@ -12,6 +12,7 @@ import {
 } from "@/components/SubpageUI";
 import { siteConfig } from "@/config/site";
 import { WINDOWS_MICROSOFT_STORE_URL } from "@/lib/desktop-release";
+import { CODIWI_GITHUB_SYNC_ANSWER } from "@/lib/codiwi-identity";
 import { buildPageMetadata } from "@/lib/metadata";
 import { buildArticleSchema, buildFaqSchema, FaqEntry } from "@/lib/schema";
 
@@ -19,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Documentation — Setup, OAuth & Local Sync",
   ogTitle: "Codiwi Documentation — Local Sync & GitHub Auth Gateway",
   description:
-    "Official Codiwi docs covering local folder sync, GitHub OAuth gateway setup, team invites, conflict detection, .codesyncignore rules, and FAQ.",
+    "Set up Codiwi, invite a teammate, and configure automatic GitHub push and pull. Learn how file sync, conflict handling, and .codesyncignore work.",
   path: "/docs",
   ogDescription:
     "Architecture, GitHub Cloud Auth Gateway protocol, real-time local folder sync workflow, .codesyncignore rules, and troubleshooting.",
@@ -80,6 +81,12 @@ const DOC_SECTIONS: DocNavItem[] = [
     label: "Real-time synchronization",
     group: "Sync Engine",
     keywords: "watch save relay automatic sync delta compatible",
+  },
+  {
+    id: "automatic-github-sync",
+    label: "Automatic GitHub sync",
+    group: "Sync Engine",
+    keywords: "auto git push pull automatic GitHub backup publishing remote branch",
   },
   {
     id: "conflict-detection",
@@ -491,8 +498,8 @@ export default function DocsPage() {
               </h2>
               <p>
                 Link your local workspace directory to initialize a shared
-                Codiwi project channel associated with your repository. Existing
-                Git branches, commit history, and GitHub remotes stay untouched.
+                Codiwi project channel associated with your repository. Check
+                the automatic GitHub sync setting before publishing saved changes.
               </p>
             </section>
 
@@ -529,6 +536,21 @@ export default function DocsPage() {
                   Real-Time Code Synchronization
                 </Link>{" "}
                 to explore the interactive lifecycle simulator.
+              </p>
+            </section>
+
+            <section id="automatic-github-sync" className="scroll-mt-24 pt-8 border-t border-zinc-200/70">
+              <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 mb-3">
+                Automatic GitHub push and pull
+              </h2>
+              <p>{CODIWI_GITHUB_SYNC_ANSWER}</p>
+              <ol className="mt-4 list-decimal space-y-2 pl-5">
+                <li>Sign in to GitHub in Codiwi and link the repository to your project.</li>
+                <li>In project settings, check <strong>Automatic GitHub publishing</strong> or <strong>Automatic GitHub backup</strong>, depending on your app version. Check which GitHub branch Codiwi shows as its publishing target.</li>
+                <li>Review your <code>.codesyncignore</code> rules and test with one harmless saved file in a test repository. Check GitHub for the resulting commit, then check the app for incoming compatible changes.</li>
+              </ol>
+              <p className="mt-4">
+                GitHub write access and workspace publishing permissions govern who can push. GitHub branch rules still apply. Review conflicting files in Codiwi. You can pause GitHub publishing in settings while teammates continue sharing compatible saved files through local folder sync.
               </p>
             </section>
 

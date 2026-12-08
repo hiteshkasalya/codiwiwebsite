@@ -374,9 +374,9 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                     withoutTitle: "Constant git pulls break flow.",
                     withoutDesc:
                       "Stopping your work repeatedly just to fetch updates.",
-                    withTitle: "Zero manual git pulls.",
+                    withTitle: "Automatic GitHub push and pull.",
                     withDesc:
-                      "Always stay up to date without interrupting your coding flow.",
+                      "When enabled and permitted, Codiwi pushes eligible changes and applies compatible GitHub updates in the background.",
                   },
                   {
                     topic: "Safety",
@@ -792,6 +792,9 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                 </h2>
               </div>
               <FaqAccordion items={HOME_FAQS} openFirstCount={2} />
+              <Link href="/docs#automatic-github-sync" className="mr-6 mt-5 inline-block text-sm font-medium text-zinc-700 underline underline-offset-4 hover:text-zinc-950">
+                Set up automatic GitHub sync
+              </Link>
               <Link href="/about#founder" className="mt-5 inline-block text-sm font-medium text-zinc-700 underline underline-offset-4 hover:text-zinc-950">
                 Meet Hitesh Kasalya, Codiwi’s founder
               </Link>

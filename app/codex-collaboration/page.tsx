@@ -156,6 +156,9 @@ export default function CodexCollaborationPage() {
           <Link className="mt-4 inline-block text-sm font-medium underline underline-offset-4" href="/codiwi-vs-github">
             Compare Codiwi and GitHub for live collaboration
           </Link>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+            For a linked repository, configure <Link href="/docs#automatic-github-sync" className="font-medium text-zinc-900 underline underline-offset-4">automatic GitHub push and pull</Link> to publish eligible saves and bring in compatible upstream updates.
+          </p>
         </section>
         <section>
           <SectionHeading

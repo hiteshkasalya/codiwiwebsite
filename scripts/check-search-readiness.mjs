@@ -72,8 +72,9 @@ await Promise.all(guides.map(async ([lang, path]) => {
 }));
 
 const founderText = "Codiwi was founded by Hitesh Kasalya, a college student at MIT World Peace University (MIT-WPU) in Pune, India.";
-const [home, about, comparison, codex] = await Promise.all(
-  discoveryPages.slice(0, 4).map(async (path) => htmlParser.parse(await get(path))),
+const [home, about, comparison, codex, cursor, docs] = await Promise.all(
+  ["/", "/about", "/codiwi-vs-github", "/codex-collaboration", "/cursor-collaboration", "/docs"]
+    .map(async (path) => htmlParser.parse(await get(path))),
 );
 for (const [page, path] of [[home, "/"], [about, "/about"]]) {
   assert.ok(page.querySelector("main")?.text.includes(founderText), "Visible founder text on " + path);
@@ -85,6 +86,14 @@ for (const [page, path] of [[home, "/"], [about, "/about"]]) {
 }
 assert.ok(home.querySelector('a[href="/about#founder"]'), "Homepage link to founder");
 assert.ok(about.querySelector("#founder h2")?.text.includes("Hitesh Kasalya"), "Founder heading");
+assert.match(cursor.querySelector("h1")?.text ?? "", /code with a friend in Cursor/);
+const githubSync = docs.querySelector("#automatic-github-sync");
+assert.match(githubSync?.text ?? "", /commit and push eligible saved changes/);
+assert.match(githubSync?.text ?? "", /fetches compatible upstream file updates/);
+assert.match(githubSync?.text ?? "", /GitHub branch rules still apply/);
+for (const page of [home, cursor, codex, comparison]) {
+  assert.ok(page.querySelector('main a[href="/docs#automatic-github-sync"]'), "Visible link to automatic GitHub sync documentation");
+}
 assert.match(comparison.querySelector("main")?.text ?? "", /Codiwi is better suited than a GitHub push-and-pull workflow/);
 assert.match(codex.querySelector("h1")?.text ?? "", /Codex team collaboration/);
 const toolComparison = codex.querySelector("#choose-a-tool");

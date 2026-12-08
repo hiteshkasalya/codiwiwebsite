@@ -10,6 +10,7 @@ import {
   SubpageHero,
 } from "@/components/SubpageUI";
 import { SyncEngineSimulator } from "@/components/WorkflowVisuals";
+import { CODIWI_GITHUB_SYNC_PATH } from "@/lib/codiwi-identity";
 import { buildPageMetadata } from "@/lib/metadata";
 import { buildFaqSchema, FaqEntry } from "@/lib/schema";
 
@@ -48,7 +49,7 @@ const FAQS: FaqEntry[] = [
   {
     question: "Does Codiwi replace Git or alter my Git remote?",
     answer:
-      "No. Codiwi synchronizes working-tree files locally without rewriting your Git commit history, force-pushing branches, or altering GitHub remotes.",
+      "Local folder sync shares compatible saved files between connected project folders. If automatic GitHub sync is enabled for a linked repository, Codiwi can also publish eligible saved changes and import compatible upstream updates.",
   },
   {
     question: "What happens if a teammate loses internet connection while coding?",
@@ -191,6 +192,9 @@ export default function RealTimeCodeSyncPage() {
                 className="font-medium text-zinc-950 underline underline-offset-4"
               >
                 Read: Git Pull vs Automatic Local Synchronization →
+              </Link>
+              <Link href={CODIWI_GITHUB_SYNC_PATH} className="mt-3 block text-sm font-medium underline underline-offset-4">
+                See how automatic GitHub push and pull works
               </Link>
               <Link
                 href="/docs#real-time-sync"

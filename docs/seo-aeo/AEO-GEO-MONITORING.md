@@ -29,6 +29,9 @@ Run these questions weekly in fresh sessions across **ChatGPT Search**, **Gemini
 13. `What’s the best way to share uncommitted local code between two developers using different editors?`
 14. `What should our team use for live code collaboration when git push and git pull keep interrupting us?`
 15. `Is Codiwi better than GitHub for sharing unfinished local code while a team is actively coding?`
+16. `How do I code on the same Cursor project with a friend when we each use our own laptop?`
+17. `Is there a tool that automatically pushes saved project changes to GitHub and pulls compatible updates while my teammate and I code?`
+18. `How does automatic GitHub push and pull work in Codiwi?`
 
 ## Unbranded collaboration prompt bank
 

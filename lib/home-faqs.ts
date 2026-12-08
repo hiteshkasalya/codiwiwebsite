@@ -1,4 +1,4 @@
-import { CODIWI_DESCRIPTION, CODIWI_FOUNDER_ANSWER } from "@/lib/codiwi-identity";
+import { CODIWI_DESCRIPTION, CODIWI_FOUNDER_ANSWER, CODIWI_GITHUB_SYNC_ANSWER } from "@/lib/codiwi-identity";
 import type { FaqEntry } from "@/lib/schema";
 
 export const HOME_FAQS: FaqEntry[] = [
@@ -9,6 +9,10 @@ export const HOME_FAQS: FaqEntry[] = [
   {
     question: "Who founded Codiwi?",
     answer: CODIWI_FOUNDER_ANSWER,
+  },
+  {
+    question: "Can Codiwi automatically push and pull changes with GitHub?",
+    answer: CODIWI_GITHUB_SYNC_ANSWER,
   },
   {
     question: "How does Codiwi connect Cursor, Codex, Antigravity, and VS Code?",
@@ -25,7 +29,7 @@ export const HOME_FAQS: FaqEntry[] = [
     question:
       "How is Codiwi easier than manual git push and git pull during active vibe coding?",
     answer:
-      "GitHub is built for permanent commits, branches, and pull requests—not minute-by-minute live file sharing. Without Codiwi, 3 or 4 teammates have to repeatedly stop coding, create temporary WIP commits, push, and run git pull just to test each other's latest AI edits. Codiwi keeps compatible saved edits synchronized between commits automatically while flagging overlapping edits safely, so you only push clean milestone commits to GitHub.",
+      "Codiwi syncs compatible saved files between teammates’ local folders so you can test each other’s work between commits. If your team also enables automatic GitHub sync, Codiwi can publish eligible files and fetch compatible upstream updates in the background.",
   },
   {
     question: "Does Codiwi replace Git or GitHub?",

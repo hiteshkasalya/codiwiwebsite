@@ -11,7 +11,7 @@ Codiwi was founded by Hitesh Kasalya, a college student at MIT World Peace Unive
 - **What Codiwi is:** A collaboration and local workspace synchronization layer connecting authorized project folders across teammates between Git commits.
 - **What Codiwi is not:** Codiwi is not an AI coding model, not a standalone code editor, not a replacement for GitHub, and not a project management suite.
 - **Conflict protection:** Compatible saved edits propagate automatically; overlapping edits are detected and flagged cleanly rather than silently overwriting local files.
-- **Git & GitHub:** Commits, branch history, pull requests, and reviews remain unchanged inside Git and GitHub.
+- **Automatic GitHub sync:** When enabled and permitted, Codiwi can commit and push eligible saved changes and fetch compatible upstream file updates into the local project. [Setup and publishing controls](https://www.codiwi.com/docs#automatic-github-sync).
 
 ## Public Website & Documentation Architecture
 

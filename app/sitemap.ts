@@ -20,9 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...Object.values(TEAM_GUIDE_LANGUAGES).map(({ path }) => ({
+    ...Object.entries(TEAM_GUIDE_LANGUAGES).map(([language, { path }]) => ({
       url: canonicalUrl(path),
-      lastModified: new Date(`${TEAM_GUIDE_UPDATED}T00:00:00Z`),
+      lastModified: language === "en" ? DISCOVERY_PAGES_UPDATED : new Date(`${TEAM_GUIDE_UPDATED}T00:00:00Z`),
     })),
     {
       url: canonicalUrl("/codiwi-vs-github"),
@@ -80,7 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl("/docs"),
-      lastModified: LAST_MODIFIED,
+      lastModified: DISCOVERY_PAGES_UPDATED,
       changeFrequency: "weekly",
       priority: 0.85,
     },

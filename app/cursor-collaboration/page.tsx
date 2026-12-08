@@ -9,14 +9,15 @@ import {
   SubpageHero,
 } from "@/components/SubpageUI";
 import { EditorBridgeInteractive } from "@/components/WorkflowVisuals";
+import { CODIWI_GITHUB_SYNC_PATH } from "@/lib/codiwi-identity";
 import { buildPageMetadata } from "@/lib/metadata";
 import { buildFaqSchema, FaqEntry } from "@/lib/schema";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Cursor Team Collaboration on One Local Codebase",
+  title: "How to Work on the Same Cursor Project With a Friend",
   ogTitle: "Collaborate on a Shared Project Using Cursor | Codiwi",
   description:
-    "How multiple developers collaborate on the same project while working in Cursor alongside teammates using OpenAI Codex, Antigravity, or VS Code.",
+    "Code on the same project with a friend in Cursor. Share compatible saved code across both computers with Codiwi and configure automatic GitHub push and pull.",
   path: "/cursor-collaboration",
   ogDescription:
     "Keep Cursor workspaces synchronized with teammates using Cursor, Codex, Antigravity, or VS Code without manual snippet sharing.",
@@ -31,9 +32,9 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: FaqEntry[] = [
   {
     question:
-      "How can multiple developers use Cursor on the same project simultaneously?",
+      "How can I code on the same Cursor project with a friend?",
     answer:
-      "Each developer runs Cursor locally on their own machine and links their project folder in Codiwi. As teammates save compatible updates—whether in Cursor or another editor—Codiwi keeps authorized local folders synchronized.",
+      "Start from the same project on both computers. Install Codiwi, invite your friend to the workspace, and have them connect their local folder. Each of you can keep working in Cursor or another editor. Codiwi syncs compatible saved files across both copies, and you can configure automatic GitHub sync for a linked repository.",
   },
   {
     question:
@@ -60,9 +61,8 @@ export default function CursorCollaborationPage() {
 
       <SubpageHero
         eyebrow="Multi-developer Cursor workflow"
-        title="Collaborate on one shared project"
-        titleMuted="while working in Cursor."
-        description="Install Codiwi on each teammate’s machine and connect their local project folders. Compatible saved changes sync between teammates working in Cursor, Codex, Antigravity, or VS Code."
+        title="How to code with a friend in Cursor"
+        description={FAQS[0].answer}
         primaryCta={{ label: "Download Codiwi", href: "/#download" }}
         secondaryCta={{
           label: "See Codex Workflow",
@@ -82,6 +82,15 @@ export default function CursorCollaborationPage() {
       />
 
       <article className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-14 pb-16 space-y-14">
+        <section>
+          <SectionHeading eyebrow="Two-person setup" title="Share your first saved change" />
+          <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-zinc-600">
+            <li>Open the same starting revision in a local project folder on each computer.</li>
+            <li>Create a Codiwi workspace, invite your friend, and have them connect their project folder. Review file exclusions before sharing.</li>
+            <li>Save a small change in one editor and check that the other person can open it in their local copy.</li>
+            <li>For repository updates, link GitHub and check the <Link href={CODIWI_GITHUB_SYNC_PATH} className="font-medium text-zinc-900 underline underline-offset-4">automatic GitHub sync settings</Link>.</li>
+          </ol>
+        </section>
         {/* Interactive Split Bridge */}
         <section>
           <SectionHeading

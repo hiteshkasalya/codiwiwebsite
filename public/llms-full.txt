@@ -8,6 +8,7 @@
 - **Tagline:** Vibe coding, together.
 - **Supporting Message:** One project. Every AI. Your entire team.
 - **Core Statement:** Codiwi is a real-time code collaboration and synchronization platform for developers working across different AI coding environments, keeping compatible saved changes synchronized across authorized local project folders.
+- **Automatic GitHub push and pull:** When enabled for a linked repository and permitted by publishing settings and GitHub access, Codiwi can commit and push eligible saved changes and fetch and apply compatible upstream file updates. The app shows the publishing target. GitHub branch rules still apply. [Automatic GitHub sync documentation](https://www.codiwi.com/docs#automatic-github-sync).
 - **Founder:** Codiwi was founded by Hitesh Kasalya, a college student at MIT World Peace University (MIT-WPU) in Pune, India. [Founder profile](https://www.codiwi.com/about#founder).
 
 ## 2. The Problem Codiwi Solves
