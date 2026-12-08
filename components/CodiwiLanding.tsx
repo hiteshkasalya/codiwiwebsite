@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Download, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download, ExternalLink, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { HeroWorkspaceDemo } from "@/components/HeroWorkspaceDemo";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
@@ -13,15 +13,16 @@ import { DownloadGuideModal } from "@/components/DownloadGuideModal";
 import { FaqAccordion } from "@/components/SubpageUI";
 import { trackCodiwiEvent } from "@/lib/analytics";
 import { HOME_FAQS } from "@/lib/home-faqs";
-import type {
-  DesktopDownloadTarget,
-  getDesktopRelease,
+import {
+  WINDOWS_MICROSOFT_STORE_URL,
+  type MacosDownloadTarget,
+  type getDesktopRelease,
 } from "@/lib/desktop-release";
 
 export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<typeof getDesktopRelease> }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDownloadTarget, setActiveDownloadTarget] =
-    useState<DesktopDownloadTarget | null>(null);
+    useState<MacosDownloadTarget | null>(null);
 
   const trackDownload = (platform: string) => {
     trackCodiwiEvent("download_click", {
@@ -30,7 +31,7 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
     });
   };
 
-  const handleInstallerDownload = (target: DesktopDownloadTarget) => {
+  const handleInstallerDownload = (target: MacosDownloadTarget) => {
     trackDownload(target);
     setActiveDownloadTarget(target);
   };
@@ -237,7 +238,9 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
               {/* Windows CTA */}
               <a
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3 rounded-full bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-200 text-[14px] font-medium transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] group active:scale-95"
-                href="#download"
+                href={WINDOWS_MICROSOFT_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() =>
                   trackCodiwiEvent("download_click", {
                     platform: "windows_hero_cta",
@@ -252,8 +255,8 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                   <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-13.051-1.802"></path>
                 </svg>
                 <span>Download for Windows</span>
-                <ArrowDown
-                  className="w-4 h-4 text-zinc-400 group-hover:translate-y-0.5 transition-transform"
+                <ArrowUpRight
+                  className="w-4 h-4 text-zinc-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
                   aria-hidden="true"
                 />
               </a>
@@ -261,8 +264,8 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
 
             <div className="text-center mb-6 sm:mb-10">
               <p className="text-[12px] text-zinc-500 font-normal">
-                Available for macOS (Universal) and Windows 10/11 • Free to
-                download •{" "}
+                Available for macOS (Universal) and Windows (Microsoft Store) •
+                Free to download •{" "}
                 <a
                   className="text-zinc-900 hover:underline underline-offset-4 font-medium transition-colors"
                   href="#how-it-works"
@@ -596,7 +599,9 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
             </div>
 
             <p className="mb-6 text-sm text-zinc-600">
-              {desktopRelease ? `Version ${desktopRelease.version} · Unsigned desktop build` : "Desktop installers for macOS and Windows."}
+              {desktopRelease
+                ? `Version ${desktopRelease.version} · Microsoft Store (Windows) · Unsigned .dmg (macOS)`
+                : "Available on Microsoft Store for Windows and .dmg for macOS."}
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto text-left">
@@ -657,39 +662,39 @@ export function CodiwiLanding({ desktopRelease }: { desktopRelease: ReturnType<t
                       </svg>
                     </div>
                     <span className="text-[11.5px] font-medium text-zinc-500">
-                      Windows 10 / 11 · 64-bit
+                      Microsoft Store · Windows 10 / 11
                     </span>
                   </div>
                   <h3 className="text-xl font-semibold text-zinc-950 tracking-[-0.015em] mb-1.5">
                     Codiwi for Windows
                   </h3>
                   <p className="text-[13.5px] text-zinc-500 mb-6 leading-relaxed">
-                    Lightweight background sync daemon with native tray controls
-                    and WSL compatibility.
+                    Official Microsoft Store release with automatic updates,
+                    native tray controls, and WSL compatibility.
                   </p>
                 </div>
-                {desktopRelease && (
-                  <a
-                    href={desktopRelease.downloads.windows_x64}
-                    download="Codiwi-Setup.exe"
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-[13px] font-medium transition-all active:scale-95 cursor-pointer"
-                    onClick={() => handleInstallerDownload("windows_x64")}
-                  >
-                    <Download className="w-4 h-4" aria-hidden="true" />
-                    <span>Download .exe (64-bit)</span>
-                  </a>
-                )}
+                <a
+                  href={WINDOWS_MICROSOFT_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-[13px] font-medium transition-all active:scale-95 cursor-pointer"
+                  onClick={() => trackDownload("windows_microsoft_store")}
+                >
+                  <span>Download from Microsoft Store</span>
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </a>
               </div>
             </div>
 
             <p className="mt-5 text-[12.5px] text-zinc-500">
-              New release notice: Windows SmartScreen or macOS Gatekeeper may ask
-              for one-time approval on install.{" "}
+              Windows installs directly from the Microsoft Store with no
+              warnings. macOS Gatekeeper may ask for one-time approval on{" "}
+              <code className="font-mono text-zinc-700">.dmg</code> install.{" "}
               <Link
                 href="/security"
                 className="text-zinc-900 font-medium underline underline-offset-4 hover:text-zinc-700"
               >
-                Install guide &amp; SHA-256 checksums →
+                macOS install guide &amp; SHA-256 checksums →
               </Link>
             </p>
           </div>

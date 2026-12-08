@@ -43,7 +43,8 @@ export function HeroSection() {
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
             href={primaryCtas.windows.href}
-            download
+            target="_blank"
+            rel="noopener noreferrer"
             className="group flex w-full items-center justify-between gap-4 rounded-xl bg-accent px-6 py-3.5 text-left text-slate-950 shadow-lg shadow-accent/20 transition-all hover:bg-accent-hover sm:w-auto sm:min-w-[270px]"
           >
             <div className="flex items-center gap-3">

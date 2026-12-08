@@ -60,7 +60,7 @@ export function DownloadsSection() {
           {(
             [
               { id: "all", label: "All Platforms" },
-              { id: "windows", label: "Windows (.exe)" },
+              { id: "windows", label: "Windows (Store)" },
               { id: "macos", label: "macOS (.dmg)" },
             ] as const
           ).map((tab) => {
@@ -124,14 +124,26 @@ export function DownloadsSection() {
               </div>
 
               <div className="mt-6">
-                <a
-                  href={item.href}
-                  download
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-accent-hover"
-                >
-                  <Download className="h-4 w-4" />
-                  Download {item.extension}
-                </a>
+                {item.platform === "windows" ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-accent-hover"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    Get on Microsoft Store
+                  </a>
+                ) : (
+                  <a
+                    href={item.href}
+                    download
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-accent-hover"
+                  >
+                    <Download className="h-4 w-4" />
+                    Download {item.extension}
+                  </a>
+                )}
                 <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
                   <Shield className="h-3 w-3 text-status-online" />
                   <span>{item.checksumLabel}</span>

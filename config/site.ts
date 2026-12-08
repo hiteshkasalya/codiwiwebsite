@@ -1,3 +1,5 @@
+import { WINDOWS_MICROSOFT_STORE_URL } from "@/lib/desktop-release";
+
 export type FeatureIconKey =
   | "zap"
   | "shield"
@@ -92,8 +94,8 @@ export const siteConfig = {
     primaryCtas: {
       windows: {
         label: "Download for Windows",
-        meta: ".exe • Windows 10/11 (x64)",
-        href: "/downloads/Codiwi-Setup.exe",
+        meta: "Microsoft Store • Windows 10/11",
+        href: WINDOWS_MICROSOFT_STORE_URL,
       },
       macos: {
         label: "Download for macOS",
@@ -228,22 +230,22 @@ export const siteConfig = {
   },
 
   downloads: {
-    eyebrow: "DOWNLOAD CODESYNC",
-    title: "Native installers for Windows and macOS.",
+    eyebrow: "DOWNLOAD CODIWI",
+    title: "Native builds for Windows and macOS.",
     subtitle:
-      "Signed binaries with automatic delta updates, shell integration, and built-in codesync:// deep-link protocol handlers.",
+      "Official Microsoft Store release for Windows and native macOS packages with built-in codiwi:// deep-link protocol handlers.",
     artifacts: [
       {
         id: "windows",
         platform: "windows",
-        label: "Windows Installer",
-        sublabel: "Standard x64 executable setup",
-        architecture: "x86_64 (64-bit)",
-        extension: ".exe",
-        href: "/downloads/Codiwi-Setup.exe",
-        size: "63.6 MB",
+        label: "Windows (Microsoft Store)",
+        sublabel: "Official Microsoft Store release",
+        architecture: "Windows 10 / 11 (64-bit)",
+        extension: "Store",
+        href: WINDOWS_MICROSOFT_STORE_URL,
+        size: "Microsoft Store",
         requirements: "Windows 10 (1903+) or Windows 11 • 64-bit",
-        checksumLabel: "Unsigned desktop build",
+        checksumLabel: "Signed via Microsoft Store",
       },
       {
         id: "macos-arm64",
@@ -281,7 +283,7 @@ export const siteConfig = {
     troubleshootingSteps: [
       "Check the top of your browser window for a protocol prompt and click \"Open Codiwi\".",
       "Ensure pop-up or external protocol blockers are disabled for this domain.",
-      "Verify that Codiwi Desktop is installed on this machine (Windows .exe or macOS .dmg).",
+      "Verify that Codiwi Desktop is installed on this machine (Microsoft Store on Windows or macOS .dmg).",
       "Click the \"Open Codiwi Desktop\" button above to trigger the handoff manually.",
     ],
     errorTitle: "GitHub Authentication Failed",

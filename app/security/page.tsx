@@ -12,7 +12,8 @@ import {
 import { siteConfig } from "@/config/site";
 import {
   DEFAULT_DESKTOP_RELEASE_VERSION,
-  DESKTOP_INSTALLER_SPECS,
+  MACOS_INSTALLER_SPECS,
+  WINDOWS_MICROSOFT_STORE_URL,
 } from "@/lib/desktop-release";
 import { buildPageMetadata } from "@/lib/metadata";
 import {
@@ -26,15 +27,15 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Is Codiwi Safe? Security, Privacy & Installer Verification",
   ogTitle: "Is Codiwi Safe? Security, Privacy & Trust | Codiwi",
   description:
-    "Learn how Codiwi protects your source code, local secrets, and GitHub account. Understand local-first sync, .codiwiignore isolation, and Windows/macOS desktop installer checks.",
+    "Learn how Codiwi protects your source code, local secrets, and GitHub account. Understand local-first sync, .codiwiignore isolation, Microsoft Store distribution, and macOS installer verification.",
   path: "/security",
   ogDescription:
-    "Transparent breakdown of Codiwi's local-first sync architecture, stateless GitHub OAuth gateway, .codiwiignore secret isolation, and Windows/macOS installer warning guidance.",
+    "Transparent breakdown of Codiwi's local-first sync architecture, stateless GitHub OAuth gateway, .codiwiignore secret isolation, Microsoft Store Windows release, and macOS Gatekeeper guidance.",
   keywords: [
     "is Codiwi safe",
     "Codiwi security",
     "Codiwi privacy",
-    "Codiwi Windows SmartScreen warning",
+    "Codiwi Microsoft Store",
     "Codiwi macOS Gatekeeper",
     ".codiwiignore security",
   ],
@@ -60,9 +61,9 @@ const SECURITY_FAQS: FaqEntry[] = [
   },
   {
     question:
-      "Why might Windows SmartScreen or macOS Gatekeeper show a warning on a new desktop installer?",
+      "Does Codiwi trigger Windows SmartScreen or macOS Gatekeeper warnings?",
     answer:
-      "New or early-stage developer desktop software often triggers Windows Defender SmartScreen ('Windows protected your PC') or macOS Gatekeeper prompts until download reputation builds up or platform signing and notarization propagate across every release binary. Always verify that you downloaded the installer directly from https://codiwi.com and check the official release checksum before proceeding.",
+      "On Windows, Codiwi is published on the official Microsoft Store as a signed store package, so Windows installs it cleanly without SmartScreen or browser warnings. On macOS, standalone .dmg downloads may show a one-time Gatekeeper prompt until Apple notarization finishes propagating; verify that macOS builds are downloaded directly from https://codiwi.com and match the published SHA-256 checksums.",
   },
   {
     question:
@@ -122,7 +123,7 @@ export default function SecurityPage() {
         eyebrow="Security, Privacy & Trust"
         title="Is Codiwi Safe?"
         titleMuted="Local-first by architecture."
-        description="Codiwi is built so your source code and secrets stay on authorized team hardware. Review exactly what data Codiwi accesses, how .codiwiignore isolates credentials, and why Windows or macOS may show a publisher verification prompt."
+        description="Codiwi is built so your source code and secrets stay on authorized team hardware. Review exactly what data Codiwi accesses, how .codiwiignore isolates credentials, Microsoft Store Windows verification, and macOS installer checksums."
         primaryCta={{
           label: "Read Security Docs",
           href: "/docs#security",
@@ -190,41 +191,38 @@ export default function SecurityPage() {
           </div>
         </section>
 
-        {/* Windows SmartScreen & macOS Gatekeeper Explanation */}
+        {/* Microsoft Store (Windows) & macOS Gatekeeper Verification */}
         <section className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8 space-y-6">
           <SectionHeading
-            eyebrow="Installer Warnings Explained"
-            title="Why Windows or macOS may warn on newly released developer software."
-            description="If Windows SmartScreen or macOS Gatekeeper displays a warning, it does not automatically mean an application is malicious—here is why it happens and how to verify official Codiwi files."
+            eyebrow="Platform Distribution & Verification"
+            title="Official Microsoft Store release for Windows and verified macOS builds."
+            description="Windows installs cleanly through the Microsoft Store without SmartScreen prompts. On macOS, verify standalone .dmg builds using the steps and SHA-256 checksums below."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-zinc-600 leading-relaxed">
             <div className="rounded-xl border border-zinc-200 bg-white p-6 space-y-2.5">
               <h3 className="text-[15.5px] font-semibold text-zinc-950">
-                Windows Defender SmartScreen
+                Windows · Microsoft Store
               </h3>
               <p>
-                Microsoft SmartScreen flags newly released executables that have
-                not yet accumulated broad Windows download reputation or signed
-                certificates. This is expected for early-stage desktop releases.
+                Codiwi for Windows is distributed and signed directly through
+                the official Microsoft Store, so installation and automatic
+                updates run cleanly with no browser warnings or SmartScreen
+                prompts.
               </p>
-              <ol className="list-decimal pl-5 space-y-1 text-[13px] text-zinc-600 pt-1">
-                <li>
-                  If Chrome or Edge warns in the download bar, choose{" "}
-                  <strong className="text-zinc-900">Keep</strong> →{" "}
-                  <strong className="text-zinc-900">Keep anyway</strong>.
-                </li>
-                <li>
-                  When opening <code className="font-mono text-zinc-900">Codiwi-Setup.exe</code>,
-                  click <strong className="text-zinc-900">More info</strong> →{" "}
-                  <strong className="text-zinc-900">Run anyway</strong>.
-                </li>
-              </ol>
+              <p className="pt-1">
+                <a
+                  href={WINDOWS_MICROSOFT_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[13px] font-medium text-zinc-950 underline underline-offset-4 hover:text-zinc-700"
+                >
+                  Open Codiwi on Microsoft Store →
+                </a>
+              </p>
               <p className="text-xs text-zinc-500 pt-1">
-                Before running any Windows installer, confirm the download URL
-                originated strictly from{" "}
-                <strong className="text-zinc-900">https://codiwi.com</strong>{" "}
-                and verify its SHA-256 checksum below.
+                Confirm the Store publisher listing matches Codiwi before
+                installing.
               </p>
             </div>
 
@@ -265,14 +263,14 @@ export default function SecurityPage() {
           <div className="rounded-xl border border-zinc-200 bg-white p-5 sm:p-6 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-[14.5px] font-semibold text-zinc-950">
-                Official v{DEFAULT_DESKTOP_RELEASE_VERSION} SHA-256 Checksums
+                Official v{DEFAULT_DESKTOP_RELEASE_VERSION} macOS SHA-256 Checksums
               </h3>
               <span className="text-xs font-mono text-zinc-500">
                 https://codiwi.com/downloads/*
               </span>
             </div>
             <div className="divide-y divide-zinc-200/80 border border-zinc-200/80 rounded-lg overflow-hidden">
-              {Object.values(DESKTOP_INSTALLER_SPECS).map((spec) => (
+              {Object.values(MACOS_INSTALLER_SPECS).map((spec) => (
                 <div
                   key={spec.target}
                   className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 bg-zinc-50/40"

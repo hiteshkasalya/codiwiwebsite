@@ -640,10 +640,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         },
       },
       {
-        heading: "Why Windows SmartScreen or macOS Gatekeeper may warn on new desktop builds",
+        heading: "Microsoft Store distribution on Windows and macOS Gatekeeper verification",
         paragraphs: [
-          "Newly released desktop developer utilities frequently trigger Windows Defender SmartScreen ('Windows protected your PC') or macOS Gatekeeper verification prompts while download reputation builds or platform signing and notarization finish rolling out across releases.",
-          "Seeing an OS publisher prompt on a brand-new tool does not automatically mean the software is unsafe, but developers should always verify provenance: confirm you downloaded directly from https://codiwi.com and check published checksums and the official GitHub repository before running any installer.",
+          "On Windows, Codiwi is distributed through the official Microsoft Store, so installation and automatic updates complete cleanly without browser download warnings or Windows SmartScreen prompts.",
+          "On macOS, standalone .dmg developer builds can still trigger Apple Gatekeeper verification prompts while notarization propagates across releases. Always confirm you downloaded macOS packages directly from https://codiwi.com and verify published SHA-256 checksums on /security before opening.",
         ],
       },
     ],

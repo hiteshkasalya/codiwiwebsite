@@ -11,6 +11,7 @@ import {
   SubpageHero,
 } from "@/components/SubpageUI";
 import { siteConfig } from "@/config/site";
+import { WINDOWS_MICROSOFT_STORE_URL } from "@/lib/desktop-release";
 import { buildPageMetadata } from "@/lib/metadata";
 import { buildArticleSchema, buildFaqSchema, FaqEntry } from "@/lib/schema";
 
@@ -363,8 +364,17 @@ export default function DocsPage() {
               </h2>
               <p>
                 Codiwi targets macOS (macOS 12 Monterey or later, Apple Silicon
-                and Intel) and Windows 10/11 (64-bit). Desktop installer
-                packages are linked from the{" "}
+                and Intel) and Windows 10/11 (64-bit). Windows users can
+                install directly from the{" "}
+                <a
+                  href={WINDOWS_MICROSOFT_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-zinc-950 font-medium underline underline-offset-4"
+                >
+                  Microsoft Store
+                </a>
+                , and macOS installer packages are linked from the{" "}
                 <Link
                   href="/#download"
                   className="text-zinc-950 font-medium underline underline-offset-4"
@@ -569,7 +579,8 @@ export default function DocsPage() {
                   Security and privacy
                 </h2>
                 <p className="text-sm text-zinc-500 mb-4">
-                  For installer verification and Windows SmartScreen / macOS Gatekeeper guidance, see{" "}
+                  For Microsoft Store Windows distribution, macOS Gatekeeper
+                  guidance, and installer verification, see{" "}
                   <Link
                     href="/security"
                     className="text-zinc-950 font-medium underline underline-offset-4"
